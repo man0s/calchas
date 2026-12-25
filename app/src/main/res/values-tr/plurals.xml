@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d saat</item>
+        <item quantity="other">%d saat</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d ders öğrenildi</item>
+        <item quantity="other">%d ders öğrenildi</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">%d kayıt dışa aktarıldı</item>
+        <item quantity="other">%d kayıt dışa aktarıldı</item>
+    </plurals>
+</resources>

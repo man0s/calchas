@@ -1,0 +1,61 @@
+name: Release
+
+# Builds the release APKs and the Play bundle when a version tag is pushed (for example v3.0.0)
+# and attaches them to a draft GitHub release. Signing uses repository secrets:
+#   CALCHAS_KEYSTORE_BASE64  the upload keystore, base64-encoded
+#   CALCHAS_STORE_PASSWORD, CALCHAS_KEY_ALIAS, CALCHAS_KEY_PASSWORD
+# Without them the job fails rather than publishing unsigned builds.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore the keystore
+        env:
+          KEYSTORE: ${{ secrets.CALCHAS_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE" || { echo "CALCHAS_KEYSTORE_BASE64 is not set"; exit 1; }
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "CALCHAS_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Test and build
+        env:
+          CALCHAS_STORE_PASSWORD: ${{ secrets.CALCHAS_STORE_PASSWORD }}
+          CALCHAS_KEY_ALIAS: ${{ secrets.CALCHAS_KEY_ALIAS }}
+          CALCHAS_KEY_PASSWORD: ${{ secrets.CALCHAS_KEY_PASSWORD }}
+        run: >
+          ./gradlew
+          :predictor:test lintPlayRelease
+          assemblePlayRelease assembleResearchRelease bundlePlayRelease
+
+      - name: Collect files
+        run: |
+          mkdir dist
+          cp app/build/outputs/apk/play/release/*.apk "dist/calchas-${GITHUB_REF_NAME}-play.apk"
+          cp app/build/outputs/apk/research/release/*.apk "dist/calchas-${GITHUB_REF_NAME}-research.apk"
+          cp app/build/outputs/bundle/playRelease/*.aab "dist/calchas-${GITHUB_REF_NAME}-play.aab"
+          cp app/build/outputs/mapping/playRelease/mapping.txt "dist/mapping-${GITHUB_REF_NAME}-play.txt"
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: dist/*

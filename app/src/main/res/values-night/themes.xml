@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Calchas.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF131318</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">#FF3B3793</item>
+        <item name="postSplashScreenTheme">@style/Theme.Calchas</item>
+    </style>
+    <style name="Theme.Calchas" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF131318</item>
+    </style>
+</resources>

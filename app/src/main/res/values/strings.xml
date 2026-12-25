@@ -1,294 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Calchas</string>
-    <string name="title_home" translatable="false">Home</string>
-    <string name="title_dashboard" translatable="false">Dashboard</string>
-    <string name="title_notifications" translatable="false">Notifications</string>
-    <string name="title_contacts" translatable="false">Contacts</string>
-    <string name="title_settings" translatable="false">Settings</string>
-    <string name="title_callLog" translatable="false">Dialer</string>
-    <string name="title_search" translatable="false">Search</string>
-    <string name="title_search_contacts" translatable="false">Search contacts..</string>
 
+    <!-- Navigation -->
+    <string name="tab_for_you">For you</string>
+    <string name="recents">Recents</string>
+    <string name="contacts">Contacts</string>
+    <string name="dialpad">Keypad</string>
+    <string name="settings">Settings</string>
+    <string name="insights">Insights</string>
+    <string name="back">Back</string>
+    <string name="see_all">See all</string>
 
-    <string name="title_activity_consent">Calchas</string>
-    <string name="action_settings">Settings</string>
-    <string name="start_calchas">Start Calchas!</string>
-    <string name="welcomeText">Welcome to Calchas!</string>
-    <string name="networkText">I understand that Calchas, with my permission, can anonymously transmit contact numbers to check the network they belong to.</string>
-    <string name="netenableText">I want to enable the network checking function</string>
+    <!-- Home -->
+    <string name="search_contacts">Search contacts</string>
+    <string name="suggestions">Suggestions</string>
+    <string name="no_suggestions">Suggestions appear once you have a few calls or messages.</string>
+    <string name="no_results">No matching contacts</string>
+    <string name="no_recents">No recent calls or messages</string>
+    <string name="no_contacts">No contacts with a phone number</string>
+    <string name="add_contact">Add to contacts</string>
+    <string name="predicted_channel">The way you usually reach them at this time</string>
+    <string name="no_number">This person was seen only in a messenger notification, so there is no number to call.</string>
+    <string name="could_not_start">Could not start this. Is the app installed?</string>
+    <string name="setup_incomplete_title">Finish setting up</string>
+    <string name="setup_incomplete_dialer">Make Calchas your Phone app so it can learn from your calls.</string>
+    <string name="setup_incomplete_permissions">Calchas needs access to contacts and the call log to suggest people.</string>
+    <string name="finish_setup">Finish setup</string>
+    <string name="delete_digit">Delete digit</string>
 
-    <string name="menu_stats">Send anonymous report</string>
+    <!-- Channels and directions -->
+    <string name="channel_call">Call</string>
+    <string name="channel_sms">SMS</string>
+    <string name="channel_viber" translatable="false">Viber</string>
+    <string name="channel_whatsapp" translatable="false">WhatsApp</string>
+    <string name="channel_signal" translatable="false">Signal</string>
+    <string name="channel_telegram" translatable="false">Telegram</string>
+    <string name="direction_outgoing">Outgoing</string>
+    <string name="direction_incoming">Incoming</string>
+    <string name="direction_missed">Missed</string>
 
+    <!-- Calls -->
+    <string name="channel_incoming">Incoming calls</string>
+    <string name="channel_ongoing">Ongoing calls</string>
+    <string name="unknown_caller">Unknown caller</string>
+    <string name="incoming_call">Incoming call</string>
+    <string name="calling">Calling…</string>
+    <string name="call_ongoing">On call</string>
+    <string name="call_on_hold">On hold</string>
+    <string name="other_call" translatable="false">%1$s · %2$s</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="hang_up">Hang up</string>
+    <string name="mute">Mute</string>
+    <string name="speaker">Speaker</string>
+    <string name="hold">Hold</string>
+    <string name="keypad">Keypad</string>
 
-    <string name="consentMsg">Calchas has the ability, with your permission, to check for the mobile network that each of your contacts belongs to.
-       This function will transmit the contact\'s number (and no other information) to our checking service, when you use Calchas and are connected to the network. We will not share this information with anyone and we do not store any information on which numbers belong to you.
-       You can disable this function in the app\'s settings menu at any time.\n\nNote that it may not be possible to discover the network provider for some numbers (e.g. landlines).\n\nPlease acknowledge that you have understood how this function works. You can enable this function by ticking the checkbox below, or continue without enabling it.\n</string>
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="algorithm">Prediction method</string>
+    <string name="algorithm_adaptive">Adaptive</string>
+    <string name="algorithm_classic">Classic FR</string>
+    <string name="algorithm_adaptive_summary">Learns on this device from whom you actually contact: time of day, weekday, recency, frequency and missed calls.</string>
+    <string name="algorithm_classic_summary">The 2022 frequency–recency method, with its original settings.</string>
+    <string name="suggestion_count">Number of suggestions</string>
+    <string name="frequency_window">Frequency window</string>
+    <string name="recency_window">Recency window</string>
+    <string name="frequency_weight">Frequency weight</string>
+    <string name="sources">Sources</string>
+    <string name="source_calls">Calls</string>
+    <string name="default_dialer_yes">Calchas is your Phone app</string>
+    <string name="default_dialer_no">Tap to make Calchas your Phone app</string>
+    <string name="source_sms">SMS</string>
+    <string name="source_sms_summary">Learn from text messages (research version)</string>
+    <string name="source_messengers">Viber, WhatsApp, Signal, Telegram</string>
+    <string name="source_messengers_summary">Learn who writes to you, from notifications. Message text is never read.</string>
+    <string name="source_activity">Activity</string>
+    <string name="source_activity_summary">Note whether you are still, walking or driving when you start a call</string>
+    <string name="display">Display</string>
+    <string name="show_photos">Show contact photos</string>
+    <string name="language">Language</string>
+    <string name="language_summary">English or Greek, independent of the system</string>
+    <string name="learning">Learning</string>
+    <string name="learning_reset_summary">Start again from the default weights</string>
+    <string name="reset">Reset</string>
+    <string name="your_data">Your data</string>
+    <string name="export_data">Export research data</string>
+    <string name="export_data_summary">A ZIP with pseudonymized ids, saved where you choose. Nothing is uploaded.</string>
+    <string name="delete_data">Delete Calchas data</string>
+    <string name="delete_data_summary">Messenger history, suggestion log and learned weights</string>
+    <string name="delete_data_confirm">This deletes everything Calchas stored. Your call log and contacts are not touched.</string>
+    <string name="delete_done">Calchas data deleted</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="agree">I agree</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="about">About</string>
+    <string name="disclosure_title">Before you turn this on</string>
+    <string name="disclosure_messengers">Calchas will read the sender name and time of notifications from Viber, WhatsApp, Signal and Telegram, to learn who you are in touch with. It does not read message text or group chats. This stays on your phone and is used only for suggestions. You can turn it off at any time.</string>
+    <string name="disclosure_activity">Calchas will note your physical activity (still, walking, in a vehicle) at the moment you start a call or message, to improve suggestions. It is stored only on your phone and never shared. You can turn it off at any time.</string>
 
-    <string-array name="CountryCodes">
-        <item>93,AF</item>
-        <item>355,AL</item>
-        <item>213,DZ</item>
-        <item>376,AD</item>
-        <item>244,AO</item>
-        <item>672,AQ</item>
-        <item>54,AR</item>
-        <item>374,AM</item>
-        <item>297,AW</item>
-        <item>61,AU</item>
-        <item>43,AT</item>
-        <item>994,AZ</item>
-        <item>973,BH</item>
-        <item>880,BD</item>
-        <item>375,BY</item>
-        <item>32,BE</item>
-        <item>501,BZ</item>
-        <item>229,BJ</item>
-        <item>975,BT</item>
-        <item>591,BO</item>
-        <item>387,BA</item>
-        <item>267,BW</item>
-        <item>55,BR</item>
-        <item>673,BN</item>
-        <item>359,BG</item>
-        <item>226,BF</item>
-        <item>95,MM</item>
-        <item>257,BI</item>
-        <item>855,KH</item>
-        <item>237,CM</item>
-        <item>1,CA</item>
-        <item>238,CV</item>
-        <item>236,CF</item>
-        <item>235,TD</item>
-        <item>56,CL</item>
-        <item>86,CN</item>
-        <item>61,CX</item>
-        <item>61,CC</item>
-        <item>57,CO</item>
-        <item>269,KM</item>
-        <item>242,CG</item>
-        <item>243,CD</item>
-        <item>682,CK</item>
-        <item>506,CR</item>
-        <item>385,HR</item>
-        <item>53,CU</item>
-        <item>357,CY</item>
-        <item>420,CZ</item>
-        <item>45,DK</item>
-        <item>253,DJ</item>
-        <item>670,TL</item>
-        <item>593,EC</item>
-        <item>20,EG</item>
-        <item>503,SV</item>
-        <item>240,GQ</item>
-        <item>291,ER</item>
-        <item>372,EE</item>
-        <item>251,ET</item>
-        <item>500,FK</item>
-        <item>298,FO</item>
-        <item>679,FJ</item>
-        <item>358,FI</item>
-        <item>33,FR</item>
-        <item>689,PF</item>
-        <item>241,GA</item>
-        <item>220,GM</item>
-        <item>995,GE</item>
-        <item>49,DE</item>
-        <item>233,GH</item>
-        <item>350,GI</item>
-        <item>30,GR</item>
-        <item>299,GL</item>
-        <item>502,GT</item>
-        <item>224,GN</item>
-        <item>245,GW</item>
-        <item>592,GY</item>
-        <item>509,HT</item>
-        <item>504,HN</item>
-        <item>852,HK</item>
-        <item>36,HU</item>
-        <item>91,IN</item>
-        <item>62,ID</item>
-        <item>98,IR</item>
-        <item>964,IQ</item>
-        <item>353,IE</item>
-        <item>44,IM</item>
-        <item>972,IL</item>
-        <item>39,IT</item>
-        <item>225,CI</item>
-        <item>81,JP</item>
-        <item>962,JO</item>
-        <item>7,KZ</item>
-        <item>254,KE</item>
-        <item>686,KI</item>
-        <item>965,KW</item>
-        <item>996,KG</item>
-        <item>856,LA</item>
-        <item>371,LV</item>
-        <item>961,LB</item>
-        <item>266,LS</item>
-        <item>231,LR</item>
-        <item>218,LY</item>
-        <item>423,LI</item>
-        <item>370,LT</item>
-        <item>352,LU</item>
-        <item>853,MO</item>
-        <item>389,MK</item>
-        <item>261,MG</item>
-        <item>265,MW</item>
-        <item>60,MY</item>
-        <item>960,MV</item>
-        <item>223,ML</item>
-        <item>356,MT</item>
-        <item>692,MH</item>
-        <item>222,MR</item>
-        <item>230,MU</item>
-        <item>262,YT</item>
-        <item>52,MX</item>
-        <item>691,FM</item>
-        <item>373,MD</item>
-        <item>377,MC</item>
-        <item>976,MN</item>
-        <item>382,ME</item>
-        <item>212,MA</item>
-        <item>258,MZ</item>
-        <item>264,NA</item>
-        <item>674,NR</item>
-        <item>977,NP</item>
-        <item>31,NL</item>
-        <item>599,AN</item>
-        <item>687,NC</item>
-        <item>64,NZ</item>
-        <item>505,NI</item>
-        <item>227,NE</item>
-        <item>234,NG</item>
-        <item>683,NU</item>
-        <item>850,KP</item>
-        <item>47,NO</item>
-        <item>968,OM</item>
-        <item>92,PK</item>
-        <item>680,PW</item>
-        <item>507,PA</item>
-        <item>675,PG</item>
-        <item>595,PY</item>
-        <item>51,PE</item>
-        <item>63,PH</item>
-        <item>870,PN</item>
-        <item>48,PL</item>
-        <item>351,PT</item>
-        <item>1,PR</item>
-        <item>974,QA</item>
-        <item>40,RO</item>
-        <item>7,RU</item>
-        <item>250,RW</item>
-        <item>590,BL</item>
-        <item>685,WS</item>
-        <item>378,SM</item>
-        <item>239,ST</item>
-        <item>966,SA</item>
-        <item>221,SN</item>
-        <item>381,RS</item>
-        <item>248,SC</item>
-        <item>232,SL</item>
-        <item>65,SG</item>
-        <item>421,SK</item>
-        <item>386,SI</item>
-        <item>677,SB</item>
-        <item>252,SO</item>
-        <item>27,ZA</item>
-        <item>82,KR</item>
-        <item>34,ES</item>
-        <item>94,LK</item>
-        <item>290,SH</item>
-        <item>508,PM</item>
-        <item>249,SD</item>
-        <item>597,SR</item>
-        <item>268,SZ</item>
-        <item>46,SE</item>
-        <item>41,CH</item>
-        <item>963,SY</item>
-        <item>886,TW</item>
-        <item>992,TJ</item>
-        <item>255,TZ</item>
-        <item>66,TH</item>
-        <item>228,TG</item>
-        <item>690,TK</item>
-        <item>676,TO</item>
-        <item>216,TN</item>
-        <item>90,TR</item>
-        <item>993,TM</item>
-        <item>688,TV</item>
-        <item>971,AE</item>
-        <item>256,UG</item>
-        <item>44,GB</item>
-        <item>380,UA</item>
-        <item>598,UY</item>
-        <item>1,US</item>
-        <item>998,UZ</item>
-        <item>678,VU</item>
-        <item>39,VA</item>
-        <item>58,VE</item>
-        <item>84,VN</item>
-        <item>681,WF</item>
-        <item>967,YE</item>
-        <item>260,ZM</item>
-        <item>263,ZW</item>
-    </string-array>
+    <!-- Appearance -->
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="amoled">Pure black</string>
+    <string name="amoled_summary">Black backgrounds in dark theme, for OLED screens</string>
+    <string name="color_source">Colors</string>
+    <string name="wallpaper_colors">Wallpaper</string>
+    <string name="color_custom_or_preset">Custom colors</string>
+    <string name="custom_color">Your own color</string>
+    <string name="palette_style">Palette style</string>
+    <string name="contrast">Contrast</string>
+    <string name="contrast_system">System</string>
+    <string name="contrast_reduced">Reduced</string>
+    <string name="contrast_standard">Standard</string>
+    <string name="contrast_medium">Medium</string>
+    <string name="contrast_high">High</string>
+    <string name="expressive_colors">Material 3 Expressive colors</string>
+    <string name="expressive_colors_summary">The 2025 color spec, with livelier surfaces</string>
+    <string name="preset_calchas" translatable="false">Calchas</string>
+    <string name="preset_ocean">Ocean</string>
+    <string name="preset_teal">Teal</string>
+    <string name="preset_forest">Forest</string>
+    <string name="preset_lime">Lime</string>
+    <string name="preset_amber">Amber</string>
+    <string name="preset_sunset">Sunset</string>
+    <string name="preset_rose">Rose</string>
+    <string name="preset_lavender">Lavender</string>
+    <string name="preset_graphite">Graphite</string>
+    <string name="style_tonal_spot">Tonal spot</string>
+    <string name="style_neutral">Neutral</string>
+    <string name="style_vibrant">Vibrant</string>
+    <string name="style_expressive">Expressive</string>
+    <string name="style_rainbow">Rainbow</string>
+    <string name="style_fruit_salad">Fruit salad</string>
+    <string name="style_monochrome">Monochrome</string>
+    <string name="style_fidelity">Fidelity</string>
+    <string name="style_content">Content</string>
 
+    <!-- Insights -->
+    <string name="insights_intro">How well suggestions work for you, measured on this phone from the conversations you started in Calchas.</string>
+    <string name="insights_empty">Start a few calls or messages from Calchas to see insights.</string>
+    <string name="stat_total">Conversations started</string>
+    <string name="stat_from_suggestions">From suggestions</string>
+    <string name="stat_accuracy">Suggestion accuracy</string>
+    <string name="stat_hit1">First suggestion was right</string>
+    <string name="stat_hit4">Right person in the top 4</string>
+    <string name="stat_hit_shown">Right person among suggestions</string>
+    <string name="stat_mrr">Mean reciprocal rank</string>
+    <string name="stat_channel">Channel predicted correctly</string>
+    <string name="learned_weights">What the adaptive method learned</string>
+    <string name="feature_volume">Number of conversations</string>
+    <string name="feature_decay_hour">Talked within the last hour</string>
+    <string name="feature_decay_day">Talked within the last day</string>
+    <string name="feature_decay_week">Talked within the last week</string>
+    <string name="feature_hour">Usually at this time of day</string>
+    <string name="feature_daytype">Usually on weekdays / weekends</string>
+    <string name="feature_outgoing">You usually start the conversation</string>
+    <string name="feature_missed">Missed call not returned</string>
 
-    <!-- 	Light theme -->
-    <string-array name="darkColors">
-        <!--reds-->
-        <item>#FF5252</item>
-        <!--amber-->
-        <item>#FFD740</item>
-        <!-- deep purples -->
-        <item>#7C4DFF</item>
-        <!-- cyan -->
-        <item>#64FFDA</item>
-        <!-- pinks -->
-        <item>#FF4081</item>
-        <!-- purples -->
-        <item>#E040FB</item>
-        <!-- green -->
-        <item>#69F0AE</item>
-        <!-- indigo -->
-        <item>#536DFE</item>
-        <!--deep orange-->
-        <item>#FF6E40</item>
-        <!--blue-->
-        <item>#448AFF</item>
-        <!--orange-->
-        <item>#FFAB40</item>
-        <!--teal-->
-        <item>#18FFFF</item>
-    </string-array>
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Who will you call next?</string>
+    <string name="onboarding_welcome_body">Calchas learns your communication habits and puts the people you are most likely to contact first, so you search less.</string>
+    <string name="onboarding_privacy_point">Everything stays on your phone. Calchas has no internet access and no account.</string>
+    <string name="onboarding_data_point">Calchas reads your contacts and call history to make suggestions. Messenger notifications and activity are optional and off until you turn them on.</string>
+    <string name="onboarding_dialer_title">Make Calchas your Phone app</string>
+    <string name="onboarding_dialer_body">Android lets only the default Phone app read your call history. Calchas then also handles incoming and outgoing calls. You can switch back any time in system settings.</string>
+    <string name="onboarding_dialer_button">Set as default Phone app</string>
+    <string name="onboarding_permissions_title">Allow access</string>
+    <string name="onboarding_permissions_body">Contacts and call history to suggest people, calling to place calls, and notifications to show incoming calls.</string>
+    <string name="next">Continue</string>
+    <string name="not_now">Not now</string>
+    <string name="grant">Allow</string>
 
-
-    <!-- Dark items -->
-    <string-array name="lightColors">
-        <!--reds-->
-        <item>#D50000</item>
-        <!--amber-->
-        <item>#FFAB00</item>
-        <!-- deep purples -->
-        <item>#6200EA</item>
-        <!-- cyan -->
-        <item>#00B8D4</item>
-        <!-- pinks -->
-        <item>#C51162</item>
-        <!-- purples -->
-        <item>#AA00FF</item>
-        <!-- green -->
-        <item>#00C853</item>
-        <!-- indigo -->
-        <item>#304FFE</item>
-        <!--deep orange-->
-        <item>#DD2600</item>
-        <!--blue-->
-        <item>#2962FF</item>
-        <!--orange-->
-        <item>#FF6D00</item>
-        <!-- teal -->
-        <item>#00BFA5</item>
-    </string-array>
+    <string name="privacy_text">Calchas is a phone app that suggests whom you are likely to contact next.\n\nWhat it reads: your contacts and call history (as your default Phone app); in the research version also SMS history; optionally the sender name and time of Viber, WhatsApp, Signal and Telegram notifications (never message text or group chats); optionally your physical activity at the moment you start a conversation.\n\nWhat it stores: a log of the conversations you start from Calchas, with the suggestions shown and basic context (ringer mode, network type, battery, activity), and the weights its prediction method learned. Location is not collected.\n\nWhere it goes: nowhere. Calchas has no internet permission. Data stays on your phone. If you choose \"Export research data\", Calchas writes a file with pseudonymized ids (keyed HMAC-SHA256, key kept on the phone) to a location you pick; what happens to that file is up to you.\n\nYour control: turn sources off in Settings, delete all Calchas data in Settings, or uninstall the app to remove everything.\n\nContact: see the developer contact on the Google Play listing.</string>
+    <string name="history">History</string>
+    <string name="select_person">Pick someone to see how to reach them</string>
+    <string name="widget_name">Calchas suggestions</string>
+    <string name="widget_description">The people you are most likely to contact now</string>
+    <string name="widget_empty">Suggestions will appear here</string>
+    <string name="tile_label">Next contact</string>
+    <string name="tile_empty">No suggestion yet</string>
+    <string name="feature_frequency">How often you talk (recent weeks)</string>
+    <string name="feature_weekday">Usually on this day of the week</string>
+    <string name="feature_unreplied">A message you have not answered</string>
+    <string name="feature_redial">Your call was not answered</string>
+    <string name="feature_due">Usually around now, by your rhythm</string>
+    <string name="feature_sequence">Usually contacted after the previous person</string>
+    <string name="reason_missed_call">Missed call</string>
+    <string name="reason_unreplied">Awaiting reply</string>
+    <string name="reason_redial">Try again</string>
+    <string name="reason_usual_time">Usual time</string>
+    <string name="reason_usual_day">Usual day</string>
+    <string name="reason_due">Time to call</string>
+    <string name="reason_after_previous">Often next</string>
 </resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дні</item>
+        <item quantity="many">%d днів</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d година</item>
+        <item quantity="few">%d години</item>
+        <item quantity="many">%d годин</item>
+        <item quantity="other">%d години</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d урок</item>
+        <item quantity="few">%d уроки</item>
+        <item quantity="many">%d уроків</item>
+        <item quantity="other">%d уроку</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Експортовано %d запис</item>
+        <item quantity="few">Експортовано %d записи</item>
+        <item quantity="many">Експортовано %d записів</item>
+        <item quantity="other">Експортовано %d запису</item>
+    </plurals>
+</resources>

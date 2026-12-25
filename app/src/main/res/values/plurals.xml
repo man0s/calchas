@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d lesson learned</item>
+        <item quantity="other">%d lessons learned</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Exported %d record</item>
+        <item quantity="other">Exported %d records</item>
+    </plurals>
+</resources>

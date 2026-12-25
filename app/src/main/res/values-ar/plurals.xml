@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد (%d)</item>
+        <item quantity="two">يومان (%d)</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="zero">%d ساعة</item>
+        <item quantity="one">ساعة واحدة (%d)</item>
+        <item quantity="two">ساعتان (%d)</item>
+        <item quantity="few">%d ساعات</item>
+        <item quantity="many">%d ساعة</item>
+        <item quantity="other">%d ساعة</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="zero">%d درس</item>
+        <item quantity="one">درس واحد (%d)</item>
+        <item quantity="two">درسان (%d)</item>
+        <item quantity="few">%d دروس</item>
+        <item quantity="many">%d درسًا</item>
+        <item quantity="other">%d درس</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="zero">تم تصدير %d سجل</item>
+        <item quantity="one">تم تصدير سجل واحد (%d)</item>
+        <item quantity="two">تم تصدير سجلين (%d)</item>
+        <item quantity="few">تم تصدير %d سجلات</item>
+        <item quantity="many">تم تصدير %d سجلًا</item>
+        <item quantity="other">تم تصدير %d سجل</item>
+    </plurals>
+</resources>

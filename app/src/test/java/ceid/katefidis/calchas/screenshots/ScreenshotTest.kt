@@ -1,0 +1,153 @@
+package ceid.katefidis.calchas.screenshots
+
+import android.telecom.Call
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import ceid.katefidis.calchas.data.ColorPreset
+import ceid.katefidis.calchas.data.ColorSource
+import ceid.katefidis.calchas.data.ContrastOption
+import ceid.katefidis.calchas.data.Origin
+import ceid.katefidis.calchas.data.PaletteStyleOption
+import ceid.katefidis.calchas.data.Person
+import ceid.katefidis.calchas.data.RecentEntry
+import ceid.katefidis.calchas.data.SuggestedPerson
+import ceid.katefidis.calchas.data.ThemeMode
+import ceid.katefidis.calchas.predictor.Channel
+import ceid.katefidis.calchas.predictor.Direction
+import ceid.katefidis.calchas.predictor.Interaction
+import ceid.katefidis.calchas.predictor.Suggestion
+import ceid.katefidis.calchas.predictor.Reason
+import ceid.katefidis.calchas.telecom.AudioUi
+import ceid.katefidis.calchas.telecom.CallUi
+import ceid.katefidis.calchas.ui.dialpad.Keypad
+import ceid.katefidis.calchas.ui.components.AppLogo
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
+import ceid.katefidis.calchas.ui.home.PersonDetail
+import ceid.katefidis.calchas.ui.home.PersonRow
+import ceid.katefidis.calchas.ui.home.Selection
+import ceid.katefidis.calchas.ui.home.SuggestionsCard
+import ceid.katefidis.calchas.ui.incall.InCallScreen
+import ceid.katefidis.calchas.ui.theme.CalchasTheme
+import ceid.katefidis.calchas.ui.theme.ThemeChoice
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Key screens in a matrix of themes and languages (incl. right-to-left), with sample people.
+ * The images in src/test/screenshots are the reference; a pull request that changes them
+ * shows the visual difference. They double as Play Store screenshots.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
+class ScreenshotTest(private val variant: Variant) {
+
+    data class Variant(val name: String, val qualifiers: String, val theme: ThemeChoice) {
+        override fun toString() = name
+    }
+
+    companion object {
+        private fun preset(p: ColorPreset, mode: ThemeMode, style: PaletteStyleOption = PaletteStyleOption.TonalSpot, contrast: ContrastOption = ContrastOption.STANDARD, amoled: Boolean = false) =
+            ThemeChoice(mode, ColorSource.PRESET, p.argb, style, contrast, amoled, expressive = true)
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants() = listOf(
+            Variant("en_light", "+en-rUS-notnight", preset(ColorPreset.CALCHAS, ThemeMode.LIGHT)),
+            Variant("el_dark", "+el-rGR-night", preset(ColorPreset.CALCHAS, ThemeMode.DARK)),
+            Variant("de_amoled_ocean", "+de-rDE-night", preset(ColorPreset.OCEAN, ThemeMode.DARK, amoled = true)),
+            Variant("ar_rtl_sunset", "+ar-rSA-ldrtl-notnight", preset(ColorPreset.SUNSET, ThemeMode.LIGHT, PaletteStyleOption.Vibrant)),
+            Variant("ja_forest_high_contrast", "+ja-rJP-notnight", preset(ColorPreset.FOREST, ThemeMode.LIGHT, contrast = ContrastOption.HIGH)),
+        )
+
+        private val now = System.currentTimeMillis()
+        private fun person(id: Int, name: String, number: String) = Person("c:$id", name, number, null, id.toLong())
+        val people = listOf(
+            person(1, "Ελένη Παπαδοπούλου", "+30 694 123 4567"),
+            person(2, "Nikos Georgiou", "+30 697 765 4321"),
+            person(3, "Μαμά", "+30 2610 123456"),
+            person(4, "Sofia Rossi", "+39 347 555 0101"),
+            person(5, "Γιώργος Κ.", "+30 698 111 2233"),
+            person(6, "Anna Müller", "+49 151 2345 6789"),
+            person(7, "Δημήτρης", "+30 693 444 5566"),
+            person(8, "Kenji Sato", "+81 90 1234 5678"),
+        )
+        val extraPeople = listOf(
+            person(9, "Maria Lopez", "+34 612 345 678"),
+            person(10, "Πέτρος Αλεξίου", "+30 694 999 8877"),
+            person(11, "Οδοντίατρος", "+30 2610 654321"),
+        )
+        private val channels = listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS, Channel.SIGNAL)
+        val suggestions = people.mapIndexed { i, p ->
+            val first = channels[i % channels.size]
+            // A few carry a reason, as the adaptive ranker gives them.
+            val reason = listOf(Reason.MISSED_CALL, null, Reason.USUAL_TIME, null, Reason.DUE).getOrNull(i)
+            SuggestedPerson(p, Suggestion(p.key, 1.0 - i * 0.1, first, now - (i + 1) * 47 * 60_000L, reason = reason), listOf(first) + channels.filter { it != first }.take(2))
+        }
+        val history = listOf(
+            RecentEntry(people[0], Interaction(people[0].key, Channel.CALL, Direction.OUTGOING, now - 12 * 60_000L)),
+            RecentEntry(people[0], Interaction(people[0].key, Channel.WHATSAPP, Direction.INCOMING, now - 3 * 3_600_000L)),
+            RecentEntry(people[0], Interaction(people[0].key, Channel.CALL, Direction.MISSED, now - 26 * 3_600_000L)),
+        )
+    }
+
+    private fun capture(screen: String, content: @Composable () -> Unit) {
+        RuntimeEnvironment.setQualifiers(variant.qualifiers)
+        captureRoboImage("src/test/screenshots/${screen}_${variant.name}.png") {
+            CalchasTheme(variant.theme) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { content() }
+            }
+        }
+    }
+
+    @Test
+    fun home() = capture("home") {
+        Column(Modifier.padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+            Row(Modifier.padding(start = 24.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                AppLogo(size = 36.dp)
+                Spacer(Modifier.width(12.dp))
+                Text("Calchas", style = MaterialTheme.typography.headlineMedium)
+            }
+            SuggestionsCard(suggestions, showPhotos = false) {}
+            Column(Modifier.padding(horizontal = 16.dp).padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                // As on the real screen: recents below the suggestions list only people not suggested.
+                extraPeople.forEachIndexed { i, p -> PersonRow(p, false, i, extraPeople.size) {} }
+            }
+        }
+    }
+
+    @Test
+    fun details() = capture("details") {
+        PersonDetail(
+            selection = Selection(people[0], listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS), Origin.SUGGESTION, "s:c:1"),
+            history = history, showPhotos = false, onCommunicate = {}, onAddContact = {}, onClose = {},
+        )
+    }
+
+    @Test
+    fun keypad() = capture("keypad") {
+        Keypad(onKey = {}, modifier = Modifier.padding(top = 240.dp))
+    }
+
+    @Test
+    fun incomingCall() = capture("incoming_call") {
+        InCallScreen(listOf(CallUi(1, Call.STATE_RINGING, people[2].number, people[2].name, null, null, canHold = true)), AudioUi())
+    }
+}

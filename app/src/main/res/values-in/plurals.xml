@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="other">%d jam</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="other">%d pelajaran</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="other">%d catatan diekspor</item>
+    </plurals>
+</resources>

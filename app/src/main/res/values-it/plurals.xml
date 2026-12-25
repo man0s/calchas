@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d ora</item>
+        <item quantity="many">%d ore</item>
+        <item quantity="other">%d ore</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d lezione appresa</item>
+        <item quantity="many">%d lezioni apprese</item>
+        <item quantity="other">%d lezioni apprese</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">%d record esportato</item>
+        <item quantity="many">%d record esportati</item>
+        <item quantity="other">%d record esportati</item>
+    </plurals>
+</resources>

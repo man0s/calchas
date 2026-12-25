@@ -1,0 +1,142 @@
+package ceid.katefidis.calchas.ui.incall
+
+import ceid.katefidis.calchas.ui.components.isolate
+import ceid.katefidis.calchas.ui.components.ltr
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.CallEnd
+import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material3.FilledIconToggleButton
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import ceid.katefidis.calchas.R
+import ceid.katefidis.calchas.telecom.AudioUi
+import ceid.katefidis.calchas.telecom.CallManager
+import ceid.katefidis.calchas.telecom.CallUi
+import ceid.katefidis.calchas.ui.components.Avatar
+import ceid.katefidis.calchas.ui.dialpad.Keypad
+import ceid.katefidis.calchas.ui.theme.CallGreen
+import ceid.katefidis.calchas.ui.theme.CallRed
+import kotlinx.coroutines.delay
+
+/** Incoming call (answer/decline) or ongoing call (mute, speaker, hold, keypad, hang up) for [calls]. */
+@Composable
+fun InCallScreen(calls: List<CallUi>, audio: AudioUi) {
+    val primary = calls.firstOrNull { it.isRinging } ?: calls.firstOrNull { it.isActive || it.isDialing } ?: calls.firstOrNull() ?: return
+    val others = calls.filter { it.id != primary.id }
+    var keypad by remember { mutableStateOf(false) }
+    var digits by remember { mutableStateOf("") }
+
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            others.forEach { o ->
+                Text(
+                    stringResource(R.string.other_call, o.name?.let(::isolate) ?: ltr(o.number.orEmpty()), stringResource(if (o.isOnHold) R.string.call_on_hold else R.string.call_ongoing)),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(32.dp))
+            val title = primary.name?.let(::isolate) ?: primary.number?.let(::ltr) ?: stringResource(R.string.unknown_caller)
+            Avatar(title, primary.photoUri?.let(android.net.Uri::parse), size = 112.dp)
+            Spacer(Modifier.height(16.dp))
+            Text(title, style = MaterialTheme.typography.headlineMedium)
+            if (primary.name != null) primary.number?.let { Text(ltr(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            Spacer(Modifier.height(8.dp))
+            Text(status(primary), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            if (keypad) Text(digits, style = MaterialTheme.typography.headlineSmall)
+
+            Spacer(Modifier.weight(1f))
+            if (primary.isRinging) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    RoundAction(Icons.Default.CallEnd, stringResource(R.string.decline), CallRed) { CallManager.reject(primary.id) }
+                    RoundAction(Icons.Default.Call, stringResource(R.string.answer), CallGreen) { CallManager.answer(primary.id) }
+                }
+            } else {
+                if (keypad) {
+                    Keypad(onKey = { d -> digits += d; CallManager.dtmf(primary.id, d) })
+                    Spacer(Modifier.height(16.dp))
+                } else {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        Toggle(Icons.Default.MicOff, stringResource(R.string.mute), audio.muted) { CallManager.setMuted(!audio.muted) }
+                        if (audio.canSpeaker) Toggle(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.speaker), audio.speaker) { CallManager.setSpeaker(!audio.speaker) }
+                        if (primary.canHold) Toggle(Icons.Default.Pause, stringResource(R.string.hold), primary.isOnHold) { CallManager.toggleHold(primary.id) }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                    Toggle(Icons.Default.Dialpad, stringResource(R.string.keypad), keypad) { keypad = !keypad }
+                    RoundAction(Icons.Default.CallEnd, stringResource(R.string.hang_up), CallRed) { CallManager.hangUp(primary.id) }
+                    Spacer(Modifier.size(64.dp))
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun status(call: CallUi): String {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(call.connectedAtMillis) {
+        while (call.connectedAtMillis != null) { now = System.currentTimeMillis(); delay(1_000) }
+    }
+    return when {
+        call.isRinging -> stringResource(R.string.incoming_call)
+        call.isDialing -> stringResource(R.string.calling)
+        call.isOnHold -> stringResource(R.string.call_on_hold)
+        call.connectedAtMillis != null -> {
+            val s = ((now - call.connectedAtMillis) / 1000).coerceAtLeast(0)
+            "%d:%02d".format(s / 60, s % 60)
+        }
+        else -> stringResource(R.string.call_ongoing)
+    }
+}
+
+@Composable
+private fun RoundAction(icon: ImageVector, label: String, color: Color, onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        FloatingActionButton(onClick = onClick, containerColor = color, contentColor = Color.White, shape = CircleShape, modifier = Modifier.size(72.dp)) {
+            Icon(icon, label, Modifier.size(32.dp))
+        }
+        Text(label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+@Composable
+private fun Toggle(icon: ImageVector, label: String, checked: Boolean, onClick: () -> Unit) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        FilledIconToggleButton(checked = checked, onCheckedChange = { onClick() }, modifier = Modifier.size(64.dp)) { Icon(icon, label) }
+        Text(label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 6.dp))
+    }
+}

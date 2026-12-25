@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- targetSdk 36 is Google Play's requirement since 31 Aug 2026; 37 needs its own behavior-change review. -->
+    <issue id="OldTargetApi" severity="informational" />
+    <!-- A Phone app needs telephony; Play should not offer it to devices without it. -->
+    <issue id="UnnecessaryRequiredFeature" severity="ignore" />
+    <!-- Ignored on older Android versions by design (per-app language, predictive back). -->
+    <issue id="UnusedAttribute" severity="informational" />
+</lint>
