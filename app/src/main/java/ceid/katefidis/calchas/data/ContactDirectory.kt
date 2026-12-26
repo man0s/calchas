@@ -110,22 +110,11 @@ class ContactDirectory(
             }
         }
         // The same person stored twice (SIM and Google account, an unlinked copy): same name and number.
-        return result.values.distinctBy { p -> p.number?.let { it to collationKey(p.name) } ?: p.key }.also { all = it }
+        return result.values.distinctBy { p -> p.number?.let { it to searchKey(p.name) } ?: p.key }.also { all = it }
     }
 
-    private fun collationKey(name: String) =
-        java.text.Normalizer.normalize(name.trim().lowercase(), java.text.Normalizer.Form.NFD).filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
-
-    /** Contacts whose name starts with or contains [query], or whose number contains its digits (3 or more). */
-    fun search(query: String): List<Person> {
-        val q = query.trim().lowercase()
-        if (q.isEmpty()) return allContacts()
-        val digits = q.filter(Char::isDigit)
-        return allContacts().filter { p ->
-            p.name.lowercase().split(' ').any { it.startsWith(q) } || p.name.lowercase().contains(q) ||
-                (digits.length >= 3 && p.number?.filter(Char::isDigit)?.contains(digits) == true)
-        }
-    }
+    /** Contacts that match [query]; see [matching]. */
+    fun search(query: String): List<Person> = allContacts().matching(query)
 
     private fun lookupNumber(e164: String): Person? {
         if (!observeIfPermitted()) return null
@@ -139,4 +128,34 @@ class ContactDirectory(
             else Person(contactKey(c.getLong(0)), c.getString(1) ?: e164, e164, c.getString(2)?.let(Uri::parse), c.getLong(0))
         }
     }
+}
+
+/**
+ * [name] in the form used to compare what the user types with contact names: lower case, without
+ * accents, and with the Greek final sigma as a plain one, so "μαμα" finds "Μαμά" and "γιωργοσ"
+ * finds "Γιώργος".
+ */
+internal fun searchKey(name: String): String =
+    java.text.Normalizer.normalize(name.trim().lowercase(), java.text.Normalizer.Form.NFD)
+        .filter { Character.getType(it) != Character.NON_SPACING_MARK.toInt() }
+        .replace('ς', 'σ')
+
+/**
+ * The people whose name contains every word of [query], in any order, or whose number contains its
+ * digits (3 or more). Names with a word that starts with the query come first; otherwise the
+ * order of the list is kept. A blank query returns everyone.
+ */
+internal fun List<Person>.matching(query: String): List<Person> {
+    val words = searchKey(query).split(' ').filter(String::isNotEmpty)
+    if (words.isEmpty()) return this
+    // Digits count only when the query looks like a number, not for a name such as "Taxi 2".
+    val digits = query.filter(Char::isDigit).takeIf { it.length >= 3 && query.none(Char::isLetter) }
+    return mapNotNull { p ->
+        val name = searchKey(p.name)
+        when {
+            words.all { it in name } -> p to name.split(' ').any { it.startsWith(words.first()) }
+            digits != null && p.number?.filter(Char::isDigit)?.contains(digits) == true -> p to false
+            else -> null
+        }
+    }.sortedByDescending { it.second }.map { it.first }
 }

@@ -9,6 +9,7 @@
     <string name="back">Назад</string>
     <string name="see_all">Усі</string>
     <string name="search_contacts">Пошук контактів</string>
+    <string name="clear">Очистити</string>
     <string name="suggestions">Підказки</string>
     <string name="no_suggestions">Підказки з’являться після кількох дзвінків або повідомлень.</string>
     <string name="no_results">Немає відповідних контактів</string>

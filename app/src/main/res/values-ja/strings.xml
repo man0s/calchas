@@ -9,6 +9,7 @@
     <string name="back">戻る</string>
     <string name="see_all">すべて表示</string>
     <string name="search_contacts">連絡先を検索</string>
+    <string name="clear">クリア</string>
     <string name="suggestions">候補</string>
     <string name="no_suggestions">数回の通話やメッセージの後に候補が表示されます。</string>
     <string name="no_results">一致する連絡先はありません</string>

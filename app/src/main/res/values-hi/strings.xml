@@ -9,6 +9,7 @@
     <string name="back">वापस</string>
     <string name="see_all">सभी देखें</string>
     <string name="search_contacts">संपर्क खोजें</string>
+    <string name="clear">साफ़ करें</string>
     <string name="suggestions">सुझाव</string>
     <string name="no_suggestions">कुछ कॉल या संदेशों के बाद सुझाव दिखेंगे।</string>
     <string name="no_results">कोई मिलता-जुलता संपर्क नहीं</string>

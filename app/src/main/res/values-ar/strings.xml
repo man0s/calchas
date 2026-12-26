@@ -9,6 +9,7 @@
     <string name="back">رجوع</string>
     <string name="see_all">عرض الكل</string>
     <string name="search_contacts">البحث في جهات الاتصال</string>
+    <string name="clear">مسح</string>
     <string name="suggestions">اقتراحات</string>
     <string name="no_suggestions">تظهر الاقتراحات بعد بضع مكالمات أو رسائل.</string>
     <string name="no_results">لا توجد جهات اتصال مطابقة</string>

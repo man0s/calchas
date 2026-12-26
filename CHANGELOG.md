@@ -2,7 +2,7 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [3.0.0] — Unreleased
+## [3.0.0] — 2026-12-26
 
 A rewrite of the app for current Android and Google Play.
 
@@ -11,6 +11,7 @@ A rewrite of the app for current Android and Google Play.
 - Adaptive ranker that learns on the phone from every outgoing interaction, with 14 exponentially decayed features. They include day of the week, unanswered messages, redial after an unanswered call, a regular rhythm with a person and who usually comes next.
 - "Why suggested" labels: missed call, awaiting reply, try again, usual time, usual day, time to call, often next.
 - Default Phone app: in-call screens, call-style notifications, keypad, recents and contacts.
+- Search field at the top of Contacts that filters the list by name or number, ignoring accents.
 - Channel prediction per person for call, SMS, Viber, WhatsApp, Signal and Telegram.
 - Launcher shortcuts, a home screen widget and a Quick Settings tile.
 - Insights screen with on-device accuracy and learned weights.

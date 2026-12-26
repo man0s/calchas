@@ -11,6 +11,7 @@ import ceid.katefidis.calchas.data.UserSettings
 import ceid.katefidis.calchas.predictor.Channel
 import ceid.katefidis.calchas.surfaces.LauncherShortcuts
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -58,10 +59,14 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         _loading.value = false
     }
 
+    private var searchJob: Job? = null
+
     /** Updates the contact search results for [q]. */
     fun setQuery(q: String) {
         _query.value = q
-        viewModelScope.launch { _results.value = withContext(Dispatchers.IO) { if (q.isBlank()) emptyList() else graph.contacts.search(q) } }
+        // A slower search for earlier text must not overwrite the results of the current one.
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch { _results.value = withContext(Dispatchers.IO) { if (q.isBlank()) emptyList() else graph.contacts.search(q) } }
     }
 
     /** Stores which list the main screen shows. */

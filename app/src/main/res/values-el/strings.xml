@@ -10,6 +10,7 @@
     <string name="see_all">Όλα</string>
 
     <string name="search_contacts">Αναζήτηση επαφών</string>
+    <string name="clear">Καθαρισμός</string>
     <string name="suggestions">Προτάσεις</string>
     <string name="no_suggestions">Οι προτάσεις εμφανίζονται μετά από λίγες κλήσεις ή μηνύματα.</string>
     <string name="no_results">Δεν βρέθηκαν επαφές</string>

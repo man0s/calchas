@@ -9,6 +9,7 @@
     <string name="back">Geri</string>
     <string name="see_all">Tümünü gör</string>
     <string name="search_contacts">Kişilerde ara</string>
+    <string name="clear">Temizle</string>
     <string name="suggestions">Öneriler</string>
     <string name="no_suggestions">Öneriler birkaç arama veya mesajdan sonra görünür.</string>
     <string name="no_results">Eşleşen kişi yok</string>

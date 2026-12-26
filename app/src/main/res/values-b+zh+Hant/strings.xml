@@ -9,6 +9,7 @@
     <string name="back">返回</string>
     <string name="see_all">查看全部</string>
     <string name="search_contacts">搜尋聯絡人</string>
+    <string name="clear">清除</string>
     <string name="suggestions">建議</string>
     <string name="no_suggestions">打幾通電話或傳幾則訊息後就會出現建議。</string>
     <string name="no_results">沒有相符的聯絡人</string>

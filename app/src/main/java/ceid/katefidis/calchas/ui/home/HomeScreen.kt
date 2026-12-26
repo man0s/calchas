@@ -1,5 +1,17 @@
 package ceid.katefidis.calchas.ui.home
 
+import kotlinx.coroutines.flow.drop
+import ceid.katefidis.calchas.data.matching
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TextField
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.KeyboardOptions
 import ceid.katefidis.calchas.graph
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
@@ -163,6 +175,7 @@ fun MainScreen(
     val forYouList = rememberLazyListState()
     val recentsList = rememberLazyListState()
     val contactsList = rememberLazyListState()
+    val contactsFilter = rememberTextFieldState()
     val wide = currentWindowAdaptiveInfoV2().windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
 
     LifecycleResumeEffect(Unit) {
@@ -204,7 +217,7 @@ fun MainScreen(
                             when (current) {
                                 Tab.FOR_YOU -> ForYou(vm, forYouList, onSettings, onInsights, onFinishSetup) { tab = it }
                                 Tab.RECENTS -> Recents(vm, recentsList)
-                                Tab.CONTACTS -> Contacts(vm, contactsList)
+                                Tab.CONTACTS -> Contacts(vm, contactsList, contactsFilter)
                                 Tab.KEYPAD -> DialpadContent(initialNumber, onCall = { ok -> notify(ok) })
                             }
                         }
@@ -369,21 +382,69 @@ private fun Recents(vm: HomeViewModel, listState: LazyListState) {
     }
 }
 
+/**
+ * All contacts by initial letter, under a search field that stays in place while the list scrolls.
+ * Typing filters the list; tapping a person opens the ways to contact them. [filter] is held by
+ * the caller, so the text is still there after going back from a person.
+ */
 @Composable
-private fun Contacts(vm: HomeViewModel, listState: LazyListState) {
+private fun Contacts(vm: HomeViewModel, listState: LazyListState, filter: TextFieldState) {
     val contacts by vm.contacts.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
-    LazyColumn(Modifier.fillMaxSize().testTag("contacts_list"), state = listState, contentPadding = PaddingValues(vertical = 8.dp)) {
-        item { ScreenTitle(stringResource(R.string.contacts)) }
-        if (contacts.isEmpty()) item { EmptyText(stringResource(R.string.no_contacts)) }
-        // One segmented group per initial letter.
-        contacts.groupBy { it.name.firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' }.forEach { (letter, people) ->
-            item(key = "h$letter") { SectionTitle(letter.toString()) }
-            itemsIndexed(people, key = { _, p -> p.key }) { i, p ->
-                PersonRow(p, settings.showPhotos, i, people.size, "c:${p.key}") { vm.open(p, Origin.CONTACTS, "c:${p.key}") }
+    val query = filter.text.toString()
+    val searching = query.isNotBlank()
+    val shown = remember(contacts, query) { contacts.matching(query) }
+    val focus = LocalFocusManager.current
+
+    BackHandler(enabled = searching) { filter.clearText(); focus.clearFocus() }
+    // Start from the best match on new text (drop(1): not when coming back to the screen).
+    LaunchedEffect(filter) { snapshotFlow { filter.text.toString() }.drop(1).collect { listState.scrollToItem(0) } }
+    // The keyboard covers half of the list, so it goes away as soon as the user scrolls.
+    LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) focus.clearFocus() }
+
+    Column(Modifier.fillMaxSize()) {
+        ContactSearchField(filter, onSearch = focus::clearFocus)
+        LazyColumn(Modifier.fillMaxSize().testTag("contacts_list"), state = listState, contentPadding = PaddingValues(bottom = 8.dp)) {
+            when {
+                contacts.isEmpty() -> item { EmptyText(stringResource(R.string.no_contacts)) }
+                shown.isEmpty() -> item { EmptyText(stringResource(R.string.no_results)) }
+                searching -> itemsIndexed(shown, key = { _, p -> p.key }) { i, p ->
+                    PersonRow(p, settings.showPhotos, i, shown.size, "c:${p.key}") { vm.open(p, Origin.SEARCH, "c:${p.key}") }
+                }
+                // One segmented group per initial letter.
+                else -> shown.groupBy { it.name.firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' }.forEach { (letter, people) ->
+                    item(key = "h$letter") { SectionTitle(letter.toString()) }
+                    itemsIndexed(people, key = { _, p -> p.key }) { i, p ->
+                        PersonRow(p, settings.showPhotos, i, people.size, "c:${p.key}") { vm.open(p, Origin.CONTACTS, "c:${p.key}") }
+                    }
+                }
             }
         }
     }
+}
+
+/** A pill-shaped search field with a button that clears it. */
+@Composable
+internal fun ContactSearchField(state: TextFieldState, onSearch: () -> Unit, modifier: Modifier = Modifier) {
+    TextField(
+        state = state,
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).testTag("contacts_search"),
+        placeholder = { Text(stringResource(R.string.search_contacts)) },
+        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+        trailingIcon = if (state.text.isNotEmpty()) {
+            { IconButton(onClick = { state.clearText() }) { Icon(Icons.Default.Close, stringResource(R.string.clear)) } }
+        } else null,
+        lineLimits = TextFieldLineLimits.SingleLine,
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false, imeAction = ImeAction.Search),
+        onKeyboardAction = { onSearch() },
+        shape = CircleShape,
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+    )
 }
 
 private fun LazyListScope.recentItems(recents: List<RecentEntry>, showPhotos: Boolean, vm: HomeViewModel) {

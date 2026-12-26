@@ -9,6 +9,7 @@
     <string name="back">返回</string>
     <string name="see_all">查看全部</string>
     <string name="search_contacts">搜索联系人</string>
+    <string name="clear">清除</string>
     <string name="suggestions">推荐</string>
     <string name="no_suggestions">打几次电话或发几条消息后就会出现推荐。</string>
     <string name="no_results">没有匹配的联系人</string>

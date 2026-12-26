@@ -9,6 +9,7 @@
     <string name="back">Wstecz</string>
     <string name="see_all">Zobacz wszystkie</string>
     <string name="search_contacts">Szukaj kontaktów</string>
+    <string name="clear">Wyczyść</string>
     <string name="suggestions">Sugestie</string>
     <string name="no_suggestions">Sugestie pojawią się po kilku połączeniach lub wiadomościach.</string>
     <string name="no_results">Brak pasujących kontaktów</string>

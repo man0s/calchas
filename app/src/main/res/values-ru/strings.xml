@@ -9,6 +9,7 @@
     <string name="back">Назад</string>
     <string name="see_all">Все</string>
     <string name="search_contacts">Поиск контактов</string>
+    <string name="clear">Очистить</string>
     <string name="suggestions">Подсказки</string>
     <string name="no_suggestions">Подсказки появятся после нескольких звонков или сообщений.</string>
     <string name="no_results">Нет подходящих контактов</string>

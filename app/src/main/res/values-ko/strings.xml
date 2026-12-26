@@ -9,6 +9,7 @@
     <string name="back">뒤로</string>
     <string name="see_all">모두 보기</string>
     <string name="search_contacts">연락처 검색</string>
+    <string name="clear">지우기</string>
     <string name="suggestions">추천</string>
     <string name="no_suggestions">몇 번 통화하거나 메시지를 보내면 추천이 표시됩니다.</string>
     <string name="no_results">일치하는 연락처 없음</string>
