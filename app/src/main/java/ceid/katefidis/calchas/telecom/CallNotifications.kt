@@ -31,6 +31,19 @@ object CallNotifications {
         )
     }
 
+    /** False when the user has turned off notifications, or the channel for incoming calls. */
+    fun canShowIncoming(context: Context): Boolean {
+        val nm = NotificationManagerCompat.from(context)
+        return nm.areNotificationsEnabled() && nm.getNotificationChannel(INCOMING)?.importance != NotificationManager.IMPORTANCE_NONE
+    }
+
+    /** Answering opens the in-call screen itself: Android 12+ does not let a receiver do that. */
+    private fun answer(context: Context, call: Call): PendingIntent = PendingIntent.getActivity(
+        context, CallManager.idOf(call),
+        InCallActivity.intent(context).setAction(InCallActivity.ANSWER).putExtra(CallActionReceiver.EXTRA_ID, CallManager.idOf(call)),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
     private fun action(context: Context, call: Call, action: String): PendingIntent =
         PendingIntent.getBroadcast(
             context, CallManager.idOf(call) * 4 + action.hashCode() % 4,
@@ -43,8 +56,9 @@ object CallNotifications {
     fun update(context: Context, call: Call) {
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
+        if (call.parent != null) return cancel(context, call) // the conference has its own
         val ui = CallManager.ui.value.firstOrNull { it.id == CallManager.idOf(call) }
-        val title = ui?.name ?: ui?.number ?: context.getString(R.string.unknown_caller)
+        val title = context.getString(R.string.conference_call).takeIf { ui?.isConference == true } ?: ui?.name ?: ui?.number ?: context.getString(R.string.unknown_caller)
         val person = Person.Builder().setName(title).setImportant(true).build()
         val open = PendingIntent.getActivity(
             context, CallManager.idOf(call), InCallActivity.intent(context),
@@ -55,7 +69,7 @@ object CallNotifications {
             NotificationCompat.Builder(context, INCOMING)
                 .setStyle(
                     NotificationCompat.CallStyle.forIncomingCall(
-                        person, action(context, call, CallActionReceiver.DECLINE), action(context, call, CallActionReceiver.ANSWER),
+                        person, action(context, call, CallActionReceiver.DECLINE), answer(context, call),
                     ),
                 )
                 .setFullScreenIntent(open, true)
@@ -82,15 +96,11 @@ object CallNotifications {
     fun cancel(context: Context, call: Call) = NotificationManagerCompat.from(context).cancel(CallManager.idOf(call))
 }
 
-/** Handles Answer, Decline and Hang up from the notification. */
+/** Handles Decline and Hang up from the notification. */
 class CallActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getIntExtra(EXTRA_ID, 0)
         when (intent.action) {
-            ANSWER -> {
-                CallManager.answer(id)
-                context.startActivity(InCallActivity.intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
             DECLINE -> CallManager.reject(id)
             HANG_UP -> CallManager.hangUp(id)
         }
@@ -98,7 +108,6 @@ class CallActionReceiver : BroadcastReceiver() {
 
     companion object {
         const val EXTRA_ID = "call_id"
-        const val ANSWER = "ceid.katefidis.calchas.ANSWER"
         const val DECLINE = "ceid.katefidis.calchas.DECLINE"
         const val HANG_UP = "ceid.katefidis.calchas.HANG_UP"
     }

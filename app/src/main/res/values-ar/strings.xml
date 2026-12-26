@@ -34,6 +34,17 @@
     <string name="unknown_caller">متصل غير معروف</string>
     <string name="incoming_call">مكالمة واردة</string>
     <string name="calling">جارٍ الاتصال…</string>
+    <string name="merge_calls">دمج</string>
+    <string name="add_call">إضافة مكالمة</string>
+    <string name="swap_calls">الانتقال إلى هذه المكالمة</string>
+    <string name="conference_call">مكالمة جماعية</string>
+    <string name="block">حظر</string>
+    <string name="unblock">إلغاء الحظر</string>
+    <string name="block_title">هل تريد حظر %1$s؟</string>
+    <string name="block_body">سيتم رفض المكالمات ورسائل SMS من جميع أرقام هذا الشخص. لا تتأثر الرسائل في WhatsApp وViber والتطبيقات الأخرى.</string>
+    <string name="blocked_numbers">الأرقام المحظورة</string>
+    <string name="blocked_numbers_summary">عرض قائمة الهاتف وتغييرها</string>
+    <string name="choose_sim">اختر شريحة SIM لهذه المكالمة</string>
     <string name="call_ongoing">في مكالمة</string>
     <string name="call_on_hold">قيد الانتظار</string>
     <string name="answer">رد</string>

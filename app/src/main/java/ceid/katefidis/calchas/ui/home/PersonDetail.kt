@@ -1,5 +1,17 @@
 package ceid.katefidis.calchas.ui.home
 
+import androidx.compose.runtime.remember
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.Block
+import ceid.katefidis.calchas.data.Person
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,12 +74,17 @@ fun PersonDetail(
     selection: Selection,
     history: List<RecentEntry>,
     showPhotos: Boolean,
-    onCommunicate: (Channel) -> Unit,
+    onCommunicate: (Channel, String?) -> Unit,
     onAddContact: (String) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    onBlock: (Boolean) -> Unit = {},
 ) {
     val person = selection.person
+    var picked by rememberSaveable(selection.sourceId) { mutableStateOf(selection.picked) }
+    var confirmBlock by remember { mutableStateOf(false) }
+    if (confirmBlock) BlockDialog(person, onConfirm = { confirmBlock = false; onBlock(true) }, onDismiss = { confirmBlock = false })
+    val numberFor = { channel: Channel -> person.numberFor(channel, picked, selection.lastUsed[channel]) }
     Column(modifier.fillMaxSize()) {
         TopAppBar(
             title = {},
@@ -89,13 +106,17 @@ fun PersonDetail(
                         textAlign = TextAlign.Center,
                         modifier = Modifier.sharedBounds("name:${selection.sourceId}"),
                     )
-                    person.number?.let { Text(ltr(it), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    if (person.numbers.size > 1) {
+                        Numbers(person, selected = picked ?: numberFor(selection.channels.first()), selection.channels) { picked = it }
+                    } else {
+                        person.number?.let { Text(ltr(it), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
                     Spacer(Modifier.height(28.dp))
                     val number = person.number
                     if (number == null) {
                         Text(stringResource(R.string.no_number), textAlign = TextAlign.Center)
                     } else {
-                        Actions(selection.channels, onCommunicate)
+                        Actions(selection.channels) { onCommunicate(it, numberFor(it)) }
                         if (!person.isContact) {
                             Spacer(Modifier.height(8.dp))
                             TextButton(onClick = { onAddContact(number) }) {
@@ -125,6 +146,57 @@ fun PersonDetail(
                     ) { Text(channelLabel(r.interaction.channel)) }
                 }
             }
+            selection.blocked?.let { blocked ->
+                item(key = "block") {
+                    Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.Center) {
+                        TextButton(
+                            onClick = { if (blocked) onBlock(false) else confirmBlock = true },
+                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        ) {
+                            Icon(Icons.Default.Block, null, Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(if (blocked) R.string.unblock else R.string.block))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BlockDialog(person: Person, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.block_title, isolate(person.name))) },
+        text = { Text(stringResource(R.string.block_body)) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.block)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/**
+ * The numbers of a contact who has several. The [selected] one is used for calls and SMS, and for
+ * messengers that have not said which number they know. Each number carries the icons of the
+ * [channels] known to have it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Numbers(person: Person, selected: String?, channels: List<Channel>, onPick: (String) -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth().padding(top = 8.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        person.numbers.forEach { n ->
+            val known = channels.filter { n in person.messengerNumbers[it].orEmpty() }
+            FilterChip(
+                selected = n == selected,
+                onClick = { onPick(n) },
+                label = { Text(ltr(n)) },
+                trailingIcon = if (known.isEmpty()) null else {
+                    { Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { known.forEach { ChannelIcon(it, Modifier.size(16.dp)) } } }
+                },
+            )
         }
     }
 }

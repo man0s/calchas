@@ -34,6 +34,17 @@
     <string name="unknown_caller">Chiamante sconosciuto</string>
     <string name="incoming_call">Chiamata in arrivo</string>
     <string name="calling">Chiamata in corso…</string>
+    <string name="merge_calls">Unisci</string>
+    <string name="add_call">Aggiungi chiamata</string>
+    <string name="swap_calls">Passa a questa chiamata</string>
+    <string name="conference_call">Chiamata in conferenza</string>
+    <string name="block">Blocca</string>
+    <string name="unblock">Sblocca</string>
+    <string name="block_title">Bloccare %1$s?</string>
+    <string name="block_body">Le chiamate e gli SMS da tutti i suoi numeri verranno rifiutati. I messaggi in WhatsApp, Viber e altre app non sono interessati.</string>
+    <string name="blocked_numbers">Numeri bloccati</string>
+    <string name="blocked_numbers_summary">Visualizza e modifica l’elenco del telefono</string>
+    <string name="choose_sim">Scegli una SIM per questa chiamata</string>
     <string name="call_ongoing">In chiamata</string>
     <string name="call_on_hold">In attesa</string>
     <string name="answer">Rispondi</string>

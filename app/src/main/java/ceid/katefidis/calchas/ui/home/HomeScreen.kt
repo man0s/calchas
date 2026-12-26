@@ -1,5 +1,6 @@
 package ceid.katefidis.calchas.ui.home
 
+import ceid.katefidis.calchas.ui.dialpad.DialRequest
 import kotlinx.coroutines.flow.drop
 import ceid.katefidis.calchas.data.matching
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -156,14 +157,13 @@ enum class Tab(val label: Int, val selected: ImageVector, val unselected: ImageV
 @Composable
 fun MainScreen(
     vm: HomeViewModel,
-    initialTab: Tab,
-    initialNumber: String,
+    dialRequest: DialRequest?,
     openRequest: OpenRequest?,
     onSettings: () -> Unit,
     onInsights: () -> Unit,
     onFinishSetup: () -> Unit,
 ) {
-    var tab by rememberSaveable { mutableStateOf(initialTab) }
+    var tab by rememberSaveable { mutableStateOf(if (dialRequest != null) Tab.KEYPAD else Tab.FOR_YOU) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val failed = stringResource(R.string.could_not_start)
@@ -182,6 +182,7 @@ fun MainScreen(
         vm.refresh()
         onPauseOrDispose { }
     }
+    LaunchedEffect(dialRequest) { if (dialRequest != null) { vm.dismiss(); tab = Tab.KEYPAD } }
     LaunchedEffect(openRequest) { openRequest?.let { vm.openKey(it.key, it.origin) } }
 
     val detail: @Composable (Selection, Modifier) -> Unit = { sel, modifier ->
@@ -189,8 +190,9 @@ fun MainScreen(
             selection = sel,
             history = snapshot.timeline.filter { it.person.key == sel.person.key }.take(20),
             showPhotos = settings.showPhotos,
-            onCommunicate = { ch -> notify(vm.communicate(sel.person, ch, sel.origin)) },
+            onCommunicate = { ch, number -> notify(vm.communicate(sel.person, ch, number, sel.origin)) },
             onAddContact = vm::addContact,
+            onBlock = { vm.setBlocked(sel.person, it) },
             onClose = vm::dismiss,
             modifier = modifier,
         )
@@ -218,7 +220,7 @@ fun MainScreen(
                                 Tab.FOR_YOU -> ForYou(vm, forYouList, onSettings, onInsights, onFinishSetup) { tab = it }
                                 Tab.RECENTS -> Recents(vm, recentsList)
                                 Tab.CONTACTS -> Contacts(vm, contactsList, contactsFilter)
-                                Tab.KEYPAD -> DialpadContent(initialNumber, onCall = { ok -> notify(ok) })
+                                Tab.KEYPAD -> DialpadContent(dialRequest, onCall = { ok -> notify(ok) })
                             }
                         }
                     }

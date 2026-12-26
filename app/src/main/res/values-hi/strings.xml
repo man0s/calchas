@@ -34,6 +34,17 @@
     <string name="unknown_caller">अज्ञात कॉलर</string>
     <string name="incoming_call">इनकमिंग कॉल</string>
     <string name="calling">कॉल हो रही है…</string>
+    <string name="merge_calls">मर्ज करें</string>
+    <string name="add_call">कॉल जोड़ें</string>
+    <string name="swap_calls">इस कॉल पर जाएं</string>
+    <string name="conference_call">कॉन्फ़्रेंस कॉल</string>
+    <string name="block">ब्लॉक करें</string>
+    <string name="unblock">अनब्लॉक करें</string>
+    <string name="block_title">%1$s को ब्लॉक करें?</string>
+    <string name="block_body">इस व्यक्ति के सभी नंबरों से आने वाले कॉल और SMS अस्वीकार किए जाएंगे। WhatsApp, Viber और अन्य ऐप के संदेशों पर असर नहीं पड़ेगा।</string>
+    <string name="blocked_numbers">ब्लॉक किए गए नंबर</string>
+    <string name="blocked_numbers_summary">फ़ोन की सूची देखें और बदलें</string>
+    <string name="choose_sim">इस कॉल के लिए सिम चुनें</string>
     <string name="call_ongoing">कॉल पर</string>
     <string name="call_on_hold">होल्ड पर</string>
     <string name="answer">जवाब दें</string>

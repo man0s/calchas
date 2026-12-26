@@ -28,6 +28,7 @@ import ceid.katefidis.calchas.predictor.Suggestion
 import ceid.katefidis.calchas.predictor.Reason
 import ceid.katefidis.calchas.telecom.AudioUi
 import ceid.katefidis.calchas.telecom.CallUi
+import ceid.katefidis.calchas.telecom.Participant
 import ceid.katefidis.calchas.ui.dialpad.Keypad
 import ceid.katefidis.calchas.ui.components.AppLogo
 import androidx.compose.foundation.layout.Row
@@ -138,7 +139,7 @@ class ScreenshotTest(private val variant: Variant) {
     fun details() = capture("details") {
         PersonDetail(
             selection = Selection(people[0], listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS), Origin.SUGGESTION, "s:c:1"),
-            history = history, showPhotos = false, onCommunicate = {}, onAddContact = {}, onClose = {},
+            history = history, showPhotos = false, onCommunicate = { _, _ -> }, onAddContact = {}, onClose = {},
         )
     }
 
@@ -150,5 +151,22 @@ class ScreenshotTest(private val variant: Variant) {
     @Test
     fun incomingCall() = capture("incoming_call") {
         InCallScreen(listOf(CallUi(1, Call.STATE_RINGING, people[2].number, people[2].name, null, null, canHold = true)), AudioUi())
+    }
+
+    @Test
+    fun twoCalls() = capture("two_calls") {
+        InCallScreen(
+            listOf(
+                CallUi(1, Call.STATE_ACTIVE, people[2].number, people[2].name, null, null, canHold = true, canMerge = true),
+                CallUi(2, Call.STATE_HOLDING, people[1].number, people[1].name, null, null, canHold = true, canMerge = true),
+            ),
+            AudioUi(),
+        )
+    }
+
+    @Test
+    fun conference() = capture("conference") {
+        val joined = listOf(Participant(2, people[2].name, canHangUp = true), Participant(3, people[1].name, canHangUp = true))
+        InCallScreen(listOf(CallUi(1, Call.STATE_ACTIVE, null, null, null, null, canHold = true, isConference = true, participants = joined)), AudioUi())
     }
 }

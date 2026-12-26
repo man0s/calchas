@@ -1,5 +1,7 @@
 package ceid.katefidis.calchas
 
+import ceid.katefidis.calchas.data.BlockedNumbers
+import kotlinx.coroutines.launch
 import ceid.katefidis.calchas.surfaces.Surfaces
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,12 +28,14 @@ class AppGraph(val context: Context) {
     val database = CalchasDatabase.create(context)
     val phoneNumbers = PhoneNumbers(context)
     val contacts = ContactDirectory(context.contentResolver, phoneNumbers) { capabilities.contacts }
+    val blocked = BlockedNumbers(context, phoneNumbers) { capabilities.isDefaultDialer }
     val deviceContext = DeviceContext(context)
     val launcher = Launcher(context)
     val repository = CommunicationRepository(
         db = database,
         settings = settings,
         contacts = contacts,
+        blocked = blocked,
         callLog = CallLogSource(context.contentResolver, contacts),
         sms = SmsSource(context.contentResolver, contacts),
         capabilities = capabilities,
@@ -52,6 +56,10 @@ class CalchasApp : Application() {
         super.onCreate()
         graph = AppGraph(this)
         CallNotifications.createChannels(this)
+        // Android forgets the activity updates on reboot; ask again while the option is on.
+        graph.appScope.launch {
+            if (graph.settings.current().useActivity && graph.capabilities.activityRecognition) graph.deviceContext.setActivityUpdates(true)
+        }
     }
 }
 

@@ -1,5 +1,10 @@
 package ceid.katefidis.calchas.ui.incall
 
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.filled.AddIcCall
+import androidx.compose.material.icons.automirrored.filled.CallMerge
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.FilledTonalButton
 import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.ltr
 import androidx.compose.foundation.layout.Arrangement
@@ -51,8 +56,8 @@ import kotlinx.coroutines.delay
 
 /** Incoming call (answer/decline) or ongoing call (mute, speaker, hold, keypad, hang up) for [calls]. */
 @Composable
-fun InCallScreen(calls: List<CallUi>, audio: AudioUi) {
-    val primary = calls.firstOrNull { it.isRinging } ?: calls.firstOrNull { it.isActive || it.isDialing } ?: calls.firstOrNull() ?: return
+fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}) {
+    val primary = calls.firstOrNull { it.isRinging } ?: calls.firstOrNull { it.needsSim } ?: calls.firstOrNull { it.isActive || it.isDialing } ?: calls.firstOrNull() ?: return
     val others = calls.filter { it.id != primary.id }
     var keypad by remember { mutableStateOf(false) }
     var digits by remember { mutableStateOf("") }
@@ -60,20 +65,30 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             others.forEach { o ->
+                val resume = Modifier.clickable(enabled = o.isOnHold && !primary.isRinging, onClickLabel = stringResource(R.string.swap_calls)) { CallManager.toggleHold(o.id) }
                 Text(
-                    stringResource(R.string.other_call, o.name?.let(::isolate) ?: ltr(o.number.orEmpty()), stringResource(if (o.isOnHold) R.string.call_on_hold else R.string.call_ongoing)),
+                    modifier = resume.padding(12.dp),
+                    text =
+                    stringResource(R.string.other_call, titleOf(o), stringResource(if (o.isOnHold) R.string.call_on_hold else R.string.call_ongoing)),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Spacer(Modifier.height(32.dp))
-            val title = primary.name?.let(::isolate) ?: primary.number?.let(::ltr) ?: stringResource(R.string.unknown_caller)
+            val title = titleOf(primary)
             Avatar(title, primary.photoUri?.let(android.net.Uri::parse), size = 112.dp)
             Spacer(Modifier.height(16.dp))
             Text(title, style = MaterialTheme.typography.headlineMedium)
             if (primary.name != null) primary.number?.let { Text(ltr(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Spacer(Modifier.height(8.dp))
             Text(status(primary), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            primary.participants.forEach { p ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(p.name?.let(::isolate) ?: stringResource(R.string.unknown_caller), style = MaterialTheme.typography.bodyLarge)
+                    if (p.canHangUp) IconButton(onClick = { CallManager.hangUp(p.id) }) { Icon(Icons.Default.CallEnd, stringResource(R.string.hang_up), tint = CallRed) }
+                    else Spacer(Modifier.height(48.dp))
+                }
+            }
             if (keypad) Text(digits, style = MaterialTheme.typography.headlineSmall)
 
             Spacer(Modifier.weight(1f))
@@ -82,6 +97,14 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi) {
                     RoundAction(Icons.Default.CallEnd, stringResource(R.string.decline), CallRed) { CallManager.reject(primary.id) }
                     RoundAction(Icons.Default.Call, stringResource(R.string.answer), CallGreen) { CallManager.answer(primary.id) }
                 }
+            } else if (primary.needsSim) {
+                primary.sims.forEach { sim ->
+                    FilledTonalButton(onClick = { CallManager.chooseSim(primary.id, sim) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).height(56.dp)) {
+                        Text(sim.label)
+                    }
+                }
+                Spacer(Modifier.height(24.dp))
+                RoundAction(Icons.Default.CallEnd, stringResource(R.string.cancel), CallRed) { CallManager.hangUp(primary.id) }
             } else {
                 if (keypad) {
                     Keypad(onKey = { d -> digits += d; CallManager.dtmf(primary.id, d) })
@@ -97,12 +120,22 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                     Toggle(Icons.Default.Dialpad, stringResource(R.string.keypad), keypad) { keypad = !keypad }
                     RoundAction(Icons.Default.CallEnd, stringResource(R.string.hang_up), CallRed) { CallManager.hangUp(primary.id) }
-                    Spacer(Modifier.size(64.dp))
+                    when {
+                        primary.canMerge -> Toggle(Icons.AutoMirrored.Filled.CallMerge, stringResource(R.string.merge_calls), false) { CallManager.merge(primary.id) }
+                        others.isEmpty() && !primary.isDialing -> Toggle(Icons.Default.AddIcCall, stringResource(R.string.add_call), false, onAddCall)
+                        else -> Spacer(Modifier.size(64.dp))
+                    }
                 }
             }
             Spacer(Modifier.height(24.dp))
         }
     }
+}
+
+@Composable
+private fun titleOf(call: CallUi): String = when {
+    call.isConference -> stringResource(R.string.conference_call)
+    else -> call.name?.let(::isolate) ?: call.number?.let(::ltr) ?: stringResource(R.string.unknown_caller)
 }
 
 @Composable
@@ -113,11 +146,11 @@ private fun status(call: CallUi): String {
     }
     return when {
         call.isRinging -> stringResource(R.string.incoming_call)
+        call.needsSim -> stringResource(R.string.choose_sim)
         call.isDialing -> stringResource(R.string.calling)
         call.isOnHold -> stringResource(R.string.call_on_hold)
         call.connectedAtMillis != null -> {
-            val s = ((now - call.connectedAtMillis) / 1000).coerceAtLeast(0)
-            "%d:%02d".format(s / 60, s % 60)
+            android.text.format.DateUtils.formatElapsedTime(((now - call.connectedAtMillis) / 1000).coerceAtLeast(0))
         }
         else -> stringResource(R.string.call_ongoing)
     }

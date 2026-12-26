@@ -34,6 +34,17 @@
     <string name="unknown_caller">Nieznany rozmówca</string>
     <string name="incoming_call">Połączenie przychodzące</string>
     <string name="calling">Łączenie…</string>
+    <string name="merge_calls">Połącz</string>
+    <string name="add_call">Dodaj połączenie</string>
+    <string name="swap_calls">Przejdź do tego połączenia</string>
+    <string name="conference_call">Połączenie konferencyjne</string>
+    <string name="block">Zablokuj</string>
+    <string name="unblock">Odblokuj</string>
+    <string name="block_title">Zablokować: %1$s?</string>
+    <string name="block_body">Połączenia i SMS-y ze wszystkich numerów tej osoby będą odrzucane. Wiadomości w WhatsApp, Viber i innych aplikacjach pozostaną bez zmian.</string>
+    <string name="blocked_numbers">Zablokowane numery</string>
+    <string name="blocked_numbers_summary">Zobacz i zmień listę telefonu</string>
+    <string name="choose_sim">Wybierz kartę SIM do tego połączenia</string>
     <string name="call_ongoing">W trakcie rozmowy</string>
     <string name="call_on_hold">Wstrzymane</string>
     <string name="answer">Odbierz</string>

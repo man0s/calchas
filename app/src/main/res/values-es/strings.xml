@@ -34,6 +34,17 @@
     <string name="unknown_caller">Llamada desconocida</string>
     <string name="incoming_call">Llamada entrante</string>
     <string name="calling">Llamando…</string>
+    <string name="merge_calls">Combinar</string>
+    <string name="add_call">Añadir llamada</string>
+    <string name="swap_calls">Cambiar a esta llamada</string>
+    <string name="conference_call">Llamada de conferencia</string>
+    <string name="block">Bloquear</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="block_title">¿Bloquear a %1$s?</string>
+    <string name="block_body">Se rechazarán las llamadas y los SMS de todos sus números. Los mensajes en WhatsApp, Viber y otras aplicaciones no se ven afectados.</string>
+    <string name="blocked_numbers">Números bloqueados</string>
+    <string name="blocked_numbers_summary">Ver y cambiar la lista del teléfono</string>
+    <string name="choose_sim">Elige una SIM para esta llamada</string>
     <string name="call_ongoing">En llamada</string>
     <string name="call_on_hold">En espera</string>
     <string name="answer">Responder</string>

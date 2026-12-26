@@ -1,5 +1,8 @@
 package ceid.katefidis.calchas.ui.settings
 
+import ceid.katefidis.calchas.surfaces.quietly
+import androidx.compose.material.icons.filled.Block
+import android.telecom.TelecomManager
 import android.Manifest
 import android.app.role.RoleManager
 import android.content.Intent
@@ -150,6 +153,13 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
                         SliderRow(4, n, stringResource(R.string.frequency_weight), "wf %.1f · wr %.1f".format(s.frequencyWeight, 1 - s.frequencyWeight), s.frequencyWeight.toFloat(), 0f..1f, 9) { v ->
                             update { it.copy(frequencyWeight = Math.round(v * 10) / 10.0) }
                         }
+                    }
+                }
+            }
+            if (caps.isDefaultDialer) item {
+                Section(null) {
+                    SettingRow(0, 1, stringResource(R.string.blocked_numbers), stringResource(R.string.blocked_numbers_summary), Icons.Default.Block) {
+                        quietly { context.startActivity(context.getSystemService(TelecomManager::class.java).createManageBlockedNumbersIntent()) }
                     }
                 }
             }

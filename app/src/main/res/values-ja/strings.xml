@@ -34,6 +34,17 @@
     <string name="unknown_caller">不明な発信者</string>
     <string name="incoming_call">着信</string>
     <string name="calling">発信中…</string>
+    <string name="merge_calls">統合</string>
+    <string name="add_call">通話を追加</string>
+    <string name="swap_calls">この通話に切り替え</string>
+    <string name="conference_call">グループ通話</string>
+    <string name="block">ブロック</string>
+    <string name="unblock">ブロックを解除</string>
+    <string name="block_title">%1$sをブロックしますか？</string>
+    <string name="block_body">この人のすべての番号からの着信と SMS が拒否されます。WhatsApp、Viber などのアプリのメッセージには影響しません。</string>
+    <string name="blocked_numbers">ブロック中の番号</string>
+    <string name="blocked_numbers_summary">スマートフォンのリストを表示・変更</string>
+    <string name="choose_sim">この通話に使う SIM を選択</string>
     <string name="call_ongoing">通話中</string>
     <string name="call_on_hold">保留中</string>
     <string name="answer">応答</string>

@@ -40,13 +40,20 @@ class Launcher(private val context: Context) {
         false
     }
 
-    /** Returns false when nothing could be started. [number] is E.164. */
+    /** Returns false when nothing could be started. [number] is E.164, or for calls anything that can be dialled. */
     @SuppressLint("MissingPermission")
     fun start(channel: Channel, number: String?): Boolean {
         if (channel == Channel.CALL) {
             number ?: return false
-            context.getSystemService(TelecomManager::class.java).placeCall(Uri.fromParts("tel", number, null), null)
-            return true
+            val uri = Uri.fromParts("tel", number, null)
+            return try {
+                context.getSystemService(TelecomManager::class.java).placeCall(uri, null); true
+            } catch (_: SecurityException) {
+                // Neither the default Phone app nor allowed to call: hand the number to the one that is.
+                try {
+                    context.startActivity(Intent(Intent.ACTION_DIAL, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); true
+                } catch (_: ActivityNotFoundException) { false }
+            }
         }
         val digits = number?.filter(Char::isDigit)
         val intent = when (channel) {

@@ -70,6 +70,7 @@ class CommunicationRepository(
     private val db: CalchasDatabase,
     private val settings: SettingsRepository,
     private val contacts: ContactDirectory,
+    private val blocked: BlockedNumbers,
     private val callLog: CallLogSource,
     private val sms: SmsSource,
     private val capabilities: Capabilities,
@@ -83,8 +84,12 @@ class CommunicationRepository(
 
     private class History(val observed: List<Observed>) {
         val interactions = observed.map { it.interaction }
-        val people: Map<String, Person> = observed.associate { it.interaction.contactKey to it.person }
+        /** Each person with the number of the newest interaction (the list is newest first). */
+        val people: Map<String, Person> = observed.asReversed().associate { it.interaction.contactKey to it.person }
     }
+
+    /** The history of the last [refresh], so opening a person does not read all sources again. */
+    @Volatile private var latest: History? = null
 
     private suspend fun loadHistory(now: Long, s: UserSettings): History = withContext(Dispatchers.IO) {
         val since = now - HISTORY_DAYS * DAY_MS
@@ -97,7 +102,7 @@ class CommunicationRepository(
             if (!s.useMessengers && e.direction != Direction.OUTGOING.name) return@mapNotNull null
             // Resolve again on every load: someone first seen by name may have become a contact since,
             // and must then be the same person as in the call log, not a second entry.
-            val person = contacts.byKey(e.contactKey)
+            val person = contacts.byKey(e.contactKey)?.let { p -> if (e.number in p.numbers) p.copy(number = e.number) else p }
                 ?: e.number?.let(contacts::forNumber)?.takeIf { it.isContact }
                 ?: contacts.forName(e.displayName).takeIf { it.isContact }
                 ?: Person(e.contactKey, e.displayName, e.number, null, null)
@@ -139,15 +144,18 @@ class CommunicationRepository(
     suspend fun refresh(): Snapshot = withContext(Dispatchers.Default) {
         val s = settings.current()
         val now = clock()
-        val history = loadHistory(now, s)
+        val history = loadHistory(now, s).also { latest = it }
         val context = PredictionContext(now, ZoneId.systemDefault())
         val adaptive = learn(history.interactions)
+        // Blocked people are not suggested; rank a few more so that the list stays full.
+        val hidden = blocked.all().let { list -> history.people.filterValues { it.isBlockedIn(list) }.keys }
+        val wanted = s.suggestionCount + hidden.size
         val ranked = when (s.algorithm) {
             Algorithm.CLASSIC -> ClassicFrPredictor(s.frequencyWindowDays, s.recencyWindowHours, s.frequencyWeight)
-                .rank(history.interactions, context, s.suggestionCount)
-            Algorithm.ADAPTIVE -> learnMutex.withLock { adaptive.rank(history.interactions, context, s.suggestionCount) }
+                .rank(history.interactions, context, wanted)
+            Algorithm.ADAPTIVE -> learnMutex.withLock { adaptive.rank(history.interactions, context, wanted) }
         }
-        val suggestions = ranked.mapNotNull { sg ->
+        val suggestions = ranked.filter { it.contactKey !in hidden }.take(s.suggestionCount).mapNotNull { sg ->
             val person = history.people[sg.contactKey] ?: return@mapNotNull null
             val dist = channelPredictor.distribution(sg.contactKey, history.interactions, context)
             SuggestedPerson(person, sg, dist.entries.sortedByDescending { it.value }.map { it.key })
@@ -163,8 +171,8 @@ class CommunicationRepository(
     /** Channels for any person, best first, for the quick actions sheet. */
     suspend fun channelsFor(person: Person): List<Channel> = withContext(Dispatchers.Default) {
         val now = clock()
-        val s = settings.current()
-        channelPredictor.distribution(person.key, loadHistory(now, s).interactions, PredictionContext(now))
+        val history = latest ?: loadHistory(now, settings.current())
+        channelPredictor.distribution(person.key, history.interactions, PredictionContext(now))
             .entries.sortedByDescending { it.value }.map { it.key }
     }
 
@@ -224,6 +232,7 @@ class CommunicationRepository(
         db.messengerEvents().deleteAll()
         db.suggestionEvents().deleteAll()
         settings.resetLearningAndSecret()
+        latest = null
         _snapshot.value = Snapshot()
     }
 

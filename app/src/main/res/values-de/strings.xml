@@ -34,6 +34,17 @@
     <string name="unknown_caller">Unbekannter Anrufer</string>
     <string name="incoming_call">Eingehender Anruf</string>
     <string name="calling">Wird angerufen…</string>
+    <string name="merge_calls">Zusammenführen</string>
+    <string name="add_call">Anruf hinzufügen</string>
+    <string name="swap_calls">Zu diesem Anruf wechseln</string>
+    <string name="conference_call">Telefonkonferenz</string>
+    <string name="block">Blockieren</string>
+    <string name="unblock">Blockierung aufheben</string>
+    <string name="block_title">%1$s blockieren?</string>
+    <string name="block_body">Anrufe und SMS von allen Nummern dieser Person werden abgelehnt. Nachrichten in WhatsApp, Viber und anderen Apps sind nicht betroffen.</string>
+    <string name="blocked_numbers">Blockierte Nummern</string>
+    <string name="blocked_numbers_summary">Die Liste des Telefons ansehen und ändern</string>
+    <string name="choose_sim">SIM für diesen Anruf wählen</string>
     <string name="call_ongoing">Im Gespräch</string>
     <string name="call_on_hold">Gehalten</string>
     <string name="answer">Annehmen</string>

@@ -34,6 +34,17 @@
     <string name="unknown_caller">Penelepon tidak dikenal</string>
     <string name="incoming_call">Panggilan masuk</string>
     <string name="calling">Memanggil…</string>
+    <string name="merge_calls">Gabungkan</string>
+    <string name="add_call">Tambah panggilan</string>
+    <string name="swap_calls">Beralih ke panggilan ini</string>
+    <string name="conference_call">Panggilan konferensi</string>
+    <string name="block">Blokir</string>
+    <string name="unblock">Buka blokir</string>
+    <string name="block_title">Blokir %1$s?</string>
+    <string name="block_body">Panggilan dan SMS dari semua nomor orang ini akan ditolak. Pesan di WhatsApp, Viber, dan aplikasi lain tidak terpengaruh.</string>
+    <string name="blocked_numbers">Nomor yang diblokir</string>
+    <string name="blocked_numbers_summary">Lihat dan ubah daftar di ponsel</string>
+    <string name="choose_sim">Pilih SIM untuk panggilan ini</string>
     <string name="call_ongoing">Dalam panggilan</string>
     <string name="call_on_hold">Ditahan</string>
     <string name="answer">Jawab</string>

@@ -6,7 +6,7 @@ Calchas is a Phone app that suggests who you are likely to contact next. Everyth
 
 ## What Calchas reads
 
-- **Contacts and call log**, as your default Phone app, to show recents and to make suggestions.
+- **Contacts and call log**, as your default Phone app, to show recents and to make suggestions. From the contacts Calchas also reads which numbers have an account on Viber, WhatsApp, Signal or Telegram, where those apps have noted it, to open them with the right number. If you block someone, the numbers are added to the blocked list of your phone, which Android keeps; Calchas reads that list so as not to suggest them.
 - **Messenger notifications (optional, off until you turn it on):** the sender's name and the time of notifications from Viber, WhatsApp, Signal and Telegram. Calchas never reads message text or group chats.
 - **Physical activity (optional, off until you turn it on):** whether you are still, walking or in a vehicle when you start a call or message.
 - **Research build only** (not the Google Play version): the SMS history.
@@ -39,7 +39,7 @@ Use the developer contact shown on the app's Google Play page.
 
 ## Τι διαβάζει
 
-- **Επαφές και αρχείο κλήσεων**, ως προεπιλεγμένη εφαρμογή Τηλεφώνου, για τις πρόσφατες και τις προτάσεις.
+- **Επαφές και αρχείο κλήσεων**, ως προεπιλεγμένη εφαρμογή Τηλεφώνου, για τις πρόσφατες και τις προτάσεις. Από τις επαφές διαβάζει και ποιοι αριθμοί έχουν λογαριασμό σε Viber, WhatsApp, Signal ή Telegram, όπου το έχουν σημειώσει αυτές οι εφαρμογές, ώστε να τις ανοίγει με τον σωστό αριθμό. Αν βάλετε κάποιον σε φραγή, οι αριθμοί μπαίνουν στη λίστα φραγής του κινητού, την οποία κρατά το Android· το Calchas τη διαβάζει για να μην τους προτείνει.
 - **Ειδοποιήσεις εφαρμογών μηνυμάτων (προαιρετικά, απενεργοποιημένες μέχρι να τις ενεργοποιήσετε):** όνομα αποστολέα και ώρα από Viber, WhatsApp, Signal και Telegram. Δεν διαβάζει ποτέ το κείμενο ή ομαδικές συζητήσεις.
 - **Σωματική δραστηριότητα (προαιρετικά):** αν είστε ακίνητοι, περπατάτε ή είστε σε όχημα τη στιγμή που ξεκινάτε κλήση ή μήνυμα.
 - **Μόνο στην ερευνητική έκδοση** (όχι στο Google Play): το ιστορικό SMS.

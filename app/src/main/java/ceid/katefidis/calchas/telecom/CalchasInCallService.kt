@@ -33,6 +33,14 @@ class CalchasInCallService : InCallService() {
         }
 
         override fun onDetailsChanged(call: Call, details: Call.Details) = CallManager.publish()
+
+        // Merging: the joined calls become children of a conference, which is a call of its own.
+        override fun onParentChanged(call: Call, parent: Call?) {
+            CallManager.publish()
+            CallNotifications.update(this@CalchasInCallService, call)
+        }
+        override fun onChildrenChanged(call: Call, children: List<Call>) = CallManager.publish()
+        override fun onConferenceableCallsChanged(call: Call, conferenceableCalls: List<Call>) = CallManager.publish()
     }
 
     override fun onCreate() {
@@ -51,14 +59,15 @@ class CalchasInCallService : InCallService() {
         CallManager.add(call)
         val number = call.details.handle?.schemeSpecificPart
         scope.launch(Dispatchers.IO) {
-            val person = runCatching { graph.contacts.forNumber(number) }.getOrNull()
+            val person = runCatching { graph.contacts.identify(number) }.getOrNull()
             launch(Dispatchers.Main) {
                 CallManager.setIdentity(call, person?.number ?: number, person?.name?.takeIf { person.isContact }, person?.photoUri?.toString())
                 CallNotifications.update(this@CalchasInCallService, call)
             }
         }
         CallNotifications.update(this, call)
-        if (CallManager.stateOf(call) != Call.STATE_RINGING) {
+        // A ringing call opens through its notification; without notifications nothing would show it.
+        if (CallManager.stateOf(call) != Call.STATE_RINGING || !CallNotifications.canShowIncoming(this)) {
             startActivity(InCallActivity.intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
@@ -80,7 +89,7 @@ class CalchasInCallService : InCallService() {
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     override fun onCallEndpointChanged(callEndpoint: CallEndpoint) {
-        CallManager.onAudio(CallManager.audio.value.muted, callEndpoint.endpointType == CallEndpoint.TYPE_SPEAKER)
+        CallManager.onAudio(CallManager.audio.value.muted, callEndpoint.endpointType == CallEndpoint.TYPE_SPEAKER, CallManager.audio.value.canSpeaker)
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

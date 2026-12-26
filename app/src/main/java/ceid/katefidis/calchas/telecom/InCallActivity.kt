@@ -1,5 +1,6 @@
 package ceid.katefidis.calchas.telecom
 
+import ceid.katefidis.calchas.MainActivity
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -29,6 +30,7 @@ class InCallActivity : ComponentActivity() {
         setShowWhenLocked(true)
         setTurnScreenOn(true)
         enableEdgeToEdge()
+        if (savedInstanceState == null) answerIfAsked(intent)
         proximity = getSystemService(PowerManager::class.java)
             .takeIf { it.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK) }
             ?.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "calchas:in-call")
@@ -43,9 +45,22 @@ class InCallActivity : ComponentActivity() {
                     val near = calls.any { !it.isRinging } && !audio.speaker
                     proximity?.let { if (near && !it.isHeld) it.acquire(3 * 60 * 60_000L) else if (!near && it.isHeld) it.release() }
                 }
-                InCallScreen(calls, audio)
+                InCallScreen(calls, audio, onAddCall = {
+                    // The keypad of the app; the notification leads back to the call.
+                    startActivity(Intent(Intent.ACTION_DIAL).setClass(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                })
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        answerIfAsked(intent)
+    }
+
+    /** The Answer button of the notification. */
+    private fun answerIfAsked(intent: Intent) {
+        if (intent.action == ANSWER) CallManager.answer(intent.getIntExtra(CallActionReceiver.EXTRA_ID, 0))
     }
 
     // The proximity lock must outlive onPause: the screen turning off near the ear pauses the activity.
@@ -56,6 +71,8 @@ class InCallActivity : ComponentActivity() {
     }
 
     companion object {
+        const val ANSWER = "ceid.katefidis.calchas.ANSWER"
+
         fun intent(context: Context) = Intent(context, InCallActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
     }

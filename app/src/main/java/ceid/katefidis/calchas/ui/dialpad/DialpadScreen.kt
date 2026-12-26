@@ -101,21 +101,27 @@ private fun Key(digit: String, letters: String, modifier: Modifier, onKey: (Char
     }
 }
 
+/** A number another app asked to dial (a tel: link). A new object each time, so the same link works twice. */
+class DialRequest(val number: String)
+
 /** The keypad tab: matching contacts, the number, the pad and a call button. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DialpadContent(initialNumber: String, onCall: (Boolean) -> Unit) {
+fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
     val graph = LocalContext.current.graph
     val scope = rememberCoroutineScope()
-    var number by rememberSaveable { mutableStateOf(initialNumber) }
+    var number by rememberSaveable(request) { mutableStateOf(request?.number.orEmpty()) }
     val matches by produceState(emptyList(), number) {
         value = withContext(Dispatchers.IO) { if (number.length < 3) emptyList() else graph.contacts.search(number).take(3) }
     }
 
     fun call(raw: String) {
-        val person = graph.contacts.forNumber(raw)
-        val ok = person != null && graph.launcher.start(Channel.CALL, person.number)
-        if (ok) scope.launch { graph.repository.recordChoice(person, Channel.CALL, Origin.DIALPAD) }
+        // Dialled exactly as typed and before anything else: short numbers such as 112 and codes such
+        // as *123# belong to no person, and an emergency call must not wait for the contacts.
+        val ok = graph.launcher.start(Channel.CALL, raw)
+        if (ok) scope.launch {
+            withContext(Dispatchers.IO) { graph.contacts.forNumber(raw) }?.let { graph.repository.recordChoice(it, Channel.CALL, Origin.DIALPAD) }
+        }
         onCall(ok)
     }
 

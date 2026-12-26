@@ -34,6 +34,17 @@
     <string name="unknown_caller">알 수 없는 발신자</string>
     <string name="incoming_call">수신 전화</string>
     <string name="calling">전화 거는 중…</string>
+    <string name="merge_calls">통화 병합</string>
+    <string name="add_call">통화 추가</string>
+    <string name="swap_calls">이 통화로 전환</string>
+    <string name="conference_call">다자간 통화</string>
+    <string name="block">차단</string>
+    <string name="unblock">차단 해제</string>
+    <string name="block_title">%1$s님을 차단할까요?</string>
+    <string name="block_body">이 사람의 모든 번호에서 오는 전화와 SMS가 거부됩니다. WhatsApp, Viber 등 다른 앱의 메시지에는 영향이 없습니다.</string>
+    <string name="blocked_numbers">차단된 번호</string>
+    <string name="blocked_numbers_summary">휴대전화의 목록 보기 및 변경</string>
+    <string name="choose_sim">이 통화에 사용할 SIM 선택</string>
     <string name="call_ongoing">통화 중</string>
     <string name="call_on_hold">대기 중</string>
     <string name="answer">받기</string>

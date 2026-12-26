@@ -34,6 +34,17 @@
     <string name="unknown_caller">Bilinmeyen arayan</string>
     <string name="incoming_call">Gelen arama</string>
     <string name="calling">Aranıyor…</string>
+    <string name="merge_calls">Birleştir</string>
+    <string name="add_call">Arama ekle</string>
+    <string name="swap_calls">Bu aramaya geç</string>
+    <string name="conference_call">Konferans görüşmesi</string>
+    <string name="block">Engelle</string>
+    <string name="unblock">Engeli kaldır</string>
+    <string name="block_title">%1$s engellensin mi?</string>
+    <string name="block_body">Bu kişinin tüm numaralarından gelen aramalar ve SMS’ler reddedilir. WhatsApp, Viber ve diğer uygulamalardaki mesajlar etkilenmez.</string>
+    <string name="blocked_numbers">Engellenen numaralar</string>
+    <string name="blocked_numbers_summary">Telefonun listesini görün ve değiştirin</string>
+    <string name="choose_sim">Bu arama için SIM seçin</string>
     <string name="call_ongoing">Görüşmede</string>
     <string name="call_on_hold">Beklemede</string>
     <string name="answer">Yanıtla</string>

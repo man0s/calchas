@@ -34,6 +34,17 @@
     <string name="unknown_caller">不明來電者</string>
     <string name="incoming_call">來電</string>
     <string name="calling">撥號中…</string>
+    <string name="merge_calls">合併</string>
+    <string name="add_call">新增通話</string>
+    <string name="swap_calls">切換至此通話</string>
+    <string name="conference_call">電話會議</string>
+    <string name="block">封鎖</string>
+    <string name="unblock">解除封鎖</string>
+    <string name="block_title">要封鎖%1$s嗎？</string>
+    <string name="block_body">來自此人所有號碼的來電和簡訊都會遭到拒絕。WhatsApp、Viber 等應用程式中的訊息不受影響。</string>
+    <string name="blocked_numbers">已封鎖的號碼</string>
+    <string name="blocked_numbers_summary">查看及變更手機的清單</string>
+    <string name="choose_sim">選擇此通話使用的 SIM 卡</string>
     <string name="call_ongoing">通話中</string>
     <string name="call_on_hold">保留中</string>
     <string name="answer">接聽</string>

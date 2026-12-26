@@ -34,6 +34,17 @@
     <string name="unknown_caller">Onbekende beller</string>
     <string name="incoming_call">Inkomend gesprek</string>
     <string name="calling">Bellen…</string>
+    <string name="merge_calls">Samenvoegen</string>
+    <string name="add_call">Gesprek toevoegen</string>
+    <string name="swap_calls">Naar dit gesprek</string>
+    <string name="conference_call">Telefonische vergadering</string>
+    <string name="block">Blokkeren</string>
+    <string name="unblock">Blokkering opheffen</string>
+    <string name="block_title">%1$s blokkeren?</string>
+    <string name="block_body">Oproepen en sms’jes van alle nummers van deze persoon worden geweigerd. Berichten in WhatsApp, Viber en andere apps blijven binnenkomen.</string>
+    <string name="blocked_numbers">Geblokkeerde nummers</string>
+    <string name="blocked_numbers_summary">De lijst van de telefoon bekijken en wijzigen</string>
+    <string name="choose_sim">Kies een simkaart voor dit gesprek</string>
     <string name="call_ongoing">In gesprek</string>
     <string name="call_on_hold">In de wacht</string>
     <string name="answer">Opnemen</string>

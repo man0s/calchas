@@ -47,6 +47,17 @@
     <string name="unknown_caller">Unknown caller</string>
     <string name="incoming_call">Incoming call</string>
     <string name="calling">Calling…</string>
+    <string name="merge_calls">Merge</string>
+    <string name="add_call">Add call</string>
+    <string name="swap_calls">Switch to this call</string>
+    <string name="conference_call">Conference call</string>
+    <string name="block">Block</string>
+    <string name="unblock">Unblock</string>
+    <string name="block_title">Block %1$s?</string>
+    <string name="block_body">Calls and SMS from all their numbers will be rejected. Messages in WhatsApp, Viber and other apps are not affected.</string>
+    <string name="blocked_numbers">Blocked numbers</string>
+    <string name="blocked_numbers_summary">See and change the list of your phone</string>
+    <string name="choose_sim">Choose a SIM for this call</string>
     <string name="call_ongoing">On call</string>
     <string name="call_on_hold">On hold</string>
     <string name="other_call" translatable="false">%1$s · %2$s</string>

@@ -34,6 +34,17 @@
     <string name="unknown_caller">Невідомий абонент</string>
     <string name="incoming_call">Вхідний дзвінок</string>
     <string name="calling">Виклик…</string>
+    <string name="merge_calls">Об’єднати</string>
+    <string name="add_call">Додати виклик</string>
+    <string name="swap_calls">Перейти до цього виклику</string>
+    <string name="conference_call">Конференц-виклик</string>
+    <string name="block">Заблокувати</string>
+    <string name="unblock">Розблокувати</string>
+    <string name="block_title">Заблокувати: %1$s?</string>
+    <string name="block_body">Виклики та SMS з усіх номерів цієї людини відхилятимуться. На повідомлення у WhatsApp, Viber та інших застосунках це не впливає.</string>
+    <string name="blocked_numbers">Заблоковані номери</string>
+    <string name="blocked_numbers_summary">Переглянути та змінити список телефона</string>
+    <string name="choose_sim">Виберіть SIM-карту для дзвінка</string>
     <string name="call_ongoing">Розмова триває</string>
     <string name="call_on_hold">На утриманні</string>
     <string name="answer">Відповісти</string>

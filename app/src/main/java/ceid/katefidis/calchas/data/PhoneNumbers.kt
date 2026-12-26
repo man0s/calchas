@@ -1,5 +1,6 @@
 package ceid.katefidis.calchas.data
 
+import java.util.concurrent.ConcurrentHashMap
 import android.content.Context
 import android.telephony.TelephonyManager
 import com.google.i18n.phonenumbers.NumberParseException
@@ -12,13 +13,25 @@ import java.util.Locale
  */
 class PhoneNumbers(context: Context) {
     private val util = PhoneNumberUtil.getInstance()
+    /**
+     * The country of numbers saved without a prefix. The SIM comes before the network: abroad, a
+     * contact saved as "6912345678" is still a number from home.
+     */
     val region: String = context.getSystemService(TelephonyManager::class.java)?.let {
-        it.networkCountryIso.takeIf(String::isNotBlank) ?: it.simCountryIso.takeIf(String::isNotBlank)
+        it.simCountryIso.takeIf(String::isNotBlank) ?: it.networkCountryIso.takeIf(String::isNotBlank)
     }?.uppercase(Locale.ROOT) ?: Locale.getDefault().country.ifBlank { "GR" }
 
     /** E.164 when the number parses as valid, otherwise its digits; null for unusable numbers. */
     fun normalize(raw: String?): String? {
-        val digits = raw?.filter { it.isDigit() || it == '+' } ?: return null
+        raw ?: return null
+        // The call log repeats the same few hundred numbers thousands of times.
+        return normalized.getOrPut(raw) { parse(raw).orEmpty() }.ifEmpty { null }
+    }
+
+    private val normalized = ConcurrentHashMap<String, String>()
+
+    private fun parse(raw: String): String? {
+        val digits = raw.filter { it.isDigit() || it == '+' }
         if (digits.count(Char::isDigit) < MIN_DIGITS) return null
         return try {
             val parsed = util.parse(digits, region)

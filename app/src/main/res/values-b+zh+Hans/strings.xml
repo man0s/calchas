@@ -34,6 +34,17 @@
     <string name="unknown_caller">未知来电</string>
     <string name="incoming_call">来电</string>
     <string name="calling">正在呼叫…</string>
+    <string name="merge_calls">合并</string>
+    <string name="add_call">添加通话</string>
+    <string name="swap_calls">切换到此通话</string>
+    <string name="conference_call">电话会议</string>
+    <string name="block">屏蔽</string>
+    <string name="unblock">取消屏蔽</string>
+    <string name="block_title">要屏蔽%1$s吗？</string>
+    <string name="block_body">来自此人所有号码的来电和短信都会被拒绝。WhatsApp、Viber 等应用中的消息不受影响。</string>
+    <string name="blocked_numbers">已屏蔽的号码</string>
+    <string name="blocked_numbers_summary">查看和更改手机的列表</string>
+    <string name="choose_sim">选择用于此通话的 SIM 卡</string>
     <string name="call_ongoing">通话中</string>
     <string name="call_on_hold">保持中</string>
     <string name="answer">接听</string>

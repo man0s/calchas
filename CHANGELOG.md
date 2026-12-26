@@ -2,6 +2,34 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.1.0] — 2026-12-26
+
+### Added
+
+- Conference calls: add a call, switch between two calls, merge them, and let single people go.
+- Blocking of a person's numbers, with the phone's own list. Blocked people are not suggested.
+- Contacts with several numbers: all are shown and can be picked. A messenger is opened with the number that has an account on it, and calls use the number of the last call.
+- Choice of SIM during a call, on phones set to ask every time.
+
+### Fixed
+
+- Short numbers and codes, such as 112 or `*123#`, could not be dialled from the keypad.
+- With notifications turned off, an incoming call rang without a screen to answer it.
+- Answering from the notification did not open the call screen on Android 12 and later.
+- Contacts without history offered only a call; SMS and messengers are now there too.
+- Turning the loudspeaker off sent the sound to the earpiece instead of the Bluetooth headset.
+- A phone link was ignored while Calchas was already open.
+- Contacts saved without a country code were read as numbers of the country the phone was in, not of the SIM.
+- Calling without the permission to call closed the app.
+- Activity recognition, when turned on, stopped after a restart of the phone.
+- Suggestions showed and called the oldest number used with a person instead of the newest.
+
+### Changed
+
+- Screens slide in and out; going back follows the gesture.
+- A person opens faster, without reading the whole history again.
+- Suggestions and recents load faster with many contacts and calls: the system is no longer asked about every number.
+
 ## [3.0.0] — 2026-12-26
 
 A rewrite of the app for current Android and Google Play.

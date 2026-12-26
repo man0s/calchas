@@ -1,5 +1,11 @@
 package ceid.katefidis.calchas
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.background
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -26,7 +32,7 @@ import androidx.navigation.compose.rememberNavController
 import ceid.katefidis.calchas.data.UserSettings
 import ceid.katefidis.calchas.ui.home.HomeViewModel
 import ceid.katefidis.calchas.ui.home.MainScreen
-import ceid.katefidis.calchas.ui.home.Tab
+import ceid.katefidis.calchas.ui.dialpad.DialRequest
 import ceid.katefidis.calchas.ui.insights.InsightsScreen
 import ceid.katefidis.calchas.ui.onboarding.OnboardingScreen
 import ceid.katefidis.calchas.ui.settings.AppearanceScreen
@@ -50,23 +56,30 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         // Settings are a small local file; read once so the first frame has the right theme.
         val initial = runBlocking { graph.settings.settings.first() }
-        val dialNumber = dialNumber(intent)
-        openRequest = OpenPerson.parse(intent)
+        // Only for a new start: after a rotation the same intent is still there but was already handled.
+        if (savedInstanceState == null) handle(intent)
         setContent {
             val settings by graph.settings.settings.collectAsStateWithLifecycle(initial)
             CalchasTheme(ThemeChoice.of(settings)) {
-                App(settings, dialNumber)
+                App(settings)
             }
         }
     }
 
     /** Someone to open, from a launcher shortcut, the widget or the Quick Settings tile. */
     private var openRequest by mutableStateOf<OpenRequest?>(null)
+    /** A number to dial, from a tel: link or another app. */
+    private var dialRequest by mutableStateOf<DialRequest?>(null)
+
+    private fun handle(intent: Intent) {
+        OpenPerson.parse(intent)?.let { openRequest = it }
+        dialNumber(intent)?.let { dialRequest = DialRequest(it) }
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        OpenPerson.parse(intent)?.let { openRequest = it }
+        handle(intent)
     }
 
     /** A tel: number from DIAL/VIEW intents, which a default Phone app must handle. */
@@ -76,20 +89,33 @@ class MainActivity : ComponentActivity() {
             ?: if (intent?.action == Intent.ACTION_DIAL) "" else null
 
     @androidx.compose.runtime.Composable
-    private fun App(settings: UserSettings, dialNumber: String?) {
+    private fun App(settings: UserSettings) {
         val nav = rememberNavController()
+        // Fixed for this start: the graph would be rebuilt, mid-animation, when onboarding ends.
+        val start = rememberSaveable { if (settings.onboardingDone) "main" else "onboarding" }
         val home: HomeViewModel = viewModel(factory = remember { viewModelFactory { initializer { HomeViewModel(graph) } } })
-        LaunchedEffect(openRequest) { if (openRequest != null) nav.popBackStack("main", inclusive = false) }
+        // Ignored while a screen is already leaving, so a double tap does not go back twice.
+        val back: @androidx.compose.runtime.Composable () -> () -> Unit = { dropUnlessResumed { nav.popBackStack() } }
+        LaunchedEffect(openRequest, dialRequest) { if (openRequest != null || dialRequest != null) nav.popBackStack("main", inclusive = false) }
         // Test tags double as resource ids so UI Automator (baseline profile generator) can find them.
-        NavHost(nav, modifier = Modifier.semantics { testTagsAsResourceId = true }, startDestination = if (settings.onboardingDone) "main" else "onboarding") {
+        NavHost(
+            nav,
+            modifier = Modifier.background(MaterialTheme.colorScheme.background).semantics { testTagsAsResourceId = true },
+            startDestination = start,
+            // A new screen slides in over the old one, which moves a little; back is the exact
+            // reverse and follows the finger during the back gesture. Start and End mirror in RTL.
+            enterTransition = { slideIntoContainer(SlideDirection.Start, tween(SLIDE_MS)) },
+            exitTransition = { slideOutOfContainer(SlideDirection.Start, tween(SLIDE_MS)) { it / 4 } },
+            popEnterTransition = { slideIntoContainer(SlideDirection.End, tween(SLIDE_MS)) { it / 4 } },
+            popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(SLIDE_MS)) },
+        ) {
             composable("onboarding") {
                 OnboardingScreen(onDone = { nav.navigate("main") { popUpTo("onboarding") { inclusive = true } } })
             }
             composable("main") {
                 MainScreen(
                     vm = home,
-                    initialTab = if (dialNumber != null) Tab.KEYPAD else Tab.FOR_YOU,
-                    initialNumber = dialNumber.orEmpty(),
+                    dialRequest = dialRequest,
                     openRequest = openRequest,
                     onSettings = { nav.navigate("settings") },
                     onInsights = { nav.navigate("insights") },
@@ -97,11 +123,14 @@ class MainActivity : ComponentActivity() {
                 )
             }
             composable("settings") {
-                SettingsScreen(onBack = nav::popBackStack, onAppearance = { nav.navigate("appearance") }, onPrivacy = { nav.navigate("privacy") })
+                SettingsScreen(onBack = back(), onAppearance = { nav.navigate("appearance") }, onPrivacy = { nav.navigate("privacy") })
             }
-            composable("appearance") { AppearanceScreen(onBack = nav::popBackStack) }
-            composable("privacy") { PrivacyScreen(onBack = nav::popBackStack) }
-            composable("insights") { InsightsScreen(onBack = nav::popBackStack) }
+            composable("appearance") { AppearanceScreen(onBack = back()) }
+            composable("privacy") { PrivacyScreen(onBack = back()) }
+            composable("insights") { InsightsScreen(onBack = back()) }
         }
     }
 }
+
+/** Duration of the slide between screens. */
+private const val SLIDE_MS = 320

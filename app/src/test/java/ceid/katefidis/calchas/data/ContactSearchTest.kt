@@ -23,7 +23,15 @@ class ContactSearchTest {
 
     @Test fun numbersMatchIgnoringSpaces() = assertEquals(listOf("Μαμά"), search("694 123"))
 
+    @Test fun anyNumberOfAContactMatchesAndIsReturned() {
+        val two = Person("c:9", "Νίκος", GREEK, null, 9, numbers = listOf(GREEK, GERMAN))
+        assertEquals(GERMAN, listOf(two).matching("1511 234").single().number)
+    }
+
     @Test fun shortNumbersDoNotMatch() = assertEquals(emptyList<String>(), search("69"))
 
     @Test fun blankQueryReturnsEveryone() = assertEquals(people.size, search("  ").size)
 }
+
+private const val GREEK = "+306977654321"
+private const val GERMAN = "+4915112345678"

@@ -34,6 +34,17 @@
     <string name="unknown_caller">Người gọi không xác định</string>
     <string name="incoming_call">Cuộc gọi đến</string>
     <string name="calling">Đang gọi…</string>
+    <string name="merge_calls">Gộp</string>
+    <string name="add_call">Thêm cuộc gọi</string>
+    <string name="swap_calls">Chuyển sang cuộc gọi này</string>
+    <string name="conference_call">Cuộc gọi hội nghị</string>
+    <string name="block">Chặn</string>
+    <string name="unblock">Bỏ chặn</string>
+    <string name="block_title">Chặn %1$s?</string>
+    <string name="block_body">Cuộc gọi và SMS từ mọi số của người này sẽ bị từ chối. Tin nhắn trong WhatsApp, Viber và các ứng dụng khác không bị ảnh hưởng.</string>
+    <string name="blocked_numbers">Số bị chặn</string>
+    <string name="blocked_numbers_summary">Xem và thay đổi danh sách của điện thoại</string>
+    <string name="choose_sim">Chọn SIM cho cuộc gọi này</string>
     <string name="call_ongoing">Đang trong cuộc gọi</string>
     <string name="call_on_hold">Đang giữ máy</string>
     <string name="answer">Trả lời</string>

@@ -1,5 +1,8 @@
 package ceid.katefidis.calchas.ui.home
 
+import kotlinx.coroutines.flow.update
+import ceid.katefidis.calchas.data.isBlockedIn
+import ceid.katefidis.calchas.predictor.Direction
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ceid.katefidis.calchas.AppGraph
@@ -29,8 +32,18 @@ data class SetupState(val isDefaultDialer: Boolean, val contacts: Boolean, val c
 /**
  * The person whose details are open: who, which channels in predicted order, where they were
  * picked and [sourceId], the on-screen element the details grow out of (shared element key).
+ * [picked] is a number the user searched for; [lastUsed] is the newest number on each channel;
+ * [blocked] is null when numbers cannot be blocked here.
  */
-data class Selection(val person: Person, val channels: List<Channel>, val origin: Origin, val sourceId: String)
+data class Selection(
+    val person: Person,
+    val channels: List<Channel>,
+    val origin: Origin,
+    val sourceId: String,
+    val picked: String? = null,
+    val lastUsed: Map<Channel, String> = emptyMap(),
+    val blocked: Boolean? = null,
+)
 
 class HomeViewModel(private val graph: AppGraph) : ViewModel() {
     val snapshot: StateFlow<Snapshot> = graph.repository.snapshot
@@ -76,8 +89,26 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
     fun open(person: Person, origin: Origin, sourceId: String = "${origin.name}:${person.key}") = viewModelScope.launch {
         val predicted = snapshot.value.suggestions.firstOrNull { it.person.key == person.key }?.channels
             ?: graph.repository.channelsFor(person)
-        val available = predicted.filter(graph.launcher::isAvailable)
-        _selection.value = Selection(person, available.ifEmpty { listOf(Channel.CALL, Channel.SMS) }, origin, sourceId)
+        // For messengers only what the user started counts: a notification does not say which number wrote.
+        val lastUsed = snapshot.value.timeline
+            .filter { it.person.key == person.key && (it.interaction.channel == Channel.CALL || it.interaction.direction == Direction.OUTGOING) }
+            .asReversed().mapNotNull { r -> r.person.number?.let { r.interaction.channel to it } }.toMap()
+        val main = withContext(Dispatchers.IO) { graph.contacts.byKey(person.key) }?.number
+        val blocked = withContext(Dispatchers.IO) { if (graph.blocked.available && person.numbers.isNotEmpty()) person.isBlockedIn(graph.blocked.all()) else null }
+        val picked = person.number.takeIf { origin == Origin.SEARCH && it != main }
+        // Channels never used with anyone are missing from the prediction. A messenger that lists its
+        // accounts but not this contact goes last: it would probably fail.
+        val available = (predicted + Channel.entries).distinct().filter(graph.launcher::isAvailable).sortedBy { ch ->
+            person.isContact && ch in graph.contacts.listedMessengers && person.messengerNumbers[ch] == null && ch !in lastUsed
+        }
+        _selection.value = Selection(person, available.ifEmpty { listOf(Channel.CALL, Channel.SMS) }, origin, sourceId, picked, lastUsed, blocked)
+    }
+
+    /** Blocks or unblocks all numbers of the open person, for calls and SMS. */
+    fun setBlocked(person: Person, block: Boolean) = viewModelScope.launch {
+        val now = withContext(Dispatchers.IO) { graph.blocked.set(person, block); person.isBlockedIn(graph.blocked.all()) }
+        _selection.update { if (it?.person?.key == person.key) it.copy(blocked = now) else it }
+        graph.repository.refresh()
     }
 
     /** Opens a person by key, from a launcher shortcut, the widget or the Quick Settings tile. */
@@ -91,10 +122,10 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
     /** Closes the details. */
     fun dismiss() { _selection.value = null }
 
-    /** Starts the communication; returns false when it could not be started. */
-    fun communicate(person: Person, channel: Channel, origin: Origin): Boolean {
-        val ok = graph.launcher.start(channel, person.number)
-        if (ok) viewModelScope.launch { graph.repository.recordChoice(person, channel, origin) }
+    /** Starts the communication on [number]; returns false when it could not be started. */
+    fun communicate(person: Person, channel: Channel, number: String?, origin: Origin): Boolean {
+        val ok = graph.launcher.start(channel, number)
+        if (ok) viewModelScope.launch { graph.repository.recordChoice(person.copy(number = number), channel, origin) }
         if (ok) LauncherShortcuts.reportUsed(graph.context, person)
         if (ok) _selection.value = null
         return ok

@@ -37,6 +37,17 @@
     <string name="unknown_caller">Άγνωστος καλών</string>
     <string name="incoming_call">Εισερχόμενη κλήση</string>
     <string name="calling">Κλήση…</string>
+    <string name="merge_calls">Συνένωση</string>
+    <string name="add_call">Νέα κλήση</string>
+    <string name="swap_calls">Μετάβαση σε αυτή την κλήση</string>
+    <string name="conference_call">Κλήση συνδιάσκεψης</string>
+    <string name="block">Φραγή</string>
+    <string name="unblock">Κατάργηση φραγής</string>
+    <string name="block_title">Φραγή: %1$s;</string>
+    <string name="block_body">Οι κλήσεις και τα SMS από όλους τους αριθμούς του ατόμου θα απορρίπτονται. Τα μηνύματα σε WhatsApp, Viber και άλλες εφαρμογές δεν επηρεάζονται.</string>
+    <string name="blocked_numbers">Αριθμοί σε φραγή</string>
+    <string name="blocked_numbers_summary">Δείτε και αλλάξτε τη λίστα του κινητού σας</string>
+    <string name="choose_sim">Επιλέξτε SIM για την κλήση</string>
     <string name="call_ongoing">Σε κλήση</string>
     <string name="call_on_hold">Σε αναμονή</string>
     <string name="answer">Απάντηση</string>

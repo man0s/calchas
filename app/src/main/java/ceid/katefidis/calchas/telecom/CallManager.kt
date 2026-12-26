@@ -1,5 +1,10 @@
 package ceid.katefidis.calchas.telecom
 
+import android.telecom.TelecomManager
+import android.telecom.PhoneAccountHandle
+import android.os.Looper
+import android.os.Handler
+import android.annotation.SuppressLint
 import android.os.Build
 import android.telecom.Call
 import android.telecom.CallAudioState
@@ -18,12 +23,26 @@ data class CallUi(
     val photoUri: String?,
     val connectedAtMillis: Long?,
     val canHold: Boolean,
+    /** The SIMs to choose from, while the call waits for that choice. */
+    val sims: List<Sim> = emptyList(),
+    /** Whether this call can be joined with another one now. */
+    val canMerge: Boolean = false,
+    val isConference: Boolean = false,
+    /** The people in a conference; they are not listed as calls of their own. */
+    val participants: List<Participant> = emptyList(),
 ) {
+    val needsSim get() = state == Call.STATE_SELECT_PHONE_ACCOUNT
     val isRinging get() = state == Call.STATE_RINGING
     val isActive get() = state == Call.STATE_ACTIVE
     val isOnHold get() = state == Call.STATE_HOLDING
     val isDialing get() = state == Call.STATE_DIALING || state == Call.STATE_CONNECTING || state == Call.STATE_NEW
 }
+
+/** Someone in a conference call. [canHangUp] is false when the network does not let single people go. */
+data class Participant(val id: Int, val name: String?, val canHangUp: Boolean)
+
+/** A SIM (or other calling account) a call can be made with. */
+data class Sim(val handle: PhoneAccountHandle, val label: String)
 
 /** Audio state shown on the in-call screen. */
 data class AudioUi(val muted: Boolean = false, val speaker: Boolean = false, val canSpeaker: Boolean = true)
@@ -59,7 +78,7 @@ object CallManager {
 
     /** Publishes the current calls to [ui]. */
     internal fun publish() {
-        _ui.value = calls.values.map { c ->
+        _ui.value = calls.values.filter { it.parent == null }.map { c ->
             val id = idOf(c)
             val (number, name, photo) = names[id] ?: Triple(c.details.handle?.schemeSpecificPart, null, null)
             CallUi(
@@ -70,11 +89,36 @@ object CallManager {
                 photoUri = photo,
                 connectedAtMillis = c.details.connectTimeMillis.takeIf { it > 0 },
                 canHold = c.details.can(Call.Details.CAPABILITY_HOLD),
+                sims = if (stateOf(c) == Call.STATE_SELECT_PHONE_ACCOUNT) sims(c) else emptyList(),
+                canMerge = c.details.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) || c.conferenceableCalls.isNotEmpty(),
+                isConference = c.details.hasProperty(Call.Details.PROPERTY_CONFERENCE),
+                participants = c.children.map { p ->
+                    val who = names[idOf(p)]
+                    Participant(idOf(p), who?.second ?: who?.first ?: p.details.handle?.schemeSpecificPart, p.details.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE))
+                },
             )
         }
     }
 
     private fun call(id: Int) = calls[id]
+
+    /** The accounts Telecom offers for [call], or all that can call when it names none. */
+    @Suppress("DEPRECATION")
+    @SuppressLint("MissingPermission") // the default Phone app may read them
+    private fun sims(call: Call): List<Sim> {
+        val telecom = service?.getSystemService(TelecomManager::class.java) ?: return emptyList()
+        val offered = call.details.intentExtras?.getParcelableArrayList<PhoneAccountHandle>(Call.AVAILABLE_PHONE_ACCOUNTS)
+        return try {
+            (offered?.takeIf { it.isNotEmpty() } ?: telecom.callCapablePhoneAccounts).mapIndexed { i, h ->
+                Sim(h, telecom.getPhoneAccount(h)?.label?.toString()?.takeIf(String::isNotBlank) ?: "SIM ${i + 1}")
+            }
+        } catch (_: SecurityException) {
+            offered.orEmpty().mapIndexed { i, h -> Sim(h, "SIM ${i + 1}") }
+        }
+    }
+
+    /** Continues call [id] with the chosen SIM, for this call only. */
+    fun chooseSim(id: Int, sim: Sim) { call(id)?.phoneAccountSelected(sim.handle, false) }
 
     /** Answers call [id] (audio only). */
     fun answer(id: Int) = call(id)?.answer(VideoProfile.STATE_AUDIO_ONLY)
@@ -84,24 +128,44 @@ object CallManager {
     fun hangUp(id: Int) = call(id)?.disconnect()
     /** Holds call [id], or resumes it when held. */
     fun toggleHold(id: Int) = call(id)?.let { if (stateOf(it) == Call.STATE_HOLDING) it.unhold() else it.hold() }
+    /** Joins call [id] with the other one into a conference. */
+    fun merge(id: Int) {
+        val c = call(id) ?: return
+        val other = c.conferenceableCalls.firstOrNull()
+        if (other != null) c.conference(other) else c.mergeConference()
+    }
     /** Sends one keypad tone on call [id]. */
-    fun dtmf(id: Int, digit: Char) = call(id)?.run { playDtmfTone(digit); stopDtmfTone() }
+    fun dtmf(id: Int, digit: Char) {
+        val c = call(id) ?: return
+        c.playDtmfTone(digit)
+        // Phone menus miss tones that are too short.
+        tones.removeCallbacksAndMessages(null)
+        tones.postDelayed({ c.stopDtmfTone() }, TONE_MS)
+    }
+    private val tones = Handler(Looper.getMainLooper())
+    private const val TONE_MS = 150L
 
     /** Mutes or unmutes the microphone. */
     fun setMuted(muted: Boolean) { service?.setMuted(muted) }
 
-    /** Routes audio to the loudspeaker or back to the earpiece (call endpoints on Android 14+). */
+    /** Routes audio to the loudspeaker, or back to the headset (Bluetooth, then wired) or the earpiece. */
     @Suppress("DEPRECATION")
     fun setSpeaker(on: Boolean) {
         val s = service ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            val wanted = if (on) CallEndpoint.TYPE_SPEAKER else CallEndpoint.TYPE_EARPIECE
-            val endpoint = s.endpoints.firstOrNull { it.endpointType == wanted }
-                ?: s.endpoints.firstOrNull { !on && it.endpointType != CallEndpoint.TYPE_SPEAKER }
-                ?: return
+            val wanted = if (on) listOf(CallEndpoint.TYPE_SPEAKER)
+            else listOf(CallEndpoint.TYPE_BLUETOOTH, CallEndpoint.TYPE_WIRED_HEADSET, CallEndpoint.TYPE_EARPIECE)
+            val endpoint = wanted.firstNotNullOfOrNull { type -> s.endpoints.firstOrNull { it.endpointType == type } } ?: return
             s.requestCallEndpointChange(endpoint, s.mainExecutor) { }
         } else {
-            s.setAudioRoute(if (on) CallAudioState.ROUTE_SPEAKER else CallAudioState.ROUTE_WIRED_OR_EARPIECE)
+            val bluetooth = (s.callAudioState?.supportedRouteMask ?: 0) and CallAudioState.ROUTE_BLUETOOTH != 0
+            s.setAudioRoute(
+                when {
+                    on -> CallAudioState.ROUTE_SPEAKER
+                    bluetooth -> CallAudioState.ROUTE_BLUETOOTH
+                    else -> CallAudioState.ROUTE_WIRED_OR_EARPIECE
+                },
+            )
         }
     }
 
