@@ -182,6 +182,8 @@ app/                  the Android app
   ui/                 Compose: home, person details, keypad, in-call, settings, insights, onboarding
 baselineprofile/      Baseline Profile generator and startup benchmarks
 docs/                 architecture, algorithm, privacy policy, Play checklist
+fastlane/             store listing texts and images
+tools/                rebuilds the images of the listing and the site
 ```
 
 </details>
@@ -275,4 +277,6 @@ All sources are listed in [docs/algorithm.md](docs/algorithm.md#references).
 
 ## License
 
-[MIT](LICENSE). Use it, change it, share it.
+[MIT](LICENSE). Use it, change it, share it. The libraries inside the app have their own licences, listed in [third_party_notices.txt](app/src/main/assets/third_party_notices.txt) and in the app under *Settings › About*.
+
+Using Calchas in research? GitHub shows the citation under **Cite this repository**.

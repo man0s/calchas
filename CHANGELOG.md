@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- Licences of the libraries, in Settings under About.
+
 ### Changed
 
 - The frequency–recency method is credited to its authors, Plessas, Stefanis, Komninos and Garofalakis (2013), in the app and the documentation, with a list of sources.

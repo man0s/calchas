@@ -92,6 +92,7 @@
     <string name="cancel">Cancelar</string>
     <string name="agree">Concordo</string>
     <string name="privacy_policy">Política de privacidade</string>
+    <string name="licenses">Licenças de código aberto</string>
     <string name="about">Sobre</string>
     <string name="disclosure_title">Antes de ativar</string>
     <string name="disclosure_messengers">O Calchas vai ler o nome do remetente e o horário das notificações do Viber, WhatsApp, Signal e Telegram para saber com quem você mantém contato. Ele não lê o texto das mensagens nem conversas em grupo. Os dados ficam no seu telefone e são usados apenas para sugestões. Você pode desativar a qualquer momento.</string>

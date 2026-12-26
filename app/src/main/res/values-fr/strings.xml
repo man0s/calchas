@@ -92,6 +92,7 @@
     <string name="cancel">Annuler</string>
     <string name="agree">J’accepte</string>
     <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="licenses">Licences open source</string>
     <string name="about">À propos</string>
     <string name="disclosure_title">Avant d’activer cette option</string>
     <string name="disclosure_messengers">Calchas lira le nom de l’expéditeur et l’heure des notifications de Viber, WhatsApp, Signal et Telegram pour savoir avec qui vous êtes en contact. Il ne lit ni le texte des messages ni les discussions de groupe. Ces données restent sur votre téléphone et servent uniquement aux suggestions. Vous pouvez désactiver cette option à tout moment.</string>

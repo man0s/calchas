@@ -92,6 +92,7 @@
     <string name="cancel">キャンセル</string>
     <string name="agree">同意する</string>
     <string name="privacy_policy">プライバシー ポリシー</string>
+    <string name="licenses">オープンソース ライセンス</string>
     <string name="about">アプリについて</string>
     <string name="disclosure_title">オンにする前に</string>
     <string name="disclosure_messengers">Calchas は、連絡を取り合っている相手を知るために Viber、WhatsApp、Signal、Telegram の通知から送信者名と時刻を読み取ります。メッセージの本文やグループ チャットは読みません。データはスマートフォンに保存され、候補の表示にのみ使われます。いつでもオフにできます。</string>

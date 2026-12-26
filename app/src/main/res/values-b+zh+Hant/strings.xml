@@ -92,6 +92,7 @@
     <string name="cancel">取消</string>
     <string name="agree">同意</string>
     <string name="privacy_policy">隱私權政策</string>
+    <string name="licenses">開放原始碼授權</string>
     <string name="about">關於</string>
     <string name="disclosure_title">開啟前請注意</string>
     <string name="disclosure_messengers">Calchas 會讀取 Viber、WhatsApp、Signal 和 Telegram 通知中的傳送者名稱和時間，以了解你與誰保持聯絡。它不會讀取訊息內容或群組聊天。資料保留在你的手機上，只用於建議。你可以隨時關閉。</string>

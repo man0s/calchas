@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: Calchas version and flavor
-      placeholder: 3.0.0 (play)
+      placeholder: 3.1.0 (play)
     validations:
       required: true
   - type: input

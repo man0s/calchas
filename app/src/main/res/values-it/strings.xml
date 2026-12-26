@@ -92,6 +92,7 @@
     <string name="cancel">Annulla</string>
     <string name="agree">Accetto</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="licenses">Licenze open source</string>
     <string name="about">Informazioni</string>
     <string name="disclosure_title">Prima di attivarlo</string>
     <string name="disclosure_messengers">Calchas leggerà il nome del mittente e l’ora delle notifiche di Viber, WhatsApp, Signal e Telegram per sapere con chi sei in contatto. Non legge il testo dei messaggi né le chat di gruppo. I dati restano sul tuo telefono e servono solo per i suggerimenti. Puoi disattivarlo in qualsiasi momento.</string>

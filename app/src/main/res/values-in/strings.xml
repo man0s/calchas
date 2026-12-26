@@ -92,6 +92,7 @@
     <string name="cancel">Batal</string>
     <string name="agree">Setuju</string>
     <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="licenses">Lisensi open source</string>
     <string name="about">Tentang</string>
     <string name="disclosure_title">Sebelum mengaktifkan</string>
     <string name="disclosure_messengers">Calchas akan membaca nama pengirim dan waktu notifikasi dari Viber, WhatsApp, Signal, dan Telegram untuk mengetahui dengan siapa Anda berhubungan. Calchas tidak membaca isi pesan atau obrolan grup. Data tetap di ponsel Anda dan hanya digunakan untuk saran. Anda dapat menonaktifkannya kapan saja.</string>

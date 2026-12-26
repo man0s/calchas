@@ -1,5 +1,8 @@
 package ceid.katefidis.calchas.ui.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.filled.Description
 import ceid.katefidis.calchas.surfaces.quietly
 import androidx.compose.material.icons.filled.Block
 import android.telecom.TelecomManager
@@ -86,6 +89,7 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
     LifecycleResumeEffect(Unit) { tick++; onPauseOrDispose { } }
     val caps = remember(tick) { graph.capabilities }
     var confirmDelete by remember { mutableStateOf(false) }
+    var showLicenses by remember { mutableStateOf(false) }
     var disclosure by remember { mutableStateOf<Int?>(null) }
     val deleted = stringResource(R.string.delete_done)
 
@@ -218,7 +222,8 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
             }
             item {
                 Section(stringResource(R.string.about)) {
-                    SettingRow(0, 1, stringResource(R.string.app_name), "${BuildConfig.VERSION_NAME} · ${BuildConfig.FLAVOR}", Icons.Default.Info)
+                    SettingRow(0, 2, stringResource(R.string.app_name), "${BuildConfig.VERSION_NAME} · ${BuildConfig.FLAVOR}", Icons.Default.Info)
+                    SettingRow(1, 2, stringResource(R.string.licenses), icon = Icons.Default.Description) { showLicenses = true }
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -241,6 +246,8 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
         )
     }
 
+    if (showLicenses) LicensesDialog(onDismiss = { showLicenses = false })
+
     disclosure?.let { text ->
         AlertDialog(
             onDismissRequest = { disclosure = null },
@@ -260,4 +267,21 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
             dismissButton = { TextButton(onClick = { disclosure = null }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+}
+
+/** The licences of the libraries in the app, which have to come with it. Read from the assets, as there is no internet. */
+@Composable
+private fun LicensesDialog(onDismiss: () -> Unit) {
+    val assets = LocalContext.current.assets
+    val paragraphs = remember { assets.open("third_party_notices.txt").bufferedReader().use { it.readText() }.split("\n\n") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.licenses)) },
+        text = {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(paragraphs) { Text(it.trim('\n'), style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.ok)) } },
+    )
 }

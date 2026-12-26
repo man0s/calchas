@@ -4,6 +4,7 @@ Thank you for helping. Bug reports, translations, features and research on the r
 
 ## Before you start
 
+- Be kind: everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 - For anything bigger than a small fix, open an issue first so we can agree on the approach.
 - Calchas reads call logs, contacts and messenger notifications. Every change must keep the [privacy rules](#privacy-rules).
 
@@ -22,7 +23,7 @@ CI runs these on every pull request. Run them locally first:
 ./gradlew :predictor:run --args="--synthetic 4"
 ```
 
-If you change the UI on purpose, run `./gradlew recordRoborazziPlayDebug` and commit the updated screenshots in `app/src/test/screenshots/`. Look at them first: they cover Greek, German, Arabic (right to left) and Japanese in several themes.
+If you change the UI on purpose, run `./gradlew recordRoborazziPlayDebug` and commit the updated screenshots in `app/src/test/screenshots/`. Look at them first: they cover Greek, German, Arabic (right to left) and Japanese in several themes. `python3 tools/listing_images.py` then rebuilds the images of the README, the site and the store listing from them. Use placeholder names such as Max Mustermann or Jane Doe in samples, never real people.
 
 ## Code style
 

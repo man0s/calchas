@@ -96,6 +96,7 @@
     <string name="cancel">Άκυρο</string>
     <string name="agree">Συμφωνώ</string>
     <string name="privacy_policy">Πολιτική απορρήτου</string>
+    <string name="licenses">Άδειες ανοιχτού κώδικα</string>
     <string name="about">Σχετικά</string>
     <string name="disclosure_title">Πριν το ενεργοποιήσετε</string>
     <string name="disclosure_messengers">Το Calchas θα διαβάζει το όνομα αποστολέα και την ώρα των ειδοποιήσεων από Viber, WhatsApp, Signal και Telegram, για να μαθαίνει με ποιους επικοινωνείτε. Δεν διαβάζει το κείμενο των μηνυμάτων ούτε ομαδικές συνομιλίες. Τα στοιχεία μένουν στο τηλέφωνό σας και χρησιμοποιούνται μόνο για τις προτάσεις. Μπορείτε να το απενεργοποιήσετε οποιαδήποτε στιγμή.</string>

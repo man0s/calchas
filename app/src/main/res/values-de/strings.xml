@@ -92,6 +92,7 @@
     <string name="cancel">Abbrechen</string>
     <string name="agree">Ich stimme zu</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="licenses">Open-Source-Lizenzen</string>
     <string name="about">Über</string>
     <string name="disclosure_title">Bevor du das aktivierst</string>
     <string name="disclosure_messengers">Calchas liest Absendername und Uhrzeit von Benachrichtigungen aus Viber, WhatsApp, Signal und Telegram, um zu lernen, mit wem du in Kontakt bist. Nachrichtentext und Gruppenchats werden nicht gelesen. Die Daten bleiben auf deinem Telefon und dienen nur den Vorschlägen. Du kannst dies jederzeit deaktivieren.</string>

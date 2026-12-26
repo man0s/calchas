@@ -92,6 +92,7 @@
     <string name="cancel">Anuluj</string>
     <string name="agree">Zgadzam się</string>
     <string name="privacy_policy">Polityka prywatności</string>
+    <string name="licenses">Licencje open source</string>
     <string name="about">Informacje</string>
     <string name="disclosure_title">Zanim to włączysz</string>
     <string name="disclosure_messengers">Calchas będzie odczytywać nazwę nadawcy i godzinę powiadomień z Vibera, WhatsAppa, Signala i Telegrama, aby wiedzieć, z kim jesteś w kontakcie. Nie odczytuje treści wiadomości ani czatów grupowych. Dane pozostają w telefonie i służą tylko do sugestii. Możesz to wyłączyć w dowolnym momencie.</string>

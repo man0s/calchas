@@ -92,6 +92,7 @@
     <string name="cancel">Hủy</string>
     <string name="agree">Đồng ý</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="licenses">Giấy phép nguồn mở</string>
     <string name="about">Giới thiệu</string>
     <string name="disclosure_title">Trước khi bật</string>
     <string name="disclosure_messengers">Calchas sẽ đọc tên người gửi và thời gian của thông báo từ Viber, WhatsApp, Signal và Telegram để biết bạn đang liên lạc với ai. Ứng dụng không đọc nội dung tin nhắn hay nhóm trò chuyện. Dữ liệu ở lại trên điện thoại và chỉ dùng cho gợi ý. Bạn có thể tắt bất cứ lúc nào.</string>

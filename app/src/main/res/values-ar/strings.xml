@@ -92,6 +92,7 @@
     <string name="cancel">إلغاء</string>
     <string name="agree">أوافق</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="licenses">تراخيص البرامج مفتوحة المصدر</string>
     <string name="about">حول</string>
     <string name="disclosure_title">قبل التفعيل</string>
     <string name="disclosure_messengers">سيقرأ Calchas اسم المرسل ووقت إشعارات Viber وWhatsApp وSignal وTelegram ليعرف من تتواصل معهم. لا يقرأ نص الرسائل ولا المحادثات الجماعية. تبقى البيانات على هاتفك وتُستخدم للاقتراحات فقط. يمكنك إيقاف ذلك في أي وقت.</string>

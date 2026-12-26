@@ -92,6 +92,7 @@
     <string name="cancel">Скасувати</string>
     <string name="agree">Погоджуюся</string>
     <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="licenses">Ліцензії відкритого коду</string>
     <string name="about">Про застосунок</string>
     <string name="disclosure_title">Перш ніж увімкнути</string>
     <string name="disclosure_messengers">Calchas читатиме ім’я відправника та час сповіщень Viber, WhatsApp, Signal і Telegram, щоб знати, з ким ви спілкуєтеся. Текст повідомлень і групові чати не читаються. Дані залишаються на телефоні й використовуються лише для підказок. Це можна вимкнути будь-коли.</string>

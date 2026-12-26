@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary
+*.jar binary
+
+# Generated files: left out of the language statistics and collapsed in pull requests.
+app/src/playRelease/generated/** linguist-generated
+app/schemas/** linguist-generated

@@ -108,6 +108,7 @@
     <string name="cancel">Cancel</string>
     <string name="agree">I agree</string>
     <string name="privacy_policy">Privacy policy</string>
+    <string name="licenses">Open source licences</string>
     <string name="about">About</string>
     <string name="disclosure_title">Before you turn this on</string>
     <string name="disclosure_messengers">Calchas will read the sender name and time of notifications from Viber, WhatsApp, Signal and Telegram, to learn who you are in touch with. It does not read message text or group chats. This stays on your phone and is used only for suggestions. You can turn it off at any time.</string>

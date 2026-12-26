@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use Calchas in research, please cite the thesis below, and the papers behind the FR method listed in docs/algorithm.md."
+title: "Calchas"
+type: software
+authors:
+  - family-names: Katefidis
+    given-names: Emmanouil
+repository-code: "https://github.com/man0s/calchas"
+url: "https://man0s.github.io/calchas/"
+license: MIT
+version: 3.1.0
+date-released: "2026-12-26"
+preferred-citation:
+  type: thesis
+  thesis-type: "Diploma thesis"
+  title: "Πρόγνωση επικοινωνίας σε κινητές συσκευές"
+  authors:
+    - family-names: Katefidis
+      given-names: Emmanouil
+  institution:
+    name: "University of Patras, Department of Computer Engineering & Informatics"
+  year: 2022
+  url: "https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full"
+references:
+  - type: article
+    title: "Using Communication Frequency and Recency Context to Facilitate Mobile Contact List Retrieval"
+    authors:
+      - {family-names: Plessas, given-names: A.}
+      - {family-names: Stefanis, given-names: V.}
+      - {family-names: Komninos, given-names: A.}
+      - {family-names: Garofalakis, given-names: J.}
+    journal: "International Journal of Handheld Computing Research"
+    volume: 4
+    issue: 4
+    start: 52
+    end: 71
+    year: 2013
+    doi: "10.4018/ijhcr.2013100104"

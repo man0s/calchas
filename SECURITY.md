@@ -4,7 +4,7 @@ Calchas handles call logs, contacts and messenger notifications, so security and
 
 ## Supported versions
 
-Only the latest release and the `main` branch receive fixes.
+Only the latest release and the `master` branch receive fixes.
 
 ## Reporting a vulnerability
 

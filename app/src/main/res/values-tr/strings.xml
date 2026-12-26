@@ -92,6 +92,7 @@
     <string name="cancel">İptal</string>
     <string name="agree">Kabul ediyorum</string>
     <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="licenses">Açık kaynak lisansları</string>
     <string name="about">Hakkında</string>
     <string name="disclosure_title">Bunu açmadan önce</string>
     <string name="disclosure_messengers">Calchas, kiminle iletişimde olduğunu öğrenmek için Viber, WhatsApp, Signal ve Telegram bildirimlerindeki gönderen adını ve saati okur. Mesaj metnini ve grup sohbetlerini okumaz. Veriler telefonunda kalır ve yalnızca öneriler için kullanılır. İstediğin zaman kapatabilirsin.</string>
