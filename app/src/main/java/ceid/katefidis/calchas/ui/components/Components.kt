@@ -1,5 +1,6 @@
 package ceid.katefidis.calchas.ui.components
 
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.layout.requiredSize
 import android.net.Uri
 import android.text.format.DateUtils
@@ -62,8 +63,13 @@ fun Avatar(name: String, photoUri: Uri?, modifier: Modifier = Modifier, size: Dp
         if (bitmap != null) {
             Image(bitmap, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
         } else {
-            val initial = name.firstOrNull { it.isLetter() }?.uppercase() ?: "#"
-            Text(initial, color = fg, fontSize = (size.value * 0.42f).sp, style = MaterialTheme.typography.titleMedium)
+            val initial = name.firstOrNull { it.isLetter() }?.uppercase()
+            if (initial != null) {
+                Text(initial, color = fg, fontSize = (size.value * 0.42f).sp, style = MaterialTheme.typography.titleMedium)
+            } else {
+                // A bare number has no initial: show a person outline instead of "#".
+                Icon(Icons.Default.Person, contentDescription = null, tint = fg, modifier = Modifier.size(size * 0.55f))
+            }
         }
     }
 }

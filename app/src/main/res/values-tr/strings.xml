@@ -65,7 +65,7 @@
     <string name="display">Görüntü</string>
     <string name="show_photos">Kişi fotoğraflarını göster</string>
     <string name="language">Dil</string>
-    <string name="language_summary">Sistem dilinden bağımsız</string>
+    <string name="language_summary">Uygulama dili, sistemden bağımsız</string>
     <string name="learning">Öğrenme</string>
     <string name="learning_reset_summary">Varsayılan ağırlıklarla yeniden başla</string>
     <string name="reset">Sıfırla</string>

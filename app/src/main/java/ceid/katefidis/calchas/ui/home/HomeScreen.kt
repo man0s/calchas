@@ -1,5 +1,9 @@
 package ceid.katefidis.calchas.ui.home
 
+import ceid.katefidis.calchas.graph
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -444,7 +448,21 @@ private fun SuggestionTile(s: SuggestedPerson, showPhoto: Boolean, onClick: () -
             }
         }
         Spacer(Modifier.height(6.dp))
-        Text(isolate(s.person.name), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.sharedBounds("name:s:${s.person.key}"))
+        if (s.person.isContact) {
+            Text(isolate(s.person.name), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, modifier = Modifier.sharedBounds("name:s:${s.person.key}"))
+        } else {
+            // A number without a contact must be readable in full: it shrinks to fit the tile
+            // instead of being cut off with an ellipsis.
+            val graph = LocalContext.current.graph
+            Text(
+                ltr(remember(s.person.key) { graph.phoneNumbers.shortLabel(s.person) }),
+                maxLines = 1,
+                style = MaterialTheme.typography.labelLarge,
+                textAlign = TextAlign.Center,
+                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize),
+                modifier = Modifier.padding(horizontal = 2.dp).sharedBounds("name:s:${s.person.key}"),
+            )
+        }
         // Why this person, when something stands out (a missed call, the usual time); otherwise how long ago.
         val reason = reasonLabel(s.suggestion.reason)
         Text(

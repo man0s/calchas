@@ -36,13 +36,29 @@ class ContactDirectory(
     private val byName = ConcurrentHashMap<String, Person>()
     @Volatile private var all: List<Person>? = null
 
-    init {
-        resolver.registerContentObserver(
-            ContactsContract.Contacts.CONTENT_URI, true,
-            object : ContentObserver(Handler(Looper.getMainLooper())) {
-                override fun onChange(selfChange: Boolean) = invalidate()
-            },
-        )
+    private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) = invalidate()
+    }
+    @Volatile private var observing = false
+
+    /**
+     * Starts watching contacts for changes, once the permission is granted. Registering without
+     * READ_CONTACTS throws a SecurityException on recent Android versions, and the app object is
+     * created before onboarding has asked for it, so this cannot happen at construction time.
+     */
+    private fun observeIfPermitted(): Boolean {
+        if (!hasPermission()) return false
+        if (!observing) synchronized(this) {
+            if (!observing) {
+                observing = try {
+                    resolver.registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, observer)
+                    true
+                } catch (_: SecurityException) {
+                    false
+                }
+            }
+        }
+        return true
     }
 
     /** Drops the caches; called when the system contacts change. */
@@ -71,7 +87,7 @@ class ContactDirectory(
     /** Contacts that have a phone number, one entry per contact, alphabetical. */
     fun allContacts(): List<Person> {
         all?.let { return it }
-        if (!hasPermission()) return emptyList()
+        if (!observeIfPermitted()) return emptyList()
         val result = LinkedHashMap<Long, Person>()
         resolver.query(
             ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
@@ -112,7 +128,7 @@ class ContactDirectory(
     }
 
     private fun lookupNumber(e164: String): Person? {
-        if (!hasPermission()) return null
+        if (!observeIfPermitted()) return null
         val uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(e164))
         return resolver.query(
             uri,

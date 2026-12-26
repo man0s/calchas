@@ -69,7 +69,7 @@
     <string name="display">Προβολή</string>
     <string name="show_photos">Φωτογραφίες επαφών</string>
     <string name="language">Γλώσσα</string>
-    <string name="language_summary">Ελληνικά ή Αγγλικά, ανεξάρτητα από το σύστημα</string>
+    <string name="language_summary">Επιλέξτε τη γλώσσα της εφαρμογής, ξεχωριστά από το σύστημα</string>
     <string name="learning">Μάθηση</string>
     <string name="learning_reset_summary">Επιστροφή στα αρχικά βάρη</string>
     <string name="reset">Επαναφορά</string>

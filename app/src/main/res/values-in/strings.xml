@@ -65,7 +65,7 @@
     <string name="display">Tampilan</string>
     <string name="show_photos">Tampilkan foto kontak</string>
     <string name="language">Bahasa</string>
-    <string name="language_summary">Terpisah dari bahasa sistem</string>
+    <string name="language_summary">Bahasa aplikasi, terpisah dari sistem</string>
     <string name="learning">Pembelajaran</string>
     <string name="learning_reset_summary">Mulai ulang dengan bobot default</string>
     <string name="reset">Reset</string>

@@ -1,5 +1,6 @@
 package ceid.katefidis.calchas.surfaces
 
+import ceid.katefidis.calchas.graph
 import android.content.Context
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
@@ -20,11 +21,12 @@ object LauncherShortcuts {
 
     /** Replaces the dynamic shortcuts with the first [MAX] of [people], best first. */
     fun publish(context: Context, people: List<Person>, showPhotos: Boolean) {
+        val numbers = context.graph.phoneNumbers
         val count = min(MAX, ShortcutManagerCompat.getMaxShortcutCountPerActivity(context))
         val shortcuts = people.take(count).mapIndexed { rank, person ->
             val size = (108 * context.resources.displayMetrics.density).toInt()
             ShortcutInfoCompat.Builder(context, id(person))
-                .setShortLabel(person.name)
+                .setShortLabel(numbers.shortLabel(person))
                 .setLongLabel(person.name)
                 .setIcon(IconCompat.createWithAdaptiveBitmap(PersonIcons.bitmap(context, person, size, showPhotos, adaptive = true)))
                 .setIntent(OpenPerson.intent(context, person.key, Origin.SHORTCUT))

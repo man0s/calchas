@@ -65,7 +65,7 @@
     <string name="display">Weergave</string>
     <string name="show_photos">Contactfoto’s tonen</string>
     <string name="language">Taal</string>
-    <string name="language_summary">Onafhankelijk van de systeemtaal</string>
+    <string name="language_summary">Taal van de app, los van het systeem</string>
     <string name="learning">Leren</string>
     <string name="learning_reset_summary">Opnieuw beginnen met de standaardgewichten</string>
     <string name="reset">Resetten</string>

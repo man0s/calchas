@@ -85,9 +85,10 @@ class ScreenshotTest(private val variant: Variant) {
             person(3, "Μαμά", "+30 2610 123456"),
             person(4, "Sofia Rossi", "+39 347 555 0101"),
             person(5, "Γιώργος Κ.", "+30 698 111 2233"),
-            person(6, "Anna Müller", "+49 151 2345 6789"),
+            // Numbers without a contact: the longest international form, and a local one.
+            Person("n:+442079460958", "+44 20 7946 0958", "+442079460958", null, null),
             person(7, "Δημήτρης", "+30 693 444 5566"),
-            person(8, "Kenji Sato", "+81 90 1234 5678"),
+            Person("n:+306981234567", "698 123 4567", "+306981234567", null, null),
         )
         val extraPeople = listOf(
             person(9, "Maria Lopez", "+34 612 345 678"),

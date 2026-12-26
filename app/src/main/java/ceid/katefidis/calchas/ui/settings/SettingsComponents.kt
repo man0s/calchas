@@ -44,7 +44,11 @@ fun SettingsTopBar(title: String, onBack: () -> Unit, scroll: androidx.compose.m
 @Composable
 fun SettingRow(
     index: Int, count: Int, title: String, summary: String? = null, icon: ImageVector? = null,
-    enabled: Boolean = true, onClick: (() -> Unit)? = null, trailing: (@Composable () -> Unit)? = null,
+    enabled: Boolean = true, trailing: (@Composable () -> Unit)? = null,
+    // Last, so that a trailing lambda at the call site is the click action. When it came before
+    // `trailing`, a trailing lambda became the composable slot and ran on every composition:
+    // scrolling the Language or Export row into view opened those screens by itself.
+    onClick: (() -> Unit)? = null,
 ) {
     SegmentedRow(
         index, count, onClick = onClick, enabled = enabled,

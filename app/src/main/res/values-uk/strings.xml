@@ -65,7 +65,7 @@
     <string name="display">Відображення</string>
     <string name="show_photos">Показувати фото контактів</string>
     <string name="language">Мова</string>
-    <string name="language_summary">Незалежно від мови системи</string>
+    <string name="language_summary">Мова застосунку, окремо від системи</string>
     <string name="learning">Навчання</string>
     <string name="learning_reset_summary">Почати знову з типовими вагами</string>
     <string name="reset">Скинути</string>

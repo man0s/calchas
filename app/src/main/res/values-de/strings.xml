@@ -65,7 +65,7 @@
     <string name="display">Anzeige</string>
     <string name="show_photos">Kontaktfotos anzeigen</string>
     <string name="language">Sprache</string>
-    <string name="language_summary">Unabhängig von der Systemsprache</string>
+    <string name="language_summary">Sprache der App, unabhängig vom System</string>
     <string name="learning">Lernen</string>
     <string name="learning_reset_summary">Mit den Standardgewichten neu beginnen</string>
     <string name="reset">Zurücksetzen</string>

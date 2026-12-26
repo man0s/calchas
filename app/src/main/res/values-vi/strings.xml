@@ -65,7 +65,7 @@
     <string name="display">Hiển thị</string>
     <string name="show_photos">Hiện ảnh liên hệ</string>
     <string name="language">Ngôn ngữ</string>
-    <string name="language_summary">Tách biệt với ngôn ngữ hệ thống</string>
+    <string name="language_summary">Ngôn ngữ của ứng dụng, riêng với hệ thống</string>
     <string name="learning">Học</string>
     <string name="learning_reset_summary">Bắt đầu lại với trọng số mặc định</string>
     <string name="reset">Đặt lại</string>

@@ -46,7 +46,7 @@ class NextContactTileService : TileService() {
         val tile = qsTile ?: return
         val top = graph.repository.snapshot.value.suggestions.firstOrNull()
         tile.label = getString(R.string.tile_label)
-        tile.subtitle = top?.person?.name ?: getString(R.string.tile_empty)
+        tile.subtitle = top?.person?.let(graph.phoneNumbers::shortLabel) ?: getString(R.string.tile_empty)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_stat_call)
         tile.state = if (top != null) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.updateTile()

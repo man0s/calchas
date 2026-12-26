@@ -65,7 +65,7 @@
     <string name="display">डिस्प्ले</string>
     <string name="show_photos">संपर्क फ़ोटो दिखाएं</string>
     <string name="language">भाषा</string>
-    <string name="language_summary">सिस्टम भाषा से अलग</string>
+    <string name="language_summary">ऐप की भाषा, सिस्टम से अलग</string>
     <string name="learning">सीखना</string>
     <string name="learning_reset_summary">डिफ़ॉल्ट भार से फिर शुरू करें</string>
     <string name="reset">रीसेट करें</string>

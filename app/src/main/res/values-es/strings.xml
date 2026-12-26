@@ -65,7 +65,7 @@
     <string name="display">Pantalla</string>
     <string name="show_photos">Mostrar fotos de contactos</string>
     <string name="language">Idioma</string>
-    <string name="language_summary">Independiente del idioma del sistema</string>
+    <string name="language_summary">Idioma de la app, independiente del sistema</string>
     <string name="learning">Aprendizaje</string>
     <string name="learning_reset_summary">Volver a empezar con los pesos predeterminados</string>
     <string name="reset">Restablecer</string>

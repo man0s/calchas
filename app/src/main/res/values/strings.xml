@@ -81,7 +81,7 @@
     <string name="display">Display</string>
     <string name="show_photos">Show contact photos</string>
     <string name="language">Language</string>
-    <string name="language_summary">English or Greek, independent of the system</string>
+    <string name="language_summary">Choose the app\'s language, separately from the system</string>
     <string name="learning">Learning</string>
     <string name="learning_reset_summary">Start again from the default weights</string>
     <string name="reset">Reset</string>

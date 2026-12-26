@@ -65,7 +65,7 @@
     <string name="display">显示</string>
     <string name="show_photos">显示联系人照片</string>
     <string name="language">语言</string>
-    <string name="language_summary">独立于系统语言</string>
+    <string name="language_summary">单独设置应用语言，与系统无关</string>
     <string name="learning">学习</string>
     <string name="learning_reset_summary">使用默认权重重新开始</string>
     <string name="reset">重置</string>

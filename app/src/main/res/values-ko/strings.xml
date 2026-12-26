@@ -65,7 +65,7 @@
     <string name="display">표시</string>
     <string name="show_photos">연락처 사진 표시</string>
     <string name="language">언어</string>
-    <string name="language_summary">시스템 언어와 별도로 설정</string>
+    <string name="language_summary">시스템과 별도로 앱 언어 선택</string>
     <string name="learning">학습</string>
     <string name="learning_reset_summary">기본 가중치로 다시 시작</string>
     <string name="reset">초기화</string>

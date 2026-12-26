@@ -65,7 +65,7 @@
     <string name="display">Affichage</string>
     <string name="show_photos">Afficher les photos des contacts</string>
     <string name="language">Langue</string>
-    <string name="language_summary">Indépendante de la langue du système</string>
+    <string name="language_summary">Langue de l’application, indépendamment du système</string>
     <string name="learning">Apprentissage</string>
     <string name="learning_reset_summary">Recommencer avec les poids par défaut</string>
     <string name="reset">Réinitialiser</string>

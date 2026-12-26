@@ -65,7 +65,7 @@
     <string name="display">Visualizzazione</string>
     <string name="show_photos">Mostra le foto dei contatti</string>
     <string name="language">Lingua</string>
-    <string name="language_summary">Indipendente dalla lingua di sistema</string>
+    <string name="language_summary">Lingua dell’app, indipendente dal sistema</string>
     <string name="learning">Apprendimento</string>
     <string name="learning_reset_summary">Ricomincia dai pesi predefiniti</string>
     <string name="reset">Reimposta</string>

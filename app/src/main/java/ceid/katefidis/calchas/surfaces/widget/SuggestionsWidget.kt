@@ -61,7 +61,7 @@ class SuggestionsWidget : GlanceAppWidget() {
         val size = (56 * context.resources.displayMetrics.density).toInt()
         val people = withContext(Dispatchers.IO) {
             snapshot.suggestions.take(10).map { s ->
-                WidgetPerson(s.person.key, s.person.name, PersonIcons.bitmap(context, s.person, size, showPhotos, adaptive = false))
+                WidgetPerson(s.person.key, graph.phoneNumbers.shortLabel(s.person), PersonIcons.bitmap(context, s.person, size, showPhotos, adaptive = false))
             }
         }
         provideContent { GlanceTheme { Content(people) } }

@@ -65,7 +65,7 @@
     <string name="display">Отображение</string>
     <string name="show_photos">Показывать фото контактов</string>
     <string name="language">Язык</string>
-    <string name="language_summary">Независимо от языка системы</string>
+    <string name="language_summary">Язык приложения, отдельно от системы</string>
     <string name="learning">Обучение</string>
     <string name="learning_reset_summary">Начать заново с весами по умолчанию</string>
     <string name="reset">Сбросить</string>

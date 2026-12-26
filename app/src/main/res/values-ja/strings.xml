@@ -65,7 +65,7 @@
     <string name="display">表示</string>
     <string name="show_photos">連絡先の写真を表示</string>
     <string name="language">言語</string>
-    <string name="language_summary">システムの言語とは別に設定</string>
+    <string name="language_summary">システムとは別にアプリの言語を選択</string>
     <string name="learning">学習</string>
     <string name="learning_reset_summary">既定の重みからやり直す</string>
     <string name="reset">リセット</string>

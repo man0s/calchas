@@ -65,7 +65,7 @@
     <string name="display">العرض</string>
     <string name="show_photos">إظهار صور جهات الاتصال</string>
     <string name="language">اللغة</string>
-    <string name="language_summary">مستقلة عن لغة النظام</string>
+    <string name="language_summary">لغة التطبيق، بشكل مستقل عن النظام</string>
     <string name="learning">التعلّم</string>
     <string name="learning_reset_summary">البدء من جديد بالأوزان الافتراضية</string>
     <string name="reset">إعادة ضبط</string>

@@ -28,11 +28,32 @@ class PhoneNumbers(context: Context) {
         }
     }
 
-    /** A normalised E.164 number formatted for display in the user's region. */
+    /**
+     * A normalised E.164 number formatted for display: in the national format when it belongs to
+     * the user's own country ("694 123 4567"), which is shorter and how people know local numbers,
+     * otherwise in the international format ("+44 20 7946 0958").
+     */
     fun format(e164: String): String = try {
-        util.format(util.parse(e164, region), PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL)
+        val parsed = util.parse(e164, region)
+        val local = util.getRegionCodeForNumber(parsed) == region
+        util.format(parsed, if (local) PhoneNumberUtil.PhoneNumberFormat.NATIONAL else PhoneNumberUtil.PhoneNumberFormat.INTERNATIONAL)
     } catch (_: NumberParseException) {
         e164
+    }
+
+    /**
+     * The shortest readable label for [person] where space is tight (suggestion tiles, widget,
+     * Quick Settings tile, launcher shortcut): a contact's name, or a bare number in its national
+     * format without the country prefix ("698 123 4567", "020 7946 0958"). The full number is
+     * still shown in the person's details.
+     */
+    fun shortLabel(person: Person): String {
+        val number = person.number?.takeIf { !person.isContact } ?: return person.name
+        return try {
+            util.format(util.parse(number, region), PhoneNumberUtil.PhoneNumberFormat.NATIONAL)
+        } catch (_: NumberParseException) {
+            person.name
+        }
     }
 
     companion object {

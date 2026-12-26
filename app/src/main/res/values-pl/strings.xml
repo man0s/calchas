@@ -65,7 +65,7 @@
     <string name="display">Wyświetlanie</string>
     <string name="show_photos">Pokazuj zdjęcia kontaktów</string>
     <string name="language">Język</string>
-    <string name="language_summary">Niezależnie od języka systemu</string>
+    <string name="language_summary">Język aplikacji, niezależnie od systemu</string>
     <string name="learning">Uczenie</string>
     <string name="learning_reset_summary">Zacznij od nowa z domyślnymi wagami</string>
     <string name="reset">Resetuj</string>
