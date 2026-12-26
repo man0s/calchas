@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagar</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d timme</item>
+        <item quantity="other">%d timmar</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d inlärd lektion</item>
+        <item quantity="other">%d inlärda lektioner</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">%d post exporterad</item>
+        <item quantity="other">%d poster exporterade</item>
+    </plurals>
+</resources>

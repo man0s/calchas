@@ -8,6 +8,8 @@ import ceid.katefidis.calchas.data.sources.Observed
 import ceid.katefidis.calchas.data.sources.SmsSource
 import ceid.katefidis.calchas.predictor.collapseDuplicates
 import ceid.katefidis.calchas.predictor.AdaptivePredictor
+import ceid.katefidis.calchas.predictor.AnswerPredictor
+import ceid.katefidis.calchas.predictor.CallAdvice
 import ceid.katefidis.calchas.predictor.Channel
 import ceid.katefidis.calchas.predictor.ClassicFrPredictor
 import ceid.katefidis.calchas.predictor.DecayedChannelPredictor
@@ -78,6 +80,7 @@ class CommunicationRepository(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val channelPredictor = DecayedChannelPredictor()
+    private val answerPredictor = AnswerPredictor()
     private val learnMutex = Mutex()
     private val _snapshot = MutableStateFlow(Snapshot())
     val snapshot: StateFlow<Snapshot> = _snapshot
@@ -174,6 +177,13 @@ class CommunicationRepository(
         val history = latest ?: loadHistory(now, settings.current())
         channelPredictor.distribution(person.key, history.interactions, PredictionContext(now))
             .entries.sortedByDescending { it.value }.map { it.key }
+    }
+
+    /** When [person] is most likely to pick up a call, or null when the calls so far do not show it. */
+    suspend fun callAdvice(person: Person): CallAdvice? = withContext(Dispatchers.Default) {
+        val now = clock()
+        val history = latest ?: loadHistory(now, settings.current())
+        answerPredictor.advice(person.key, history.interactions, PredictionContext(now))
     }
 
     /**

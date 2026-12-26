@@ -190,6 +190,41 @@ sequenceDiagram
 
 For the chosen person, `DecayedChannelPredictor` estimates the probability of each channel. It uses interactions with that person weighted by recency, adds a boost for interactions at the same time of day, and smooths toward the user's overall channel mix. The most likely channel becomes the main button.
 
+## When someone picks up
+
+`AnswerPredictor` estimates the probability that a person *c* answers a call at time *t*. It uses only the user's own outgoing calls to them, each answered or not. An unanswered retry within 15 minutes of another unanswered call belongs to the same attempt and is not counted again.
+
+The estimate has three levels, and each one starts from the level above it:
+
+```math
+p_c = \frac{\sum_i w_i y_i + 2\,p_{\text{all}}}{\sum_i w_i + 2}, \qquad
+p_c(h, d) = \frac{\sum_i w_i k_i y_i + 4\,p_c}{\sum_i w_i k_i + 4}
+```
+
+Here *y*<sub>i</sub> is 1 for an answered call, *w*<sub>i</sub> is the decay with a half-life of 30 days, and *p*<sub>all</sub> is the user's overall answer rate. The kernel $`k_i = e^{-\frac{1}{2}(\Delta h_i / 1.5)^2}`$ counts calls near the hour *h* the most. It is multiplied by 0.3 when one of the two is on a weekday and the other on a weekend.
+
+The person's page shows **advice** only when all of these hold:
+
+- there are at least 8 calls, 2 of them unanswered,
+- the best and the worst hour differ by at least 0.2 after smoothing, counting only hours with enough calls nearby,
+- the answer rate inside the best window (up to 4 hours) is at least 1.5 standard errors above the rate outside it.
+
+Otherwise nothing is shown. The thresholds were set on synthetic logs, with a different random seed from the one reported below.
+
+Limits: a call that goes to voicemail counts as answered, because the call log records its duration. Calls the user never tried at some hour say nothing about that hour. The model describes past calls and does not know why someone did not answer.
+
+`--answers` runs a prequential evaluation of this model on an export or on synthetic logs. For the synthetic case there are two sets: in one, people answer 90% of calls in certain hours and 35% in others; in the other, each person has the same rate all day, so any advice is a false alarm.
+
+| Synthetic, 20 participants, 27,626 calls | Certain hours | No pattern |
+|---|---|---|
+| Brier score: overall rate / person / person and time | 0.246 / 0.241 / **0.220** | 0.199 / **0.190** / 0.193 |
+| AUC: overall rate / person / person and time | 0.477 / 0.591 / **0.688** | 0.476 / **0.636** / 0.631 |
+| "Good time now": share of calls, answered | 10.4%, 87.5% | 0.4%, 62.1% |
+| "Better at another time": share of calls, answered | 20.2%, 36.3% | 0.8%, 64.4% |
+| All calls, answered | 56.3% | 72.4% |
+
+Without a time pattern the simpler person rate is slightly better, which is the price of looking at the time at all. As with the other synthetic results, this shows that the method finds a pattern that was put there, not that people have one.
+
 ## Evaluation method
 
 The replay in `eval/Replay.kt` is **prequential**, or test-then-train:

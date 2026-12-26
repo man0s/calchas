@@ -71,8 +71,13 @@ object CallManager {
     /** Forgets a call that ended. */
     internal fun remove(call: Call) { calls.remove(idOf(call)); names.remove(idOf(call)); publish() }
 
+    /** Forgets everything when Android unbinds the service, also if a call was not reported as removed. */
+    internal fun clear() { calls.clear(); names.clear(); service = null; publish() }
+
     /** Sets the caller's number, contact name and photo once they are resolved. */
     internal fun setIdentity(call: Call, number: String?, name: String?, photo: String?) {
+        // The lookup can finish after a short call has ended; its name must not stay for another one.
+        if (idOf(call) !in calls) return
         names[idOf(call)] = Triple(number, name, photo); publish()
     }
 

@@ -16,6 +16,8 @@
     <string name="no_recents">Aucun appel ni message récent</string>
     <string name="no_contacts">Aucun contact avec un numéro de téléphone</string>
     <string name="add_contact">Ajouter aux contacts</string>
+    <string name="advice_now">Répond en général à cette heure-ci</string>
+    <string name="advice_later">Répond plus souvent entre %1$s et %2$s</string>
     <string name="predicted_channel">Votre façon habituelle de joindre cette personne à cette heure</string>
     <string name="no_number">Cette personne n’apparaît que dans une notification de messagerie : aucun numéro à appeler.</string>
     <string name="could_not_start">Impossible de lancer. L’application est-elle installée ?</string>

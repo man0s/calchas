@@ -19,8 +19,8 @@ css='''*{margin:0;box-sizing:border-box}body{font-family:-apple-system,"SF Pro D
 body.l{color:#17183a;background:radial-gradient(circle at 85% 5%,#6c5cff40,transparent 55%),radial-gradient(circle at 0% 100%,#ff6fb233,transparent 50%),#fbfaff}
 .ph{position:absolute;background:linear-gradient(160deg,#3a3c66,#121326);box-shadow:0 40px 90px #0008}.ph img{display:block;width:100%}'''
 def phone(src,x,y,w,rot=0,z=1): p=w*.028;return f'<div class="ph" style="left:{x}px;top:{y}px;width:{w}px;padding:{p}px;border-radius:{w*.14}px;transform:rotate({rot}deg);z-index:{z}"><img src="{sh}{src}.png" style="border-radius:{w*.115}px"></div>'
-T={'en-US':('en_light','l',['The people you need, first','The right app for each person','Every call, one simple screen','Dial without distractions','Your colours, 20 languages'],'Who will you<br>call next?','Learns on your phone.<br>Stays on your phone.'),
-   'el-GR':('el_dark','',['Πρώτοι όσοι χρειάζεστε','Ο σωστός τρόπος για τον καθένα','Κάθε κλήση, μία απλή οθόνη','Κλήση χωρίς περισπασμούς','Τα χρώματά σας, 20 γλώσσες'],'Ποιον θα<br>καλέσετε μετά;','Μαθαίνει στο κινητό σας.<br>Μένει στο κινητό σας.')}
+T={'en-US':('en_light','l',['The people you need, first','The right app for each person','Every call, one simple screen','Dial without distractions','Your colours, 26 languages'],'Who will you<br>call next?','Learns on your phone.<br>Stays on your phone.'),
+   'el-GR':('el_dark','',['Πρώτοι όσοι χρειάζεστε','Ο σωστός τρόπος για τον καθένα','Κάθε κλήση, μία απλή οθόνη','Κλήση χωρίς περισπασμούς','Τα χρώματά σας, 26 γλώσσες'],'Ποιον θα<br>καλέσετε μετά;','Μαθαίνει στο κινητό σας.<br>Μένει στο κινητό σας.')}
 for l,(v,cls,caps,head,sub) in T.items():
     out=f'fastlane/metadata/android/{l}/images/'
     for n,(cap,scr) in enumerate(zip(caps,['home','details','incoming_call','keypad',None]),1):

@@ -16,6 +16,8 @@
     <string name="no_recents">Geen recente gesprekken of berichten</string>
     <string name="no_contacts">Geen contacten met een telefoonnummer</string>
     <string name="add_contact">Toevoegen aan contacten</string>
+    <string name="advice_now">Neemt rond deze tijd meestal op</string>
+    <string name="advice_later">Neemt vaker op tussen %1$s en %2$s</string>
     <string name="predicted_channel">Hoe je deze persoon op dit tijdstip meestal bereikt</string>
     <string name="no_number">Deze persoon verscheen alleen in een melding van een berichtenapp, dus er is geen nummer om te bellen.</string>
     <string name="could_not_start">Kan niet starten. Is de app geïnstalleerd?</string>

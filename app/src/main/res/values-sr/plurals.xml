@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d дан</item>
+        <item quantity="few">%d дана</item>
+        <item quantity="other">%d дана</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d сат</item>
+        <item quantity="few">%d сата</item>
+        <item quantity="other">%d сати</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d научена лекција</item>
+        <item quantity="few">%d научене лекције</item>
+        <item quantity="other">%d научених лекција</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Извезен је %d запис</item>
+        <item quantity="few">Извезена су %d записа</item>
+        <item quantity="other">Извезено је %d записа</item>
+    </plurals>
+</resources>

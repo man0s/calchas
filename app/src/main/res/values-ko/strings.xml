@@ -16,6 +16,8 @@
     <string name="no_recents">최근 통화나 메시지 없음</string>
     <string name="no_contacts">전화번호가 있는 연락처 없음</string>
     <string name="add_contact">연락처에 추가</string>
+    <string name="advice_now">보통 이 시간에 전화를 받습니다</string>
+    <string name="advice_later">%1$s~%2$s에 전화를 더 자주 받습니다</string>
     <string name="predicted_channel">이 시간에 이 사람에게 주로 연락하는 방법</string>
     <string name="no_number">이 사람은 메신저 알림에만 나타나서 전화할 번호가 없습니다.</string>
     <string name="could_not_start">시작할 수 없습니다. 앱이 설치되어 있나요?</string>

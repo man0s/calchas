@@ -1,5 +1,12 @@
 package ceid.katefidis.calchas.ui.home
 
+import ceid.katefidis.calchas.predictor.CallAdvice
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.material3.Surface
+import androidx.compose.material.icons.filled.Schedule
+import android.text.format.DateFormat
+import java.util.Calendar
 import androidx.compose.runtime.remember
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.filled.Block
@@ -117,6 +124,7 @@ fun PersonDetail(
                         Text(stringResource(R.string.no_number), textAlign = TextAlign.Center)
                     } else {
                         Actions(selection.channels) { onCommunicate(it, numberFor(it)) }
+                        selection.advice?.let { Advice(it) }
                         if (!person.isContact) {
                             Spacer(Modifier.height(8.dp))
                             TextButton(onClick = { onAddContact(number) }) {
@@ -196,6 +204,29 @@ private fun Numbers(person: Person, selected: String?, channels: List<Channel>, 
                 trailingIcon = if (known.isEmpty()) null else {
                     { Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { known.forEach { ChannelIcon(it, Modifier.size(16.dp)) } } }
                 },
+            )
+        }
+    }
+}
+
+/** When this person usually picks up, from the user's own calls to them. */
+@Composable
+private fun Advice(advice: CallAdvice) {
+    val context = LocalContext.current
+    val format = remember(context) { DateFormat.getTimeFormat(context) }
+    fun time(hour: Int) = format.format(Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, hour % 24); set(Calendar.MINUTE, 0) }.time)
+    Surface(
+        Modifier.fillMaxWidth().padding(top = 16.dp).testTag("call_advice"),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+    ) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Schedule, null, Modifier.size(20.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(
+                if (advice.now) stringResource(R.string.advice_now)
+                else stringResource(R.string.advice_later, isolate(time(advice.fromHour)), isolate(time(advice.toHour))),
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
     }

@@ -16,6 +16,8 @@
     <string name="no_recents">没有最近的通话或消息</string>
     <string name="no_contacts">没有带电话号码的联系人</string>
     <string name="add_contact">添加到联系人</string>
+    <string name="advice_now">通常会在这个时间接听</string>
+    <string name="advice_later">在%1$s至%2$s之间更常接听</string>
     <string name="predicted_channel">此时段你通常联系此人的方式</string>
     <string name="no_number">此人只出现在即时通讯通知中，因此没有可拨打的号码。</string>
     <string name="could_not_start">无法启动。应用是否已安装？</string>

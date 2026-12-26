@@ -16,6 +16,8 @@
     <string name="no_recents">Không có cuộc gọi hay tin nhắn gần đây</string>
     <string name="no_contacts">Không có liên hệ nào có số điện thoại</string>
     <string name="add_contact">Thêm vào danh bạ</string>
+    <string name="advice_now">Thường nghe máy vào giờ này</string>
+    <string name="advice_later">Hay nghe máy hơn trong khoảng %1$s đến %2$s</string>
     <string name="predicted_channel">Cách bạn thường liên lạc với người này vào giờ này</string>
     <string name="no_number">Người này chỉ xuất hiện trong thông báo của ứng dụng nhắn tin nên không có số để gọi.</string>
     <string name="could_not_start">Không thể bắt đầu. Ứng dụng đã được cài đặt chưa?</string>

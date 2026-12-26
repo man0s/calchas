@@ -25,6 +25,7 @@ class PhoneNumbers(context: Context) {
     fun normalize(raw: String?): String? {
         raw ?: return null
         // The call log repeats the same few hundred numbers thousands of times.
+        if (normalized.size > MAX_REMEMBERED) normalized.clear()
         return normalized.getOrPut(raw) { parse(raw).orEmpty() }.ifEmpty { null }
     }
 
@@ -72,5 +73,6 @@ class PhoneNumbers(context: Context) {
     companion object {
         /** Short codes (service and advertising numbers) are ignored, as in 2.x. */
         const val MIN_DIGITS = 6
+        private const val MAX_REMEMBERED = 5_000
     }
 }

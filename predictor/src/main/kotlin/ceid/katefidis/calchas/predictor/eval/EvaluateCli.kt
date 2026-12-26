@@ -1,6 +1,8 @@
 package ceid.katefidis.calchas.predictor.eval
 
 import ceid.katefidis.calchas.predictor.AdaptivePredictor
+import ceid.katefidis.calchas.predictor.AnswerPredictor
+import ceid.katefidis.calchas.predictor.OverallAnswerRate
 import ceid.katefidis.calchas.predictor.ClassicFrPredictor
 import ceid.katefidis.calchas.predictor.ContactPredictor
 import ceid.katefidis.calchas.predictor.DecayedChannelPredictor
@@ -17,10 +19,13 @@ import java.util.Locale
  * Usage:
  *   ./gradlew :predictor:run --args="--csv export.csv [--ablation]"
  *   ./gradlew :predictor:run --args="--synthetic 8 [--ablation]"
+ *   ./gradlew :predictor:run --args="--answers --csv export.csv"  (or --synthetic 8)
+ * With --answers it evaluates who picks up and when, instead of who is contacted.
  * Prints macro-averaged (over participants) Hit@k, MRR, channel accuracy and macro-F1, the
  * time per prediction and, with --ablation, what each feature adds to the adaptive ranker.
  */
 fun main(args: Array<String>) {
+    if (args.getOrNull(0) == "--answers") return answers(args.drop(1))
     val participants = when (args.getOrNull(0)) {
         "--csv" -> LogCsv.read(File(requireNotNull(args.getOrNull(1)) { "Missing CSV path" }))
         "--synthetic" -> {
@@ -78,6 +83,38 @@ fun main(args: Array<String>) {
     perParticipant.first().channel.keys.forEach { name ->
         val m = perParticipant.map { it.channel.getValue(name) }.filter { it.total > 0 }
         println("| $name | ${pct(m.map { it.accuracy }.average())} | ${f3(m.map { it.macroF1 }.average())} |")
+    }
+}
+
+/** Evaluates the answer model on an export, or on synthetic logs with and without a time pattern. */
+private fun answers(args: List<String>) {
+    val sets = when (args.getOrNull(0)) {
+        "--csv" -> mapOf("Export" to LogCsv.read(File(requireNotNull(args.getOrNull(1)) { "Missing CSV path" })))
+        "--synthetic" -> {
+            println("> SYNTHETIC DATA: generated logs, not people. Use only to check the pipeline.\n")
+            val n = args.getOrNull(1)?.toInt() ?: 8
+            mapOf(
+                "Synthetic, people answer at certain hours" to (0 until n).map { SyntheticLog().participantWithAnswers(it, timePattern = true) },
+                "Synthetic, no time pattern" to (0 until n).map { SyntheticLog().participantWithAnswers(it, timePattern = false) },
+            )
+        }
+        else -> error("Usage: --answers --csv <file> | --answers --synthetic <participants>")
+    }
+    for ((title, people) in sets) {
+        val results = people.map { AnswerReplay().run(it.log, listOf(OverallAnswerRate(), AnswerPredictor(useTime = false), AnswerPredictor()), AnswerPredictor(), it.zone) }
+            .filter { it.advice.calls > 0 }
+        println("### $title: ${results.size} participants, ${results.sumOf { it.advice.calls }} calls\n")
+        println("| Answer model | Brier | Log loss | AUC |\n|---|---|---|---|")
+        results.first().models.keys.forEach { name ->
+            val m = results.map { it.models.getValue(name) }
+            println("| $name | ${f3(m.map { it.brier }.average())} | ${f3(m.map { it.logLoss }.average())} | ${f3(m.map { it.auc }.filterNot(Double::isNaN).average())} |")
+        }
+        val a = results.map { it.advice }
+        val calls = a.sumOf { it.calls }.toDouble()
+        println("\n| Advice before the call | Share of calls | Answered |\n|---|---|---|")
+        println("| Good time now | ${pct(a.sumOf { it.good } / calls)} | ${pct(a.sumOf { it.goodAnswered }.toDouble() / a.sumOf { it.good })} |")
+        println("| Better at another time | ${pct(a.sumOf { it.later } / calls)} | ${pct(a.sumOf { it.laterAnswered }.toDouble() / a.sumOf { it.later })} |")
+        println("| All calls | 100% | ${pct(a.sumOf { it.answered } / calls)} |\n")
     }
 }
 

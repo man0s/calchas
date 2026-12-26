@@ -7,6 +7,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import android.app.Application
+import android.content.ComponentCallbacks2
+import ceid.katefidis.calchas.data.PhotoCache
 import android.content.Context
 import ceid.katefidis.calchas.comms.Launcher
 import ceid.katefidis.calchas.data.Capabilities
@@ -60,6 +62,12 @@ class CalchasApp : Application() {
         graph.appScope.launch {
             if (graph.settings.current().useActivity && graph.capabilities.activityRecognition) graph.deviceContext.setActivityUpdates(true)
         }
+    }
+
+    /** In the background the photos are only a cost: a smaller process also stays alive longer. */
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) PhotoCache.clear()
     }
 }
 

@@ -16,6 +16,8 @@
     <string name="no_recents">Нет недавних звонков и сообщений</string>
     <string name="no_contacts">Нет контактов с номером телефона</string>
     <string name="add_contact">Добавить в контакты</string>
+    <string name="advice_now">Обычно отвечает в это время</string>
+    <string name="advice_later">Чаще отвечает с %1$s до %2$s</string>
     <string name="predicted_channel">Как вы обычно связываетесь с этим человеком в это время</string>
     <string name="no_number">Этот человек встречался только в уведомлении мессенджера, поэтому номера для звонка нет.</string>
     <string name="could_not_start">Не удалось запустить. Приложение установлено?</string>

@@ -16,6 +16,8 @@
     <string name="no_recents">Yakın zamanda arama veya mesaj yok</string>
     <string name="no_contacts">Telefon numarası olan kişi yok</string>
     <string name="add_contact">Kişilere ekle</string>
+    <string name="advice_now">Genelde bu saatte açar</string>
+    <string name="advice_later">%1$s ile %2$s arasında daha sık açar</string>
     <string name="predicted_channel">Bu saatte bu kişiye genellikle ulaştığın yol</string>
     <string name="no_number">Bu kişi yalnızca bir mesajlaşma bildiriminde görüldü, bu yüzden aranacak numara yok.</string>
     <string name="could_not_start">Başlatılamadı. Uygulama yüklü mü?</string>

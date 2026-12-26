@@ -16,6 +16,8 @@
     <string name="no_recents">لا توجد مكالمات أو رسائل حديثة</string>
     <string name="no_contacts">لا توجد جهات اتصال لها رقم هاتف</string>
     <string name="add_contact">إضافة إلى جهات الاتصال</string>
+    <string name="advice_now">الرد معتاد في هذا الوقت</string>
+    <string name="advice_later">الرد أكثر احتمالًا بين %1$s و%2$s</string>
     <string name="predicted_channel">الطريقة التي تتواصل بها عادةً مع هذا الشخص في هذا الوقت</string>
     <string name="no_number">ظهر هذا الشخص فقط في إشعار من تطبيق مراسلة، لذا لا يوجد رقم للاتصال به.</string>
     <string name="could_not_start">تعذّر البدء. هل التطبيق مثبّت؟</string>

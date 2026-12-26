@@ -21,6 +21,8 @@
     <string name="no_recents">No recent calls or messages</string>
     <string name="no_contacts">No contacts with a phone number</string>
     <string name="add_contact">Add to contacts</string>
+    <string name="advice_now">Usually picks up at this time</string>
+    <string name="advice_later">Picks up more often between %1$s and %2$s</string>
     <string name="predicted_channel">The way you usually reach them at this time</string>
     <string name="no_number">This person was seen only in a messenger notification, so there is no number to call.</string>
     <string name="could_not_start">Could not start this. Is the app installed?</string>

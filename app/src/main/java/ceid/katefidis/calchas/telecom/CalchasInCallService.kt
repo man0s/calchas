@@ -49,7 +49,7 @@ class CalchasInCallService : InCallService() {
     }
 
     override fun onDestroy() {
-        CallManager.service = null
+        CallManager.clear()
         scope.cancel()
         super.onDestroy()
     }

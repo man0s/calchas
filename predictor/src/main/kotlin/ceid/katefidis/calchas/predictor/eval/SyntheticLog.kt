@@ -83,6 +83,25 @@ class SyntheticLog(private val seed: Long = 42, private val days: Int = 120, pri
         return LogCsv.Participant("synthetic-$index", zone, events.sortedBy { it.timestampMillis })
     }
 
+    /**
+     * The log of participant [index] with new outcomes for all outgoing calls, to test the answer
+     * model. With [timePattern] each person has hours in which they pick up (90 %) and others in
+     * which they rarely do (35 %). Without it each person has one rate all day, so any advice about
+     * the time is a false alarm. Who is contacted and when stays the same.
+     */
+    fun participantWithAnswers(index: Int, timePattern: Boolean): LogCsv.Participant {
+        val base = participant(index)
+        val rnd = Random(seed * 7_000 + index)
+        val reachable = (0 until contacts).associate { "c$it" to (7 + rnd.nextInt(12)).let { from -> from until from + 5 + rnd.nextInt(5) } }
+        val rate = (0 until contacts).associate { "c$it" to 0.5 + rnd.nextDouble() * 0.45 }
+        return base.copy(log = base.log.map { e ->
+            if (e.channel != Channel.CALL || e.direction != Direction.OUTGOING) return@map e
+            val hour = Instant.ofEpochMilli(e.timestampMillis).atZone(zone).hour
+            val p = if (!timePattern) rate.getValue(e.contactKey) else if (hour in reachable.getValue(e.contactKey)) 0.9 else 0.35
+            e.copy(unanswered = rnd.nextDouble() >= p)
+        })
+    }
+
     private fun pick(rnd: Random, mix: DoubleArray): Channel {
         var u = rnd.nextDouble() * mix.sum()
         mix.forEachIndexed { i, w -> u -= w; if (u <= 0) return Channel.fromCode(i + 1) }

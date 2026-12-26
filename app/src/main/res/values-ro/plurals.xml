@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d zi</item>
+        <item quantity="few">%d zile</item>
+        <item quantity="other">%d de zile</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d oră</item>
+        <item quantity="few">%d ore</item>
+        <item quantity="other">%d de ore</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d lecție învățată</item>
+        <item quantity="few">%d lecții învățate</item>
+        <item quantity="other">%d de lecții învățate</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">%d înregistrare exportată</item>
+        <item quantity="few">%d înregistrări exportate</item>
+        <item quantity="other">%d de înregistrări exportate</item>
+    </plurals>
+</resources>

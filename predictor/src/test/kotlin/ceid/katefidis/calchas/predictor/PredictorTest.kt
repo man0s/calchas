@@ -134,6 +134,46 @@ class PredictorTest {
         assertEquals(null, AdaptivePredictor.decode("1,2"))
     }
 
+    /** Calls to "a" on 20 days: at 10:30, answered as [morning] says, and at 19:30, always answered. */
+    private fun answerLog(morning: (Int) -> Boolean): List<Interaction> = (1..20).flatMap { d ->
+        val day = java.time.LocalDate.of(2026, 3, 1).plusDays(d.toLong()).atStartOfDay(java.time.ZoneOffset.UTC)
+        listOf(
+            Interaction("a", Channel.CALL, Direction.OUTGOING, day.withHour(10).withMinute(30).toInstant().toEpochMilli(), unanswered = !morning(d)),
+            Interaction("a", Channel.CALL, Direction.OUTGOING, day.withHour(19).withMinute(30).toInstant().toEpochMilli()),
+        )
+    }
+
+    private fun wednesdayAt(hour: Int) = PredictionContext(java.time.LocalDateTime.of(2026, 3, 25, hour, 15).toInstant(java.time.ZoneOffset.UTC).toEpochMilli(), java.time.ZoneOffset.UTC)
+
+    @Test
+    fun `call advice names the hours in which a person answers`() {
+        val log = answerLog { it % 4 == 0 }
+        val p = AnswerPredictor()
+        assertTrue(p.probability("a", log, wednesdayAt(19)) > p.probability("a", log, wednesdayAt(10)) + 0.2)
+        val morning = p.advice("a", log, wednesdayAt(10))!!
+        assertTrue(!morning.now && 19 in morning.fromHour until morning.toHour)
+        assertTrue(p.advice("a", log, wednesdayAt(19))!!.now)
+    }
+
+    @Test
+    fun `there is no call advice without a clear difference or enough calls`() {
+        val p = AnswerPredictor()
+        assertEquals(null, p.advice("a", answerLog { true }, wednesdayAt(10)))
+        assertEquals(null, p.advice("a", answerLog { false }.take(6), wednesdayAt(10)))
+        assertEquals(null, p.advice("nobody", answerLog { false }, wednesdayAt(10)))
+    }
+
+    @Test
+    fun `answer estimates use only earlier calls and count quick retries once`() {
+        val log = answerLog { false }
+        val now = wednesdayAt(10)
+        val future = Interaction("a", Channel.CALL, Direction.OUTGOING, now.nowMillis + 1, unanswered = true)
+        val p = AnswerPredictor()
+        assertEquals(p.probability("a", log, now), p.probability("a", log + future, now), 1e-12)
+        val call = Interaction("a", Channel.CALL, Direction.OUTGOING, now.nowMillis - 3_600_000, unanswered = true)
+        assertEquals(1, attempts(listOf(call, call.copy(timestampMillis = call.timestampMillis + 60_000)), now).size)
+    }
+
     @Test
     fun `channel predictors follow the contact's own habit`() {
         val history = (1..10).map { at(it * 10.0, "X", Channel.CALL) } + (1..4).map { at(it * 3.0, "V", Channel.VIBER) }

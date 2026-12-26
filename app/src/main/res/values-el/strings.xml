@@ -17,6 +17,8 @@
     <string name="no_recents">Δεν υπάρχουν πρόσφατες κλήσεις ή μηνύματα</string>
     <string name="no_contacts">Δεν υπάρχουν επαφές με αριθμό τηλεφώνου</string>
     <string name="add_contact">Προσθήκη στις επαφές</string>
+    <string name="advice_now">Συνήθως απαντά αυτή την ώρα</string>
+    <string name="advice_later">Απαντά πιο συχνά από %1$s έως %2$s</string>
     <string name="predicted_channel">Ο τρόπος που συνήθως επικοινωνείτε αυτή την ώρα</string>
     <string name="no_number">Αυτό το άτομο εμφανίστηκε μόνο σε ειδοποίηση εφαρμογής μηνυμάτων, οπότε δεν υπάρχει αριθμός για κλήση.</string>
     <string name="could_not_start">Δεν ήταν δυνατή η έναρξη. Είναι εγκατεστημένη η εφαρμογή;</string>

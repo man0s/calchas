@@ -35,11 +35,12 @@ The name comes from the seer of Greek mythology who foretold the fall of Troy. T
 |---|---|
 | 🔮 **Suggestions with a reason** | *Missed call*, *Usual time*, *Try again*, *Time to call*: when one reason stands out, you see it. |
 | 💬 **The right app for each person** | The way you usually reach someone is the big button. People with several numbers work too. |
+| ⏰ **When to call** | If your past calls show it, you see when someone usually picks up. |
 | 📞 **A complete phone app** | Calls, keypad, recents, contacts, conference calls, choice of SIM and blocked numbers. |
 | 🏠 **Without opening the app** | Home screen widget, launcher shortcuts and a Quick Settings tile. |
 | 📊 **Honest about itself** | The Insights screen shows how often it guesses right for you, and what it has learned. |
 | 🎨 **Yours to style** | Wallpaper colours, ten presets or your own, with light, dark and pure black themes. |
-| 🌍 **20 languages** | From Greek and German to Arabic, Hindi and Japanese. |
+| 🌍 **26 languages** | From Greek and German to Arabic, Hindi and Japanese. |
 
 ## Private by design
 
@@ -238,6 +239,8 @@ The `predictor` module runs on any JVM. It replays an interaction log **prequent
 ./gradlew :predictor:run --args="--csv interactions.csv"              # a research export
 ./gradlew :predictor:run --args="--synthetic 8 --ablation"            # synthetic smoke test
 ```
+
+`--answers` in front of the source evaluates when people pick up instead. The method and its synthetic results are in [docs/algorithm.md](docs/algorithm.md#when-someone-picks-up).
 
 `--ablation` retrains the adaptive ranker once without each feature and reports the change in MRR.
 

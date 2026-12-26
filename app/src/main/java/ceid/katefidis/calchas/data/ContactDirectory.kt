@@ -93,7 +93,7 @@ class ContactDirectory(
 
     /** Drops the caches; called when the system contacts change. */
     fun invalidate() {
-        byNumber.clear(); byName.clear(); all = null; byId = emptyMap(); idByNumber = emptyMap(); endings = emptySet()
+        byNumber.clear(); byName.clear(); PhotoCache.clear(); all = null; byId = emptyMap(); idByNumber = emptyMap(); endings = emptySet()
     }
 
     /** The contact for [rawNumber], or an unknown-number person; null for unusable numbers. */

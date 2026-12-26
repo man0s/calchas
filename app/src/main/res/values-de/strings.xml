@@ -16,6 +16,8 @@
     <string name="no_recents">Keine neuen Anrufe oder Nachrichten</string>
     <string name="no_contacts">Keine Kontakte mit Telefonnummer</string>
     <string name="add_contact">Zu Kontakten hinzufügen</string>
+    <string name="advice_now">Geht um diese Zeit meist ran</string>
+    <string name="advice_later">Geht zwischen %1$s und %2$s öfter ran</string>
     <string name="predicted_channel">So erreichst du diese Person um diese Zeit meistens</string>
     <string name="no_number">Diese Person kam nur in einer Messenger-Benachrichtigung vor, daher gibt es keine Nummer zum Anrufen.</string>
     <string name="could_not_start">Konnte nicht gestartet werden. Ist die App installiert?</string>

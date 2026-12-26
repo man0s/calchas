@@ -16,6 +16,8 @@
     <string name="no_recents">कोई हाल की कॉल या संदेश नहीं</string>
     <string name="no_contacts">फ़ोन नंबर वाला कोई संपर्क नहीं</string>
     <string name="add_contact">संपर्कों में जोड़ें</string>
+    <string name="advice_now">आमतौर पर इस समय फ़ोन उठता है</string>
+    <string name="advice_later">%1$s से %2$s के बीच ज़्यादा बार फ़ोन उठता है</string>
     <string name="predicted_channel">इस समय आप आमतौर पर इनसे इसी तरीके से संपर्क करते हैं</string>
     <string name="no_number">यह व्यक्ति सिर्फ़ मैसेंजर सूचना में दिखा, इसलिए कॉल करने के लिए कोई नंबर नहीं है।</string>
     <string name="could_not_start">शुरू नहीं हो सका। क्या ऐप इंस्टॉल है?</string>

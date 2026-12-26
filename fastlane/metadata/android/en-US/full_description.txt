@@ -4,6 +4,7 @@ WHO, AND HOW
 • Eight suggestions the moment you open the app, or from four to twelve if you prefer
 • A reason when one stands out: missed call, usual time, usual day, time to call, try again
 • The way you usually reach each person first: call, SMS, WhatsApp, Viber, Signal or Telegram
+• When someone usually picks up, once your calls show it
 • Learns on your phone from the calls you make and the messages you start from Calchas
 
 A COMPLETE PHONE APP
@@ -21,7 +22,7 @@ PRIVATE BY DESIGN
 YOURS TO SHAPE
 • Wallpaper colours, ten colour presets or your own colour
 • Light, dark and pure black themes, and contrast levels
-• 20 languages, left to right and right to left
+• 26 languages, left to right and right to left
 
 WHY IT ASKS TO BE YOUR PHONE APP
 Android lets only the default Phone app read the call history. Calchas needs it to show your recent calls and to make suggestions. It stops reading it as soon as you choose another Phone app.

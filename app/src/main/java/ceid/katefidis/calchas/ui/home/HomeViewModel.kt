@@ -2,6 +2,7 @@ package ceid.katefidis.calchas.ui.home
 
 import kotlinx.coroutines.flow.update
 import ceid.katefidis.calchas.data.isBlockedIn
+import ceid.katefidis.calchas.predictor.CallAdvice
 import ceid.katefidis.calchas.predictor.Direction
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -33,7 +34,7 @@ data class SetupState(val isDefaultDialer: Boolean, val contacts: Boolean, val c
  * The person whose details are open: who, which channels in predicted order, where they were
  * picked and [sourceId], the on-screen element the details grow out of (shared element key).
  * [picked] is a number the user searched for; [lastUsed] is the newest number on each channel;
- * [blocked] is null when numbers cannot be blocked here.
+ * [blocked] is null when numbers cannot be blocked here; [advice] says when to call, if known.
  */
 data class Selection(
     val person: Person,
@@ -43,6 +44,7 @@ data class Selection(
     val picked: String? = null,
     val lastUsed: Map<Channel, String> = emptyMap(),
     val blocked: Boolean? = null,
+    val advice: CallAdvice? = null,
 )
 
 class HomeViewModel(private val graph: AppGraph) : ViewModel() {
@@ -101,7 +103,7 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         val available = (predicted + Channel.entries).distinct().filter(graph.launcher::isAvailable).sortedBy { ch ->
             person.isContact && ch in graph.contacts.listedMessengers && person.messengerNumbers[ch] == null && ch !in lastUsed
         }
-        _selection.value = Selection(person, available.ifEmpty { listOf(Channel.CALL, Channel.SMS) }, origin, sourceId, picked, lastUsed, blocked)
+        _selection.value = Selection(person, available.ifEmpty { listOf(Channel.CALL, Channel.SMS) }, origin, sourceId, picked, lastUsed, blocked, graph.repository.callAdvice(person))
     }
 
     /** Blocks or unblocks all numbers of the open person, for calls and SMS. */

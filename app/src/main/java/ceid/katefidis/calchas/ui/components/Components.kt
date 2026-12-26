@@ -1,10 +1,12 @@
 package ceid.katefidis.calchas.ui.components
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import ceid.katefidis.calchas.data.PhotoCache
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.foundation.layout.requiredSize
 import android.net.Uri
 import android.text.format.DateUtils
-import android.util.Size
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -27,8 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -47,10 +47,10 @@ import kotlin.math.absoluteValue
 @Composable
 fun Avatar(name: String, photoUri: Uri?, modifier: Modifier = Modifier, size: Dp = 48.dp, showPhoto: Boolean = true) {
     val context = LocalContext.current
-    val photo by produceState<ImageBitmap?>(null, photoUri, showPhoto) {
-        value = if (photoUri == null || !showPhoto) null else withContext(Dispatchers.IO) {
-            runCatching { context.contentResolver.loadThumbnail(photoUri, Size(256, 256), null).asImageBitmap() }.getOrNull()
-        }
+    val pixels = with(LocalDensity.current) { size.roundToPx() }
+    val shown = photoUri.takeIf { showPhoto }
+    val photo by produceState(shown?.let { PhotoCache.get(it, pixels) }, shown, pixels) {
+        value = shown?.let { PhotoCache.get(it, pixels) ?: withContext(Dispatchers.IO) { PhotoCache.load(context.contentResolver, it, pixels) } }
     }
     val palette = listOf(
         MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer,
@@ -150,8 +150,11 @@ fun compactElapsed(timestamp: Long, now: Long = System.currentTimeMillis()): Str
         minutes < 7 * 24 * 60 -> minutes / (24 * 60) to android.icu.util.MeasureUnit.DAY
         else -> minutes / (7 * 24 * 60) to android.icu.util.MeasureUnit.WEEK
     }
-    return android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.NARROW)
-        .format(android.icu.util.Measure(value, unit))
+    // Creating a formatter is slow; the text changes once a minute at most.
+    return remember(locale, value, unit) {
+        android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.NARROW)
+            .format(android.icu.util.Measure(value, unit))
+    }
 }
 
 /** A short label for why someone is suggested; null for reasons the time already conveys (recent, frequent). */

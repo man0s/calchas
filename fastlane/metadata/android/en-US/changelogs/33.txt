@@ -1,0 +1,4 @@
+• When to call: see when someone usually picks up, if your past calls show it
+• New languages: Romanian, Bulgarian, Albanian, Serbian, Czech and Swedish
+• Smoother scrolling with contact photos
+• Licences of the libraries in Settings

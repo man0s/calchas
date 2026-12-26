@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d den</item>
+        <item quantity="few">%d dny</item>
+        <item quantity="many">%d dne</item>
+        <item quantity="other">%d dní</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d hodina</item>
+        <item quantity="few">%d hodiny</item>
+        <item quantity="many">%d hodiny</item>
+        <item quantity="other">%d hodin</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d naučená lekce</item>
+        <item quantity="few">%d naučené lekce</item>
+        <item quantity="many">%d naučené lekce</item>
+        <item quantity="other">%d naučených lekcí</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Exportován %d záznam</item>
+        <item quantity="few">Exportovány %d záznamy</item>
+        <item quantity="many">Exportováno %d záznamu</item>
+        <item quantity="other">Exportováno %d záznamů</item>
+    </plurals>
+</resources>

@@ -21,6 +21,7 @@ import ceid.katefidis.calchas.data.Person
 import ceid.katefidis.calchas.data.RecentEntry
 import ceid.katefidis.calchas.data.SuggestedPerson
 import ceid.katefidis.calchas.data.ThemeMode
+import ceid.katefidis.calchas.predictor.CallAdvice
 import ceid.katefidis.calchas.predictor.Channel
 import ceid.katefidis.calchas.predictor.Direction
 import ceid.katefidis.calchas.predictor.Interaction
@@ -72,6 +73,9 @@ class ScreenshotTest(private val variant: Variant) {
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun variants() = listOf(
             Variant("en_light", "+en-rUS-notnight", preset(ColorPreset.CALCHAS, ThemeMode.LIGHT)),
+            // English in the dark and sunset themes: for the site and the social preview.
+            Variant("en_dark", "+en-rUS-night", preset(ColorPreset.CALCHAS, ThemeMode.DARK)),
+            Variant("en_sunset", "+en-rUS-notnight", preset(ColorPreset.SUNSET, ThemeMode.LIGHT, PaletteStyleOption.Vibrant)),
             Variant("el_dark", "+el-rGR-night", preset(ColorPreset.CALCHAS, ThemeMode.DARK)),
             Variant("de_amoled_ocean", "+de-rDE-night", preset(ColorPreset.OCEAN, ThemeMode.DARK, amoled = true)),
             Variant("ar_rtl_sunset", "+ar-rSA-ldrtl-notnight", preset(ColorPreset.SUNSET, ThemeMode.LIGHT, PaletteStyleOption.Vibrant)),
@@ -139,7 +143,7 @@ class ScreenshotTest(private val variant: Variant) {
     @Test
     fun details() = capture("details") {
         PersonDetail(
-            selection = Selection(people[0], listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS), Origin.SUGGESTION, "s:c:1"),
+            selection = Selection(people[0], listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS), Origin.SUGGESTION, "s:c:1", advice = CallAdvice(now = false, fromHour = 18, toHour = 20, probability = 0.9)),
             history = history, showPhotos = false, onCommunicate = { _, _ -> }, onAddContact = {}, onClose = {},
         )
     }

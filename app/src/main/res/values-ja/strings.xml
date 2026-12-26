@@ -16,6 +16,8 @@
     <string name="no_recents">最近の通話やメッセージはありません</string>
     <string name="no_contacts">電話番号のある連絡先はありません</string>
     <string name="add_contact">連絡先に追加</string>
+    <string name="advice_now">この時間帯はたいてい電話に出ます</string>
+    <string name="advice_later">%1$s～%2$sのほうが電話に出やすいです</string>
     <string name="predicted_channel">この時間帯にこの人へ普段使っている連絡方法</string>
     <string name="no_number">この人はメッセンジャーの通知にのみ表示されたため、発信できる番号がありません。</string>
     <string name="could_not_start">起動できませんでした。アプリはインストールされていますか？</string>

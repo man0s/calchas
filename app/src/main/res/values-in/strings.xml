@@ -16,6 +16,8 @@
     <string name="no_recents">Tidak ada panggilan atau pesan terbaru</string>
     <string name="no_contacts">Tidak ada kontak dengan nomor telepon</string>
     <string name="add_contact">Tambahkan ke kontak</string>
+    <string name="advice_now">Biasanya menjawab pada jam ini</string>
+    <string name="advice_later">Lebih sering menjawab antara %1$s dan %2$s</string>
     <string name="predicted_channel">Cara Anda biasanya menghubungi orang ini pada jam ini</string>
     <string name="no_number">Orang ini hanya muncul di notifikasi aplikasi pesan, jadi tidak ada nomor untuk ditelepon.</string>
     <string name="could_not_start">Tidak dapat memulai. Apakah aplikasinya terpasang?</string>

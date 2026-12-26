@@ -2,14 +2,18 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [3.2.0] — 2026-12-27
 
 ### Added
 
+- When to call: a person's page says when they usually pick up, if your past calls to them show a clear difference.
+- Six more languages: Romanian, Bulgarian, Albanian, Serbian (Cyrillic and Latin), Czech and Swedish; 26 in total.
 - Licences of the libraries, in Settings under About.
 
 ### Changed
 
+- Contact photos are kept in memory while you scroll (at most 8 MB, released in the background), so they do not load again.
+- The names of ended calls and the remembered phone numbers can no longer pile up in memory.
 - The frequency–recency method is credited to its authors, Plessas, Stefanis, Komninos and Garofalakis (2013), in the app and the documentation, with a list of sources.
 
 ## [3.1.0] — 2026-12-26

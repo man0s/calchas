@@ -396,6 +396,7 @@ private fun Contacts(vm: HomeViewModel, listState: LazyListState, filter: TextFi
     val query = filter.text.toString()
     val searching = query.isNotBlank()
     val shown = remember(contacts, query) { contacts.matching(query) }
+    val groups = remember(shown) { shown.groupBy { it.name.firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' } }
     val focus = LocalFocusManager.current
 
     BackHandler(enabled = searching) { filter.clearText(); focus.clearFocus() }
@@ -414,7 +415,7 @@ private fun Contacts(vm: HomeViewModel, listState: LazyListState, filter: TextFi
                     PersonRow(p, settings.showPhotos, i, shown.size, "c:${p.key}") { vm.open(p, Origin.SEARCH, "c:${p.key}") }
                 }
                 // One segmented group per initial letter.
-                else -> shown.groupBy { it.name.firstOrNull()?.uppercaseChar()?.takeIf(Char::isLetter) ?: '#' }.forEach { (letter, people) ->
+                else -> groups.forEach { (letter, people) ->
                     item(key = "h$letter") { SectionTitle(letter.toString()) }
                     itemsIndexed(people, key = { _, p -> p.key }) { i, p ->
                         PersonRow(p, settings.showPhotos, i, people.size, "c:${p.key}") { vm.open(p, Origin.CONTACTS, "c:${p.key}") }

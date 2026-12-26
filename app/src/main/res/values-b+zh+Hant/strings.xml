@@ -16,6 +16,8 @@
     <string name="no_recents">沒有最近的通話或訊息</string>
     <string name="no_contacts">沒有含電話號碼的聯絡人</string>
     <string name="add_contact">新增至聯絡人</string>
+    <string name="advice_now">通常會在這個時間接聽</string>
+    <string name="advice_later">在%1$s至%2$s之間較常接聽</string>
     <string name="predicted_channel">這個時段你通常聯絡此人的方式</string>
     <string name="no_number">此人只出現在通訊軟體通知中，因此沒有可撥打的號碼。</string>
     <string name="could_not_start">無法啟動。應用程式是否已安裝？</string>
