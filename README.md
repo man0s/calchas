@@ -195,4 +195,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report
 
 ## License
 
-Calchas is released under the [MIT License](LICENSE). The thesis is available from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository.
+Calchas is released under the [MIT License](LICENSE). The thesis (in Greek) is available as a [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download) from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository.
