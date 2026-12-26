@@ -80,21 +80,22 @@ class ScreenshotTest(private val variant: Variant) {
 
         private val now = System.currentTimeMillis()
         private fun person(id: Int, name: String, number: String) = Person("c:$id", name, number, null, id.toLong())
+        // Placeholder names, as they end up in the README, the site and the store listing.
         val people = listOf(
-            person(1, "Ελένη Παπαδοπούλου", "+30 694 123 4567"),
-            person(2, "Nikos Georgiou", "+30 697 765 4321"),
-            person(3, "Μαμά", "+30 2610 123456"),
-            person(4, "Sofia Rossi", "+39 347 555 0101"),
-            person(5, "Γιώργος Κ.", "+30 698 111 2233"),
+            person(1, "Georgios Papadopoulos", "+30 694 123 4567"),
+            person(2, "Max Mustermann", "+49 171 3920001"),
+            person(3, "Maria Papadopoulou", "+30 2610 123456"),
+            person(4, "John Doe", "+1 212 555 0142"),
+            person(5, "Eleni Georgiou", "+30 698 111 2233"),
             // Numbers without a contact: the longest international form, and a local one.
             Person("n:+442079460958", "+44 20 7946 0958", "+442079460958", null, null),
-            person(7, "Δημήτρης", "+30 693 444 5566"),
+            person(7, "Nikos Ioannou", "+30 693 444 5566"),
             Person("n:+306981234567", "698 123 4567", "+306981234567", null, null),
         )
         val extraPeople = listOf(
-            person(9, "Maria Lopez", "+34 612 345 678"),
-            person(10, "Πέτρος Αλεξίου", "+30 694 999 8877"),
-            person(11, "Οδοντίατρος", "+30 2610 654321"),
+            person(9, "Erika Mustermann", "+49 171 3920045"),
+            person(10, "Jane Doe", "+1 212 555 0187"),
+            person(11, "Dimitris Nikolaou", "+30 2610 654321"),
         )
         private val channels = listOf(Channel.CALL, Channel.WHATSAPP, Channel.VIBER, Channel.SMS, Channel.SIGNAL)
         val suggestions = people.mapIndexed { i, p ->
