@@ -63,7 +63,7 @@
     <string name="algorithm_adaptive">Προσαρμοστική</string>
     <string name="algorithm_classic">Κλασική FR</string>
     <string name="algorithm_adaptive_summary">Μαθαίνει στη συσκευή από το ποιον πραγματικά επιλέγετε: ώρα της ημέρας, ημέρα, προσφατότητα, συχνότητα και αναπάντητες.</string>
-    <string name="algorithm_classic_summary">Η μέθοδος συχνότητας–προσφατότητας του 2022, με τις αρχικές της ρυθμίσεις.</string>
+    <string name="algorithm_classic_summary">Η μέθοδος συχνότητας–προσφατότητας του 2013, με τις αρχικές της ρυθμίσεις.</string>
     <string name="suggestion_count">Αριθμός προτάσεων</string>
     <string name="frequency_window">Παράθυρο συχνότητας</string>
     <string name="recency_window">Παράθυρο προσφατότητας</string>

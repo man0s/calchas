@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptif</string>
     <string name="algorithm_classic">FR klasik</string>
     <string name="algorithm_adaptive_summary">Belajar di perangkat ini siapa yang benar-benar Anda hubungi: jam, hari, kebaruan, frekuensi, dan panggilan tak terjawab.</string>
-    <string name="algorithm_classic_summary">Metode frekuensi–kebaruan tahun 2022 dengan setelan aslinya.</string>
+    <string name="algorithm_classic_summary">Metode frekuensi–kebaruan tahun 2013 dengan setelan aslinya.</string>
     <string name="suggestion_count">Jumlah saran</string>
     <string name="frequency_window">Rentang frekuensi</string>
     <string name="recency_window">Rentang kebaruan</string>

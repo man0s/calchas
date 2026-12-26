@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">自適應</string>
     <string name="algorithm_classic">經典 FR</string>
     <string name="algorithm_adaptive_summary">在這部裝置上學習你實際聯絡的對象：時段、星期、近期程度、頻率和未接來電。</string>
-    <string name="algorithm_classic_summary">2022 年的頻率與近期程度方法，使用原始設定。</string>
+    <string name="algorithm_classic_summary">2013 年的頻率與近期程度方法，使用原始設定。</string>
     <string name="suggestion_count">建議數量</string>
     <string name="frequency_window">頻率時間範圍</string>
     <string name="recency_window">近期程度時間範圍</string>

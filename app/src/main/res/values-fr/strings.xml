@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptative</string>
     <string name="algorithm_classic">FR classique</string>
     <string name="algorithm_adaptive_summary">Apprend sur cet appareil qui vous contactez vraiment : heure, jour, récence, fréquence et appels manqués.</string>
-    <string name="algorithm_classic_summary">La méthode fréquence–récence de 2022, avec ses réglages d’origine.</string>
+    <string name="algorithm_classic_summary">La méthode fréquence–récence de 2013, avec ses réglages d’origine.</string>
     <string name="suggestion_count">Nombre de suggestions</string>
     <string name="frequency_window">Fenêtre de fréquence</string>
     <string name="recency_window">Fenêtre de récence</string>

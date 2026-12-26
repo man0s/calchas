@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptativo</string>
     <string name="algorithm_classic">FR clássico</string>
     <string name="algorithm_adaptive_summary">Aprende neste dispositivo com quem você realmente fala: hora do dia, dia da semana, recência, frequência e chamadas perdidas.</string>
-    <string name="algorithm_classic_summary">O método de frequência e recência de 2022, com as configurações originais.</string>
+    <string name="algorithm_classic_summary">O método de frequência e recência de 2013, com as configurações originais.</string>
     <string name="suggestion_count">Número de sugestões</string>
     <string name="frequency_window">Janela de frequência</string>
     <string name="recency_window">Janela de recência</string>

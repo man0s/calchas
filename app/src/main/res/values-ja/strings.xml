@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">アダプティブ</string>
     <string name="algorithm_classic">クラシック FR</string>
     <string name="algorithm_adaptive_summary">実際に連絡している相手をこのデバイス上で学習します。時刻、曜日、最近の連絡、頻度、不在着信を使います。</string>
-    <string name="algorithm_classic_summary">2022 年の頻度と最近性による方法（元の設定）。</string>
+    <string name="algorithm_classic_summary">2013 年の頻度と最近性による方法（元の設定）。</string>
     <string name="suggestion_count">候補の数</string>
     <string name="frequency_window">頻度の期間</string>
     <string name="recency_window">最近性の期間</string>

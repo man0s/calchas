@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The frequency–recency method is credited to its authors, Plessas, Stefanis, Komninos and Garofalakis (2013), in the app and the documentation, with a list of sources.
+
 ## [3.1.0] — 2026-12-26
 
 ### Added

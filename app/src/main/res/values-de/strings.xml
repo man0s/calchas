@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptiv</string>
     <string name="algorithm_classic">Klassisch FR</string>
     <string name="algorithm_adaptive_summary">Lernt auf diesem Gerät, wen du tatsächlich kontaktierst: Tageszeit, Wochentag, Aktualität, Häufigkeit und verpasste Anrufe.</string>
-    <string name="algorithm_classic_summary">Die Häufigkeits-Aktualitäts-Methode von 2022 mit ihren ursprünglichen Einstellungen.</string>
+    <string name="algorithm_classic_summary">Die Häufigkeits-Aktualitäts-Methode von 2013 mit ihren ursprünglichen Einstellungen.</string>
     <string name="suggestion_count">Anzahl der Vorschläge</string>
     <string name="frequency_window">Häufigkeitsfenster</string>
     <string name="recency_window">Aktualitätsfenster</string>

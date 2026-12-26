@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Uyarlanabilir</string>
     <string name="algorithm_classic">Klasik FR</string>
     <string name="algorithm_adaptive_summary">Bu cihazda gerçekte kiminle iletişim kurduğunu öğrenir: günün saati, haftanın günü, yakınlık, sıklık ve cevapsız aramalar.</string>
-    <string name="algorithm_classic_summary">2022’deki sıklık–yakınlık yöntemi, özgün ayarlarıyla.</string>
+    <string name="algorithm_classic_summary">2013’deki sıklık–yakınlık yöntemi, özgün ayarlarıyla.</string>
     <string name="suggestion_count">Öneri sayısı</string>
     <string name="frequency_window">Sıklık penceresi</string>
     <string name="recency_window">Yakınlık penceresi</string>

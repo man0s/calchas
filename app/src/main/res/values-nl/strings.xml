@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptief</string>
     <string name="algorithm_classic">Klassiek FR</string>
     <string name="algorithm_adaptive_summary">Leert op dit apparaat wie je echt contacteert: tijdstip, weekdag, recentheid, frequentie en gemiste oproepen.</string>
-    <string name="algorithm_classic_summary">De frequentie-recentheidsmethode uit 2022, met de oorspronkelijke instellingen.</string>
+    <string name="algorithm_classic_summary">De frequentie-recentheidsmethode uit 2013, met de oorspronkelijke instellingen.</string>
     <string name="suggestion_count">Aantal suggesties</string>
     <string name="frequency_window">Frequentievenster</string>
     <string name="recency_window">Recentheidsvenster</string>

@@ -75,7 +75,7 @@
     <string name="algorithm_adaptive">Adaptive</string>
     <string name="algorithm_classic">Classic FR</string>
     <string name="algorithm_adaptive_summary">Learns on this device from whom you actually contact: time of day, weekday, recency, frequency and missed calls.</string>
-    <string name="algorithm_classic_summary">The 2022 frequency–recency method, with its original settings.</string>
+    <string name="algorithm_classic_summary">The 2013 frequency–recency method, with its original settings.</string>
     <string name="suggestion_count">Number of suggestions</string>
     <string name="frequency_window">Frequency window</string>
     <string name="recency_window">Recency window</string>

@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">自适应</string>
     <string name="algorithm_classic">经典 FR</string>
     <string name="algorithm_adaptive_summary">在本设备上学习你实际联系的人：时段、星期、最近程度、频率和未接来电。</string>
-    <string name="algorithm_classic_summary">2022 年的频率–最近程度方法，使用原始设置。</string>
+    <string name="algorithm_classic_summary">2013 年的频率–最近程度方法，使用原始设置。</string>
     <string name="suggestion_count">推荐数量</string>
     <string name="frequency_window">频率时间窗</string>
     <string name="recency_window">最近程度时间窗</string>

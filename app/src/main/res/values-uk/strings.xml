@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Адаптивний</string>
     <string name="algorithm_classic">Класичний FR</string>
     <string name="algorithm_adaptive_summary">Навчається на цьому пристрої, з ким ви насправді зв’язуєтеся: час доби, день тижня, давність, частота та пропущені дзвінки.</string>
-    <string name="algorithm_classic_summary">Метод частоти й давності 2022 року з початковими налаштуваннями.</string>
+    <string name="algorithm_classic_summary">Метод частоти й давності 2013 року з початковими налаштуваннями.</string>
     <string name="suggestion_count">Кількість підказок</string>
     <string name="frequency_window">Вікно частоти</string>
     <string name="recency_window">Вікно давності</string>

@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Thích ứng</string>
     <string name="algorithm_classic">FR cổ điển</string>
     <string name="algorithm_adaptive_summary">Học ngay trên thiết bị này xem bạn thực sự liên lạc với ai: giờ trong ngày, ngày trong tuần, độ gần đây, tần suất và cuộc gọi nhỡ.</string>
-    <string name="algorithm_classic_summary">Phương pháp tần suất–độ gần đây năm 2022, với cài đặt gốc.</string>
+    <string name="algorithm_classic_summary">Phương pháp tần suất–độ gần đây năm 2013, với cài đặt gốc.</string>
     <string name="suggestion_count">Số lượng gợi ý</string>
     <string name="frequency_window">Khoảng tần suất</string>
     <string name="recency_window">Khoảng gần đây</string>

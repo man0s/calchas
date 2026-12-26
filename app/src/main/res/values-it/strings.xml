@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adattivo</string>
     <string name="algorithm_classic">FR classico</string>
     <string name="algorithm_adaptive_summary">Impara su questo dispositivo chi contatti davvero: ora del giorno, giorno della settimana, recenza, frequenza e chiamate perse.</string>
-    <string name="algorithm_classic_summary">Il metodo frequenza–recenza del 2022, con le impostazioni originali.</string>
+    <string name="algorithm_classic_summary">Il metodo frequenza–recenza del 2013, con le impostazioni originali.</string>
     <string name="suggestion_count">Numero di suggerimenti</string>
     <string name="frequency_window">Finestra di frequenza</string>
     <string name="recency_window">Finestra di recenza</string>

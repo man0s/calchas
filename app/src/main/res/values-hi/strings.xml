@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">अनुकूली</string>
     <string name="algorithm_classic">क्लासिक FR</string>
     <string name="algorithm_adaptive_summary">इसी डिवाइस पर सीखता है कि आप असल में किससे संपर्क करते हैं: दिन का समय, सप्ताह का दिन, हालिया संपर्क, आवृत्ति और मिस्ड कॉल।</string>
-    <string name="algorithm_classic_summary">2022 की आवृत्ति–हालिया संपर्क विधि, मूल सेटिंग के साथ।</string>
+    <string name="algorithm_classic_summary">2013 की आवृत्ति–हालिया संपर्क विधि, मूल सेटिंग के साथ।</string>
     <string name="suggestion_count">सुझावों की संख्या</string>
     <string name="frequency_window">आवृत्ति अवधि</string>
     <string name="recency_window">हालिया अवधि</string>

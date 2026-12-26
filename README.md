@@ -11,7 +11,7 @@
 
 **A phone app that knows who you will call next.** Calchas is a default Phone app for Android that puts the people you are most likely to contact right now at the top, by call, SMS, Viber, WhatsApp, Signal or Telegram. It learns on the phone from your own habits, and nothing ever leaves the device.
 
-Calchas started as the diploma thesis *«Πρόγνωση επικοινωνίας σε κινητές συσκευές»* ("Communication prediction on mobile devices", University of Patras, 2022). Version 3 is a rewrite for current Android and Google Play, with a new on-device learning ranker.
+The first Calchas, and the frequency–recency (FR) method behind it, come from the work of Plessas, Stefanis, Komninos and Garofalakis ([2013](https://doi.org/10.4018/ijhcr.2013100104), [2013](https://doi.org/10.1145/2493190.2494432), [2017](https://doi.org/10.1016/j.pmcj.2016.04.011)). The diploma thesis *«Πρόγνωση επικοινωνίας σε κινητές συσκευές»* ("Communication prediction on mobile devices", University of Patras, 2022) rebuilt the app on that method and added messengers. Version 3 is a rewrite for current Android and Google Play, with a new on-device learning ranker.
 
 <p align="center">
   <img src="app/src/test/screenshots/home_en_light.png" width="22%" alt="Suggestions">
@@ -50,7 +50,7 @@ Until Calchas is on Google Play, install it from the APK: **[download calchas.ap
 ## Features
 
 - **Suggestions with reasons.** An adaptive ranker scores everyone you have been in touch with in the last two months on 14 features. The features cover how often and how recently you talk, the usual time and day, unreturned missed calls, unanswered messages and your own unanswered calls. They also cover people you contact at a regular interval and people you usually contact one after the other. When one reason stands out, the tile says it: *Missed call*, *Usual time*, *Try again*, *Time to call*.
-- **Learns from what you do.** Every outgoing call in the call log and every message you start from Calchas is a training example (in the research build, sent SMS too). Android offers no way to see messages you send inside a messenger, so those are not learned from. A new install trains at once on the history already on the phone. The original 2022 frequency–recency method is still available as "Classic FR".
+- **Learns from what you do.** Every outgoing call in the call log and every message you start from Calchas is a training example (in the research build, sent SMS too). Android offers no way to see messages you send inside a messenger, so those are not learned from. A new install trains at once on the history already on the phone. The original frequency–recency method (Plessas et al., 2013) is still available as "Classic FR".
 - **The right channel.** For each person, the channels you use with them are ranked by a time-decayed estimate that also weighs the time of day. The most likely one is the main button.
 - **A complete Phone app.** Incoming and ongoing call screens, call-style notifications, keypad, recents (one row per person, no duplicates) and contacts. Android lets only the default Phone app read the call log.
 - **Outside the app.** Launcher shortcuts (long-press the icon), a resizable home screen widget and a Quick Settings tile all show the current suggestions.
@@ -179,7 +179,7 @@ The `predictor` module runs on any JVM. It replays an interaction log **prequent
 |---|---|---|---|---|---|
 | Recency | 21.1% | 51.4% | 72.9% | 0.401 | 0.02 |
 | Frequency | 28.0% | 46.9% | 65.3% | 0.420 | 0.02 |
-| FR (2022) | 31.3% | 54.8% | 75.8% | 0.470 | 0.01 |
+| FR (2013) | 31.3% | 54.8% | 75.8% | 0.470 | 0.01 |
 | FR, exponential | 30.8% | 54.7% | 74.8% | 0.466 | 0.03 |
 | Adaptive, prior only | 34.6% | 58.9% | 77.0% | 0.503 | 0.03 |
 | Adaptive, online | 36.2% | 61.3% | 79.9% | 0.523 | 0.03 |
@@ -193,7 +193,7 @@ predictor/            ranking and channel models, features, replay evaluation (J
   Model.kt            Interaction, Suggestion, ContactPredictor, duplicate merging
   Features.kt         Feature, Reason, FeatureState (incremental decayed counters)
   AdaptivePredictor   the learning ranker
-  ClassicFrPredictor  the 2022 FR method, its exponential variant, recency and frequency baselines
+  ClassicFrPredictor  the FR method (Plessas et al., 2013), its exponential variant, recency and frequency baselines
   ChannelPredictor    majority, last and decayed channel predictors
   eval/               prequential replay, CSV format, synthetic logs, command line
 app/                  the Android app
@@ -221,4 +221,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report
 
 ## License
 
-Calchas is released under the [MIT License](LICENSE). The thesis (in Greek) is available as a [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download) from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository.
+Calchas is released under the [MIT License](LICENSE). The thesis (in Greek) is available as a [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download) from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository. The sources of the algorithm are listed in [docs/algorithm.md](docs/algorithm.md#references).

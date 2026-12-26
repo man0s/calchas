@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Адаптивный</string>
     <string name="algorithm_classic">Классический FR</string>
     <string name="algorithm_adaptive_summary">Учится на этом устройстве, с кем вы на самом деле связываетесь: время суток, день недели, давность, частота и пропущенные звонки.</string>
-    <string name="algorithm_classic_summary">Метод частоты и давности 2022 года с исходными настройками.</string>
+    <string name="algorithm_classic_summary">Метод частоты и давности 2013 года с исходными настройками.</string>
     <string name="suggestion_count">Число подсказок</string>
     <string name="frequency_window">Окно частоты</string>
     <string name="recency_window">Окно давности</string>

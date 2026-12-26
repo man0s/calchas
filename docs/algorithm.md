@@ -2,15 +2,23 @@
 
 This document describes how Calchas decides who to suggest. The code is in `predictor/src/main/kotlin/ceid/katefidis/calchas/predictor/`.
 
+Published work that Calchas builds on is listed under [References](#references).
+
 ## The problem
 
 At any moment *t* the user may contact one person *c* out of the people *C(t)* they have been in touch with recently. The ranker orders *C(t)* so that the person actually contacted next appears as high as possible. It may use only interactions before *t*.
 
 An **interaction** is `(person, channel, direction, time, unanswered)`. Channel is one of call, SMS, Viber, WhatsApp, Signal or Telegram. Direction is outgoing, incoming or missed. `unanswered` marks an outgoing call that nobody picked up (zero duration in the call log).
 
-## From the 2022 thesis to version 3
+## Where FR comes from
 
-The thesis method, **FR**, scores each person as
+**FR**, for frequency and recency, is the method of [Plessas, Stefanis, Komninos & Garofalakis (2013)](https://doi.org/10.4018/ijhcr.2013100104); [Stefanis et al. (2014)](https://doi.org/10.1016/j.pmcj.2013.08.002) extend the idea to other personal information on the phone. The first Calchas app, by the same group, put it in a phone interface ([Stefanis, Komninos, Plessas & Garofalakis (2013)](https://doi.org/10.1145/2493190.2494432)) and tested it in the field ([Plessas et al. (2017)](https://doi.org/10.1016/j.pmcj.2016.04.011)).
+
+The 2022 diploma thesis built a new version of Calchas on FR. It kept the method and added SMS, Viber and WhatsApp to the call log. FR is therefore the basis of the thesis, not its invention.
+
+## From FR to version 3
+
+With the settings of Calchas, FR scores each person as
 
 ```math
 \mathrm{FR}(c) = \alpha \cdot \frac{n_c^{15d}}{\sum_{c'} n_{c'}^{15d}} + (1-\alpha) \cdot \max\!\left(0, 1 - \frac{t - t_c^{\text{last}}}{12\,h}\right), \qquad \alpha = 0.5
@@ -203,3 +211,47 @@ This fixes the main issues of the thesis' §5.3 analysis:
 
 > [!IMPORTANT]
 > No results on real people exist yet for version 3. The figures in the README come from synthetic logs whose generator contains the very patterns the new features detect. Real evaluation needs research exports from a field study (`research` flavor, *Settings → Research export*).
+
+## Related work
+
+The thesis reviews other ways to predict the next contact. These are the ones closest to what version 3 does. The features here were written for Calchas and are not copies of these models.
+
+| Work | Idea | Closest part of version 3 |
+|---|---|---|
+| [Lee et al. (2010)](https://doi.org/10.1145/1753326.1753632) | Speed-call list from time of day and day of the week | `HOUR_AFFINITY`, `DAYTYPE_AFFINITY`, `WEEKDAY_AFFINITY` |
+| [Barzaiq & Loke (2011)](https://doi.org/10.1007/s00779-011-0401-5) | Frequency and regularity of past calls | `FREQUENCY`, `RHYTHM_DUE` |
+| [Phithakkitnukoon et al. (2011)](https://doi.org/10.1145/2019583.2019588) | Probabilistic model of incoming and outgoing calls | The task itself |
+| [Haddad et al. (2014)](https://doi.org/10.1016/j.knosys.2014.03.018) | Poisson processes for recurring calls | `RHYTHM_DUE` |
+| [Nasim et al. (2017)](https://doi.org/10.1016/j.pmcj.2017.08.002) | Clusters in the times two people talk | `HOUR_AFFINITY`, `WEEKDAY_AFFINITY` |
+| [Fatima et al. (2019)](https://doi.org/10.1371/journal.pone.0223780) | FR with time information added | FR plus the time features |
+| [Hayat et al. (2020)](https://doi.org/10.1186/s13673-020-00217-x) | Person and channel (call or text) together | Channel prediction |
+| [Bergman et al. (2012)](https://doi.org/10.1007/s00779-011-0411-3) | Demoting contacts that are no longer used | Decay of old interactions |
+
+Location is left out on purpose: [Plessas et al. (2015)](https://doi.org/10.1109/CIT/IUCC/DASC/PICOM.2015.195) found that it does not improve the prediction and sometimes makes it worse.
+
+## References
+
+### FR, Calchas and call prediction
+
+- Katefidis, E. (2022). *Πρόγνωση επικοινωνίας σε κινητές συσκευές* [Diploma thesis, University of Patras]. [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full)
+- Barzaiq, O., & Loke, S. W. (2011). Adapting the mobile phone for task efficiency: the case of predicting outgoing calls using frequency and regularity of historical calls. *Personal and Ubiquitous Computing*, 15(8), 857–870. [doi:10.1007/s00779-011-0401-5](https://doi.org/10.1007/s00779-011-0401-5)
+- Bergman, O., Komninos, A., Liarokapis, D., & Clarke, J. (2012). You never call: Demoting unused contacts on mobile phones using DMTR. *Personal and Ubiquitous Computing*, 16(6), 757–766. [doi:10.1007/s00779-011-0411-3](https://doi.org/10.1007/s00779-011-0411-3)
+- Fatima, M., Rextin, A., Hayat, S., & Nasim, M. (2019). Exploiting contextual information to improve call prediction. *PLOS ONE*, 14(10), e0223780. [doi:10.1371/journal.pone.0223780](https://doi.org/10.1371/journal.pone.0223780)
+- Haddad, M. R., Baazaoui, H., Ziou, D., & Ben Ghezala, H. (2014). A predictive model for recurrent consumption behavior: An application on phone calls. *Knowledge-Based Systems*, 64, 32–43. [doi:10.1016/j.knosys.2014.03.018](https://doi.org/10.1016/j.knosys.2014.03.018)
+- Hayat, S., Rextin, A., Idris, A., & Nasim, M. (2020). Text and phone calls: user behaviour and dual-channel communication prediction. *Human-centric Computing and Information Sciences*, 10, 11. [doi:10.1186/s13673-020-00217-x](https://doi.org/10.1186/s13673-020-00217-x)
+- Lee, S., Seo, J., & Lee, G. (2010). An adaptive speed-call list algorithm and its evaluation with ESM. *CHI 2010*, 2019–2022. [doi:10.1145/1753326.1753632](https://doi.org/10.1145/1753326.1753632)
+- Nasim, M., Rextin, A., Hayat, S., Khan, N., & Malik, M. (2017). Data analysis and call prediction on dyadic data from an understudied population. *Pervasive and Mobile Computing*, 41, 166–178. [doi:10.1016/j.pmcj.2017.08.002](https://doi.org/10.1016/j.pmcj.2017.08.002)
+- Phithakkitnukoon, S., Dantu, R., Claxton, R., & Eagle, N. (2011). Behavior-based adaptive call predictor. *ACM Transactions on Autonomous and Adaptive Systems*, 6(3), 21. [doi:10.1145/2019583.2019588](https://doi.org/10.1145/2019583.2019588)
+- Plessas, A., Stefanis, V., Komninos, A., & Garofalakis, J. (2013). Using communication frequency and recency context to facilitate mobile contact list retrieval. *International Journal of Handheld Computing Research*, 4(4), 52–71. [doi:10.4018/ijhcr.2013100104](https://doi.org/10.4018/ijhcr.2013100104)
+- Plessas, A., Georgiadou, O., Stefanis, V., Komninos, A., & Garofalakis, J. (2015). Assessing physical location as a potential contextual cue for adaptive mobile contact lists. *IEEE CIT 2015*, 1316–1324. [doi:10.1109/CIT/IUCC/DASC/PICOM.2015.195](https://doi.org/10.1109/CIT/IUCC/DASC/PICOM.2015.195)
+- Plessas, A., Stefanis, V., Komninos, A., & Garofalakis, J. (2017). Field evaluation of context aware adaptive interfaces for efficient mobile contact retrieval. *Pervasive and Mobile Computing*, 35, 51–64. [doi:10.1016/j.pmcj.2016.04.011](https://doi.org/10.1016/j.pmcj.2016.04.011)
+- Stefanis, V., Komninos, A., Plessas, A., & Garofalakis, J. (2013). An interface for context-aware retrieval of mobile contacts. *MobileHCI 2013*, 492–497. [doi:10.1145/2493190.2494432](https://doi.org/10.1145/2493190.2494432)
+- Stefanis, V., Plessas, A., Komninos, A., & Garofalakis, J. (2014). Frequency and recency context for the management and retrieval of personal information on mobile devices. *Pervasive and Mobile Computing*, 15, 100–112. [doi:10.1016/j.pmcj.2013.08.002](https://doi.org/10.1016/j.pmcj.2013.08.002)
+
+### Methods used in version 3
+
+These are general methods and are not cited in the thesis: softmax ranking over a list (Cao et al.), exponential decay kept as running sums (Cormode et al.) and test-then-train evaluation (Gama et al.).
+
+- Cao, Z., Qin, T., Liu, T.-Y., Tsai, M.-F., & Li, H. (2007). Learning to rank: from pairwise approach to listwise approach. *ICML 2007*, 129–136. [doi:10.1145/1273496.1273513](https://doi.org/10.1145/1273496.1273513)
+- Cormode, G., Shkapenyuk, V., Srivastava, D., & Xu, B. (2009). Forward decay: A practical time decay model for streaming systems. *IEEE ICDE 2009*, 138–149. [doi:10.1109/ICDE.2009.65](https://doi.org/10.1109/ICDE.2009.65)
+- Gama, J., Sebastião, R., & Rodrigues, P. P. (2013). On evaluating stream learning algorithms. *Machine Learning*, 90(3), 317–346. [doi:10.1007/s10994-012-5320-9](https://doi.org/10.1007/s10994-012-5320-9)

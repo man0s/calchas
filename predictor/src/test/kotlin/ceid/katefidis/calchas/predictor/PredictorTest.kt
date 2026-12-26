@@ -163,7 +163,7 @@ class PredictorTest {
     fun `replay runs end to end on synthetic data`() {
         val p = SyntheticLog(seed = 7, days = 40, contacts = 15).participant(0)
         val result = Replay().run(p.log, listOf(ClassicFrPredictor(), AdaptivePredictor()), listOf(LastChannelPredictor()), p.zone)
-        val fr = result.ranking.getValue("FR (2022)")
+        val fr = result.ranking.getValue("FR (2013)")
         assertTrue(fr.targets > 50)
         assertTrue(fr.hitAt(8) in 0.0..1.0)
         assertEquals(fr.targets, result.channel.getValue("Last channel").total)

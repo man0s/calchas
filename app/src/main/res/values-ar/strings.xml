@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">تكيّفية</string>
     <string name="algorithm_classic">FR الكلاسيكية</string>
     <string name="algorithm_adaptive_summary">تتعلّم على هذا الجهاز من تتواصل معه فعلاً: وقت اليوم ويوم الأسبوع والحداثة والتكرار والمكالمات الفائتة.</string>
-    <string name="algorithm_classic_summary">طريقة التكرار والحداثة لعام 2022 بإعداداتها الأصلية.</string>
+    <string name="algorithm_classic_summary">طريقة التكرار والحداثة لعام 2013 بإعداداتها الأصلية.</string>
     <string name="suggestion_count">عدد الاقتراحات</string>
     <string name="frequency_window">نافذة التكرار</string>
     <string name="recency_window">نافذة الحداثة</string>

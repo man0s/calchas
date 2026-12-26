@@ -8,6 +8,8 @@ Calchas has three Gradle modules:
 | `:app` | Android application | The Phone app: data sources, telecom, UI and the surfaces outside the app. |
 | `:baselineprofile` | Android test module | Generates the Baseline Profile and runs startup benchmarks on a Gradle-managed emulator. |
 
+The "Classic FR" ranker in `:predictor` is the frequency–recency method of [Plessas, Stefanis, Komninos & Garofalakis (2013)](https://doi.org/10.4018/ijhcr.2013100104), and the first Calchas app is described in [Stefanis, Komninos, Plessas & Garofalakis (2013)](https://doi.org/10.1145/2493190.2494432). All sources are in [algorithm.md](algorithm.md#references).
+
 ## Context
 
 ```mermaid

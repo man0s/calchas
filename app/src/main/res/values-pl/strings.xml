@@ -59,7 +59,7 @@
     <string name="algorithm_adaptive">Adaptacyjna</string>
     <string name="algorithm_classic">Klasyczna FR</string>
     <string name="algorithm_adaptive_summary">Uczy się na tym urządzeniu, z kim naprawdę się kontaktujesz: pora dnia, dzień tygodnia, świeżość, częstotliwość i nieodebrane połączenia.</string>
-    <string name="algorithm_classic_summary">Metoda częstotliwości i świeżości z 2022 roku z oryginalnymi ustawieniami.</string>
+    <string name="algorithm_classic_summary">Metoda częstotliwości i świeżości z 2013 roku z oryginalnymi ustawieniami.</string>
     <string name="suggestion_count">Liczba sugestii</string>
     <string name="frequency_window">Okno częstotliwości</string>
     <string name="recency_window">Okno świeżości</string>
