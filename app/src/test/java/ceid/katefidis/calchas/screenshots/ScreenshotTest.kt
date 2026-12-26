@@ -111,7 +111,8 @@ class ScreenshotTest(private val variant: Variant) {
         val history = listOf(
             RecentEntry(people[0], Interaction(people[0].key, Channel.CALL, Direction.OUTGOING, now - 12 * 60_000L)),
             RecentEntry(people[0], Interaction(people[0].key, Channel.WHATSAPP, Direction.INCOMING, now - 3 * 3_600_000L)),
-            RecentEntry(people[0], Interaction(people[0].key, Channel.CALL, Direction.MISSED, now - 26 * 3_600_000L)),
+            // Whole days: 26 hours ago is "yesterday" or "2 days ago", depending on when the test runs.
+            RecentEntry(people[0], Interaction(people[0].key, Channel.CALL, Direction.MISSED, now - 48 * 3_600_000L)),
         )
     }
 
