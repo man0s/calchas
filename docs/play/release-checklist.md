@@ -12,6 +12,8 @@ Everything below is done in Play Console by the developer account owner; nothing
 
 ## Policy declarations
 
+Ready texts for every form, and the script of the video, are in [declarations.md](declarations.md).
+
 - [ ] **Permissions declaration (Call log):** core functionality "Default Phone handler". Only the default Phone handler may read the call log ([Play policy: SMS and Call Log permissions](https://support.google.com/googleplay/android-developer/answer/10208820)). Explain that Calchas is a full dialer (in-call UI, incoming call screen) and that the call log powers recents and suggestions. Include a short video of setting Calchas as the default Phone app and placing a call.
 - [ ] **Contacts:** `READ_CONTACTS` needs its own declaration once the app targets API 37 ([policy](https://support.google.com/googleplay/android-developer/answer/16935362), mandatory from 27 January 2027). Reason: a Phone app shows the whole contact list and names callers, which the Contact Picker cannot do. At targetSdk 36 it is not yet in scope.
 - [ ] **No SMS permission** in the Play build: confirm the merged manifest of `playRelease` has no `READ_SMS` (`app/build/intermediates/merged_manifests/playRelease/…`).
@@ -28,11 +30,8 @@ Everything below is done in Play Console by the developer account owner; nothing
 
 ## Store listing
 
-- [ ] App icon: `docs/play/icon-512.png` (512 × 512, 32-bit PNG).
-- [ ] Feature graphic 1024 × 500 (to make).
-- [ ] Phone screenshots: the reference images in `app/src/test/screenshots/` are 1233 × 2673 in five theme and language combinations.
+- [x] Texts, icon, feature graphic and phone screenshots in English and Greek: `fastlane/metadata/android/`. The other 18 languages show the English listing until they are translated and reviewed.
 - [ ] Privacy policy URL: publish `docs/privacy-policy.md` (for example with GitHub Pages) and add the developer contact.
-- [ ] Short and full descriptions in the 20 app languages; have native speakers review the machine-made translations first.
 - [ ] Category: Communication. Content rating questionnaire. Target audience 13+.
 
 ## Before production

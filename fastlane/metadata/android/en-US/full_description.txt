@@ -1,0 +1,35 @@
+Calchas is a phone app that puts the people you are most likely to contact at the top, so you search less. It replaces your default Phone app: it places and answers your calls, and uses your call history to suggest who comes next.
+
+WHO, AND HOW
+• Eight suggestions the moment you open the app, or from four to twelve if you prefer
+• A reason when one stands out: missed call, usual time, usual day, time to call, try again
+• The way you usually reach each person first: call, SMS, WhatsApp, Viber, Signal or Telegram
+• Learns on your phone from the calls you make and the messages you start from Calchas
+
+A COMPLETE PHONE APP
+• Incoming and ongoing call screens
+• Keypad, and recents with one row per person
+• Contacts with a search that ignores accents
+• Home screen widget, shortcuts and a Quick Settings tile
+
+PRIVATE BY DESIGN
+• No internet permission: the app cannot send your data anywhere
+• No account, no ads, no analytics, no location
+• Left out of cloud backups
+• Delete everything it has learned at any time, in Settings
+
+YOURS TO SHAPE
+• Wallpaper colours, ten colour presets or your own colour
+• Light, dark and pure black themes, and contrast levels
+• 20 languages, left to right and right to left
+
+WHY IT ASKS TO BE YOUR PHONE APP
+Android lets only the default Phone app read the call history. Calchas needs it to show your recent calls and to make suggestions. It stops reading it as soon as you choose another Phone app.
+
+OPTIONAL, AND OFF UNTIL YOU TURN IT ON
+• Messenger notifications: Calchas reads only the sender's name and the time, never the message, and skips group chats.
+• Physical activity: whether you are still, walking or in a vehicle when you start a call or message.
+
+Calchas began as a diploma thesis at the University of Patras. It is open source under the MIT licence: github.com/man0s/calchas
+
+Calchas is not affiliated with WhatsApp, Viber, Signal or Telegram.

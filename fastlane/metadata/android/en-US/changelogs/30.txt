@@ -1,0 +1,6 @@
+A new Calchas, rewritten for current Android:
+• Suggestions that learn on your phone, with the reason shown
+• Complete Phone app: calls, keypad, recents, contacts with search
+• Widget, shortcuts and Quick Settings tile
+• New themes and 20 languages
+• No internet permission
