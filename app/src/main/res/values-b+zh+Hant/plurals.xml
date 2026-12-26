@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="other">%d 小時</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="other">已學習 %d 次</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="other">已匯出 %d 筆記錄</item>
+    </plurals>
+</resources>

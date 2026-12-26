@@ -1,0 +1,41 @@
+# Google Play release checklist
+
+Everything below is done in Play Console by the developer account owner; nothing here is automated.
+
+## Build
+
+- [ ] Create the upload key once and keep it outside the repository (`keytool -genkeypair -v -keystore release.jks -alias calchas -keyalg RSA -keysize 4096 -validity 10000`); fill `keystore.properties`.
+- [ ] Enrol in Play App Signing (Google keeps the app signing key).
+- [ ] Raise `versionCode` in `app/build.gradle.kts`.
+- [ ] `./gradlew :app:generatePlayReleaseBaselineProfile` (refresh the profile), then `./gradlew bundlePlayRelease`.
+- [ ] Upload `app/build/outputs/bundle/playRelease/app-play-release.aab` to the internal testing track first.
+
+## Policy declarations
+
+- [ ] **Permissions declaration (Call log):** core functionality "Default Phone handler". Only the default Phone handler may read the call log ([Play policy: SMS and Call Log permissions](https://support.google.com/googleplay/android-developer/answer/10208820)). Explain that Calchas is a full dialer (in-call UI, incoming call screen) and that the call log powers recents and suggestions. Include a short video of setting Calchas as the default Phone app and placing a call.
+- [ ] **No SMS permission** in the Play build: confirm the merged manifest of `playRelease` has no `READ_SMS` (`app/build/intermediates/merged_manifests/playRelease/…`).
+- [ ] **Full-screen intent:** declare use for incoming calls (calling apps are an allowed use).
+- [ ] **Notification listener:** described in the store listing and the in-app prominent disclosure; optional and off by default.
+- [ ] **Activity recognition:** prominent disclosure shown before the runtime request; optional.
+- [ ] **Target API:** targetSdk 36 meets the requirement for new apps and updates from 31 Aug 2026 ([target API requirements](https://developer.android.com/google/play/requirements/target-sdk)).
+
+## Data safety form
+
+- Data collected: **none**. Data shared: **none**. The app has no Internet permission, and data processed only on the device is not "collected" under Play's definitions.
+- Encryption in transit: not applicable (no transmission).
+- Data deletion: users can delete all app data in Settings › Your data, or by uninstalling.
+
+## Store listing
+
+- [ ] App icon: `docs/play/icon-512.png` (512 × 512, 32-bit PNG).
+- [ ] Feature graphic 1024 × 500 (to make).
+- [ ] Phone screenshots: the reference images in `app/src/test/screenshots/` are 1233 × 2673 in five theme and language combinations.
+- [ ] Privacy policy URL: publish `docs/privacy-policy.md` (for example with GitHub Pages) and add the developer contact.
+- [ ] Short and full descriptions in the 20 app languages; have native speakers review the machine-made translations first.
+- [ ] Category: Communication. Content rating questionnaire. Target audience 13+.
+
+## Before production
+
+- [ ] Native-speaker review of all 19 translations (strings, plurals, privacy text).
+- [ ] Test on Android 10, 13, 14, 16 and a foldable or tablet: default Phone role, incoming call on a locked screen, Bluetooth headset, widget, tile, shortcuts.
+- [ ] Closed testing with at least 12 testers for 14 days if the developer account is a new personal account.

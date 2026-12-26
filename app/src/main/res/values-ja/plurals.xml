@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="other">%d 日</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="other">%d 時間</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="other">%d 回学習</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="other">%d 件のレコードをエクスポートしました</item>
+    </plurals>
+</resources>

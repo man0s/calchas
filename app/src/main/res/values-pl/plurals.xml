@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d godzina</item>
+        <item quantity="few">%d godziny</item>
+        <item quantity="many">%d godzin</item>
+        <item quantity="other">%d godziny</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d lekcja</item>
+        <item quantity="few">%d lekcje</item>
+        <item quantity="many">%d lekcji</item>
+        <item quantity="other">%d lekcji</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Wyeksportowano %d rekord</item>
+        <item quantity="few">Wyeksportowano %d rekordy</item>
+        <item quantity="many">Wyeksportowano %d rekordów</item>
+        <item quantity="other">Wyeksportowano %d rekordu</item>
+    </plurals>
+</resources>
