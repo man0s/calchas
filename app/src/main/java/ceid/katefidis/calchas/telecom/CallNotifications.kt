@@ -1,0 +1,105 @@
+package ceid.katefidis.calchas.telecom
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.telecom.Call
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.app.Person
+import ceid.katefidis.calchas.R
+
+/** Call-style notifications: a full-screen incoming call and an ongoing call with a hang-up action. */
+object CallNotifications {
+    private const val INCOMING = "incoming_calls"
+    private const val ONGOING = "ongoing_calls"
+
+    /** Creates the incoming and ongoing call channels (idempotent). */
+    fun createChannels(context: Context) {
+        val nm = context.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(INCOMING, context.getString(R.string.channel_incoming), NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(null, null) // Telecom plays the ringtone.
+                enableVibration(false)
+            },
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(ONGOING, context.getString(R.string.channel_ongoing), NotificationManager.IMPORTANCE_LOW),
+        )
+    }
+
+    private fun action(context: Context, call: Call, action: String): PendingIntent =
+        PendingIntent.getBroadcast(
+            context, CallManager.idOf(call) * 4 + action.hashCode() % 4,
+            Intent(context, CallActionReceiver::class.java).setAction(action).putExtra(CallActionReceiver.EXTRA_ID, CallManager.idOf(call)),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+    /** Shows the notification that fits the current calls, or removes it when there are none. */
+    @android.annotation.SuppressLint("MissingPermission")
+    fun update(context: Context, call: Call) {
+        val nm = NotificationManagerCompat.from(context)
+        if (!nm.areNotificationsEnabled()) return
+        val ui = CallManager.ui.value.firstOrNull { it.id == CallManager.idOf(call) }
+        val title = ui?.name ?: ui?.number ?: context.getString(R.string.unknown_caller)
+        val person = Person.Builder().setName(title).setImportant(true).build()
+        val open = PendingIntent.getActivity(
+            context, CallManager.idOf(call), InCallActivity.intent(context),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val state = CallManager.stateOf(call)
+        val builder = if (state == Call.STATE_RINGING) {
+            NotificationCompat.Builder(context, INCOMING)
+                .setStyle(
+                    NotificationCompat.CallStyle.forIncomingCall(
+                        person, action(context, call, CallActionReceiver.DECLINE), action(context, call, CallActionReceiver.ANSWER),
+                    ),
+                )
+                .setFullScreenIntent(open, true)
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+        } else if (state != Call.STATE_DISCONNECTED) {
+            NotificationCompat.Builder(context, ONGOING)
+                .setContentTitle(title)
+                .setContentText(context.getString(if (state == Call.STATE_HOLDING) R.string.call_on_hold else R.string.call_ongoing))
+                .addAction(0, context.getString(R.string.hang_up), action(context, call, CallActionReceiver.HANG_UP))
+                .setUsesChronometer(ui?.connectedAtMillis != null)
+                .also { b -> ui?.connectedAtMillis?.let { b.setWhen(it) } }
+        } else return
+        nm.notify(
+            CallManager.idOf(call),
+            builder.setSmallIcon(R.drawable.ic_stat_call)
+                .setCategory(NotificationCompat.CATEGORY_CALL)
+                .setOngoing(true)
+                .setContentIntent(open)
+                .build(),
+        )
+    }
+
+    /** Removes the call notification. */
+    fun cancel(context: Context, call: Call) = NotificationManagerCompat.from(context).cancel(CallManager.idOf(call))
+}
+
+/** Handles Answer, Decline and Hang up from the notification. */
+class CallActionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val id = intent.getIntExtra(EXTRA_ID, 0)
+        when (intent.action) {
+            ANSWER -> {
+                CallManager.answer(id)
+                context.startActivity(InCallActivity.intent(context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+            DECLINE -> CallManager.reject(id)
+            HANG_UP -> CallManager.hangUp(id)
+        }
+    }
+
+    companion object {
+        const val EXTRA_ID = "call_id"
+        const val ANSWER = "ceid.katefidis.calchas.ANSWER"
+        const val DECLINE = "ceid.katefidis.calchas.DECLINE"
+        const val HANG_UP = "ceid.katefidis.calchas.HANG_UP"
+    }
+}

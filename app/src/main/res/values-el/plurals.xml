@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d ημέρα</item>
+        <item quantity="other">%d ημέρες</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d ώρα</item>
+        <item quantity="other">%d ώρες</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d μάθημα</item>
+        <item quantity="other">%d μαθήματα</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">Εξήχθη %d εγγραφή</item>
+        <item quantity="other">Εξήχθησαν %d εγγραφές</item>
+    </plurals>
+</resources>

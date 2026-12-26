@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="days_value">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <plurals name="hours_value">
+        <item quantity="one">%d uur</item>
+        <item quantity="other">%d uur</item>
+    </plurals>
+    <plurals name="learning_updates">
+        <item quantity="one">%d les geleerd</item>
+        <item quantity="other">%d lessen geleerd</item>
+    </plurals>
+    <plurals name="export_done">
+        <item quantity="one">%d record geëxporteerd</item>
+        <item quantity="other">%d records geëxporteerd</item>
+    </plurals>
+</resources>

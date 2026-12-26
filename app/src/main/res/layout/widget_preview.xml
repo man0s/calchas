@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget picker preview (Android 12+): four suggestion avatars. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_preview_background"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="12dp">
+    <ImageView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:src="@drawable/widget_preview_avatar" android:importantForAccessibility="no" />
+    <ImageView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:src="@drawable/widget_preview_avatar" android:importantForAccessibility="no" />
+    <ImageView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:src="@drawable/widget_preview_avatar" android:importantForAccessibility="no" />
+    <ImageView android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:src="@drawable/widget_preview_avatar" android:importantForAccessibility="no" />
+</LinearLayout>

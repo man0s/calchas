@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Calchas: a seer's crystal ball on a pedestal, showing the call you are about to make. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M24,50 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="50" android:gradientRadius="30">
+                <item android:offset="0.6" android:color="#73B9B7FF" />
+                <item android:offset="1" android:color="#00B9B7FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M46,67 h16 a2,2 0 0 1 2,2 v2 a2,2 0 0 1 -2,2 h-16 a2,2 0 0 1 -2,-2 v-2 a2,2 0 0 1 2,-2 Z M39.5,72 h29.0 a3.5,3.5 0 0 1 3.5,3.5 v0.0 a3.5,3.5 0 0 1 -3.5,3.5 h-29.0 a3.5,3.5 0 0 1 -3.5,-3.5 v-0.0 a3.5,3.5 0 0 1 3.5,-3.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="67" android:endX="0" android:endY="79">
+                <item android:offset="0" android:color="#FFFFD8ED" />
+                <item android:offset="1" android:color="#FFE8B9D4" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M34,50 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="44" android:centerY="40" android:gradientRadius="26">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="0.55" android:color="#FFE1E0FF" />
+                <item android:offset="1" android:color="#FFA9A8F5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M40.5,43.5 A15,15 0 0 1 50.5,35.2" android:strokeColor="#E6FFFFFF"
+        android:strokeWidth="2.6" android:strokeLineCap="round" />
+    <group android:translateX="44.2" android:translateY="40.6" android:scaleX="0.82" android:scaleY="0.82">
+        <path android:fillColor="#FF2E2A7A" android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z" />
+    </group>
+    <path android:fillColor="#FF6A5FD0" android:pathData="M63.5,37 Q63.5,41 67.5,41 Q63.5,41 63.5,45 Q63.5,41 59.5,41 Q63.5,41 63.5,37 Z" />
+    <path android:fillColor="#FFFFD8ED" android:pathData="M75,27 Q75,31.5 79.5,31.5 Q75,31.5 75,36 Q75,31.5 70.5,31.5 Q75,31.5 75,27 Z" />
+    <path android:fillColor="#D9E1E0FF" android:pathData="M32,30 Q32,32.5 34.5,32.5 Q32,32.5 32,35 Q32,32.5 29.5,32.5 Q32,32.5 32,30 Z" />
+</vector>
