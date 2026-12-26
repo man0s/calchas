@@ -134,7 +134,7 @@ flowchart TB
     Each -- done --> Save["persist weights,<br/>learnedUntil, update count"]
 ```
 
-Learning does not depend on where the user started a communication. A call placed from another dialer, or a message sent in WhatsApp, reaches the history and is learned from like any other. `recordChoice` only stores the suggestion event for the insights and the research export.
+Learning does not depend on where the user started a communication. A call placed from another dialer reaches the call log and is learned from like any other. Messages started from Calchas are recorded by the app itself. A message sent inside a messenger is not visible to Calchas: notifications only show incoming ones. `recordChoice` only stores the suggestion event for the insights and the research export.
 
 Weights saved by an older version that had other features fail to decode. The ranker then starts from the prior and relearns from the history already on the phone.
 

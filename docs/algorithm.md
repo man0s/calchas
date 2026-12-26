@@ -12,7 +12,9 @@ An **interaction** is `(person, channel, direction, time, unanswered)`. Channel 
 
 The thesis method, **FR**, scores each person as
 
-$$\mathrm{FR}(c) = \alpha \cdot \frac{n_c^{15d}}{\sum_{c'} n_{c'}^{15d}} + (1-\alpha) \cdot \max\!\left(0, 1 - \frac{t - t_c^{\text{last}}}{12\,h}\right), \qquad \alpha = 0.5$$
+```math
+\mathrm{FR}(c) = \alpha \cdot \frac{n_c^{15d}}{\sum_{c'} n_{c'}^{15d}} + (1-\alpha) \cdot \max\!\left(0, 1 - \frac{t - t_c^{\text{last}}}{12\,h}\right), \qquad \alpha = 0.5
+```
 
 Here *n*<sub>c</sub><sup>15d</sup> is the number of interactions with *c* in the last 15 days. FR is simple and works, but it has three limits:
 
@@ -24,11 +26,13 @@ Version 3 keeps FR as "Classic FR" and adds an **adaptive linear ranker** over e
 
 ## Exponential decay
 
-Every count is a sum of decaying contributions. An interaction at time *s* contributes $e^{-(t-s)/\tau}$ at time *t*, where $\tau = h / \ln 2$ for a half-life *h*. Such a sum can be kept as one number and a reference time:
+Every count is a sum of decaying contributions. An interaction at time *s* contributes $`e^{-(t-s)/\tau}`$ at time *t*, where $`\tau = h / \ln 2`$ for a half-life *h*. Such a sum can be kept as one number and a reference time:
 
-$$m(t) = m(t_{\text{ref}}) \cdot e^{-(t - t_{\text{ref}})/\tau}$$
+```math
+m(t) = m(t_{\text{ref}}) \cdot e^{-(t - t_{\text{ref}})/\tau}
+```
 
-Adding an interaction at *s* ≥ *t*<sub>ref</sub> means decaying to *s* and adding 1. An interaction that arrives late (*s* < *t*<sub>ref</sub>) adds $e^{-(t_{\text{ref}}-s)/\tau}$ instead. Either way the result is the same as if the interactions had arrived in time order. The test `decayed counts do not depend on the order interactions arrive in` checks this.
+Adding an interaction at *s* ≥ *t*<sub>ref</sub> means decaying to *s* and adding 1. An interaction that arrives late (*s* < *t*<sub>ref</sub>) adds $`e^{-(t_{\text{ref}}-s)/\tau}`$ instead. Either way the result is the same as if the interactions had arrived in time order. The test `decayed counts do not depend on the order interactions arrive in` checks this.
 
 `FeatureState` keeps these counters per person and updates them one interaction at a time. Updating costs O(1) per interaction, and computing features costs O(candidates). This replaces a rescan of 60 days of history on every refresh.
 
@@ -84,34 +88,40 @@ All features are in [0, 1]. Each candidate *c* at time *t* gets the following va
 
 | # | Feature | Definition | Reason shown |
 |---|---|---|---|
-| 1 | `FREQUENCY` | $m_c^{14d}(t) / \sum_{c'} m_{c'}^{14d}(t)$: share of all decayed interactions | Frequent |
-| 2 | `VOLUME` | $\ln(1+m_c^{14d}) / \ln(1+\max_{c'} m_{c'}^{14d})$: absolute amount, relative to the busiest person | Frequent |
-| 3–5 | `DECAY_HOUR`, `DECAY_DAY`, `DECAY_WEEK` | $1 - e^{-m_c^{h}(t)}$ for half-lives of 1 hour, 1 day and 1 week | Recent |
+| 1 | `FREQUENCY` | $`m_c^{14d}(t) / \sum_{c'} m_{c'}^{14d}(t)`$: share of all decayed interactions | Frequent |
+| 2 | `VOLUME` | $`\ln(1+m_c^{14d}) / \ln(1+\max_{c'} m_{c'}^{14d})`$: absolute amount, relative to the busiest person | Frequent |
+| 3–5 | `DECAY_HOUR`, `DECAY_DAY`, `DECAY_WEEK` | $`1 - e^{-m_c^{h}(t)}`$ for half-lives of 1 hour, 1 day and 1 week | Recent |
 | 6 | `HOUR_AFFINITY` | Smoothed lift of interactions within ±1 hour of the current hour | Usual time |
 | 7 | `DAYTYPE_AFFINITY` | Smoothed lift for weekday or weekend, whichever *t* is | Usual day |
 | 8 | `WEEKDAY_AFFINITY` | Smoothed lift for the current day of the week | Usual day |
 | 9 | `OUTGOING_SHARE` | Share of decayed interactions the user started | — |
-| 10 | `UNRETURNED_MISSED` | $e^{-a/6h}$ if the latest interaction is a missed call less than a day old (*a* = its age) | Missed call |
-| 11 | `UNREPLIED_MESSAGE` | $e^{-a/3h}$ if the latest interaction is an incoming message less than a day old | Awaiting reply |
-| 12 | `REDIAL` | $e^{-a/1h}$ if the latest interaction is the user's own unanswered call less than 6 hours old | Try again |
-| 13 | `RHYTHM_DUE` | Gaussian in $\ln a$ around the person's usual gap between contacts | Time to call |
+| 10 | `UNRETURNED_MISSED` | $`e^{-a/6h}`$ if the latest interaction is a missed call less than a day old (*a* = its age) | Missed call |
+| 11 | `UNREPLIED_MESSAGE` | $`e^{-a/3h}`$ if the latest interaction is an incoming message less than a day old | Awaiting reply |
+| 12 | `REDIAL` | $`e^{-a/1h}`$ if the latest interaction is the user's own unanswered call less than 6 hours old | Try again |
+| 13 | `RHYTHM_DUE` | Gaussian in $`\ln a`$ around the person's usual gap between contacts | Time to call |
 | 14 | `SEQUENCE` | How often the user contacts *c* right after the person they just contacted | Often next |
 
 **Smoothed lift.** Hour and day affinities compare the share of a person's interactions in the matching bins with what a uniform spread would give (*p*<sub>0</sub> = 3/24 for three hours, 1/7 for a day, 2/7 or 5/7 for weekend or weekday). Three pseudo-counts pull people with little history toward the uniform share:
 
-$$\text{lift} = \min\!\left(1, \frac{(k + 3 p_0)/(n + 3)}{2 p_0}\right)$$
+```math
+\text{lift} = \min\!\left(1, \frac{(k + 3 p_0)/(n + 3)}{2 p_0}\right)
+```
 
 A value of 0.5 means "as expected", and 1 means twice as often or more.
 
 **Rhythm.** Interactions more than 2 hours apart start a new *session*. For each person the ranker keeps an exponentially weighted mean *μ* and variance *σ*² (α = 0.3) of the log of the time between session starts. After three or more gaps, and when the last contact is more than 2 hours old:
 
-$$\text{RHYTHM\_DUE} = \exp\!\left(-\tfrac{1}{2}\left(\frac{\ln a - \mu}{\max(\sigma, 0.35)}\right)^2\right)$$
+```math
+\text{RhythmDue}(c) = \exp\!\left(-\tfrac{1}{2}\left(\frac{\ln a - \mu}{\max(\sigma, 0.35)}\right)^2\right)
+```
 
 It is 1 when the time since the last contact equals the usual gap. The log scale makes "a day late" matter less for a monthly call than for a daily one.
 
 **Sequence.** For outgoing interactions less than 30 minutes apart, the ranker counts transitions *prev → next* in a decayed matrix with a 30-day half-life. Right after the user contacts *prev*, the feature for *c* is
 
-$$\text{SEQUENCE} = e^{-\Delta/15\,\text{min}} \cdot \frac{T_{\text{prev}\to c}}{\sum_{c'} T_{\text{prev}\to c'} + 1}$$
+```math
+\text{Sequence}(c) = e^{-\Delta/15\,\text{min}} \cdot \frac{T_{\text{prev}\to c}}{\sum_{c'} T_{\text{prev}\to c'} + 1}
+```
 
 Here Δ is the time since that contact.
 
@@ -119,11 +129,15 @@ Rhythm and sequence need time order, so they are updated only by interactions th
 
 ## Scoring and reasons
 
-$$s(c) = \mathbf{w} \cdot \mathbf{x}(c)$$
+```math
+s(c) = \mathbf{w} \cdot \mathbf{x}(c)
+```
 
 The **reason** for a suggestion is the feature that sets the person apart most from the other candidates:
 
-$$j^* = \arg\max_{j:\, w_j > 0,\ \text{reason}(j) \neq \varnothing} w_j \,(x_j(c) - \bar{x}_j)$$
+```math
+j^* = \arg\max_{j:\, w_j > 0,\ \text{reason}(j) \neq \varnothing} w_j \,(x_j(c) - \bar{x}_j)
+```
 
 It is shown only when that contribution exceeds 0.15. "Recent" and "Frequent" are not shown on the tile, because the elapsed time already says so.
 
@@ -131,11 +145,15 @@ It is shown only when that contribution exceeds 0.15. "Recent" and "Frequent" ar
 
 Each outgoing interaction *e* = (*c*\*, *t*) is a training example. The ranker computes the candidates' features **from the state just before *e*** and treats the choice as a softmax over candidates:
 
-$$P(c \mid t) = \frac{e^{s(c)}}{\sum_{c' \in C(t)} e^{s(c')}}$$
+```math
+P(c \mid t) = \frac{e^{s(c)}}{\sum_{c' \in C(t)} e^{s(c')}}
+```
 
 It takes one stochastic gradient step on the log-likelihood, with L2 shrinkage toward the prior **w**<sub>0</sub>:
 
-$$\mathbf{w} \leftarrow \mathbf{w} + \eta \left( \mathbf{x}(c^*) - \mathbb{E}_{P}[\mathbf{x}] - \lambda (\mathbf{w} - \mathbf{w}_0) \right), \qquad \eta = 0.05,\ \lambda = 0.01$$
+```math
+\mathbf{w} \leftarrow \mathbf{w} + \eta \left( \mathbf{x}(c^*) - \mathbb{E}_{P}[\mathbf{x}] - \lambda (\mathbf{w} - \mathbf{w}_0) \right), \qquad \eta = 0.05,\ \lambda = 0.01
+```
 
 Weights are clipped to [−10, 10]. A person contacted for the first time, or not for months, has an all-zero feature vector, which is added to the candidates for that step.
 

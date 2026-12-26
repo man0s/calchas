@@ -35,7 +35,7 @@ Calchas started as the diploma thesis *«Πρόγνωση επικοινωνία
 ## Features
 
 - **Suggestions with reasons.** An adaptive ranker scores everyone you have been in touch with in the last two months on 14 features. The features cover how often and how recently you talk, the usual time and day, unreturned missed calls, unanswered messages and your own unanswered calls. They also cover people you contact at a regular interval and people you usually contact one after the other. When one reason stands out, the tile says it: *Missed call*, *Usual time*, *Try again*, *Time to call*.
-- **Learns from everything you do.** Every outgoing call or message is a training example, whichever app you made it in. A new install trains at once on the history already on the phone. The original 2022 frequency–recency method is still available as "Classic FR".
+- **Learns from what you do.** Every outgoing call in the call log and every message you start from Calchas is a training example (in the research build, sent SMS too). Android offers no way to see messages you send inside a messenger, so those are not learned from. A new install trains at once on the history already on the phone. The original 2022 frequency–recency method is still available as "Classic FR".
 - **The right channel.** For each person, the channels you use with them are ranked by a time-decayed estimate that also weighs the time of day. The most likely one is the main button.
 - **A complete Phone app.** Incoming and ongoing call screens, call-style notifications, keypad, recents (one row per person, no duplicates) and contacts. Android lets only the default Phone app read the call log.
 - **Outside the app.** Launcher shortcuts (long-press the icon), a resizable home screen widget and a Quick Settings tile all show the current suggestions.
@@ -195,4 +195,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report
 
 ## License
 
-Calchas is released under the [MIT License](LICENSE). The thesis is available from the University of Patras repository (Nemertes).
+Calchas is released under the [MIT License](LICENSE). The thesis is available from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository.

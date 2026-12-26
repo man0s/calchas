@@ -119,7 +119,8 @@ class CommunicationRepository(
 
     /**
      * Updates the adaptive ranker and learns from every outgoing interaction it has not seen,
-     * whichever app it was made in. On the first run this trains on the whole history on the phone.
+     * not only picks among the suggestions. Messages sent inside a messenger are not visible to Calchas, so they
+     * are not learned from. On the first run this trains on the whole history on the phone.
      * The adaptive ranker keeps learning while Classic FR is selected, so switching back is seamless.
      */
     private suspend fun learn(history: List<Interaction>): AdaptivePredictor = learnMutex.withLock {
