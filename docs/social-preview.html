@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:640px;overflow:hidden;font-family:"SF Pro Display",-apple-system,"Helvetica Neue",sans-serif;
+background:radial-gradient(ellipse at 20% 30%,#3b3f8f 0%,#1b1c3a 55%,#0e0f22 100%);color:#fff;position:relative}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#8a7dff55,transparent 70%);right:120px;top:40px}
+.left{position:absolute;left:70px;top:0;bottom:0;width:540px;display:flex;flex-direction:column;justify-content:center}
+.brand{display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.brand img{width:96px;height:96px;border-radius:50%;box-shadow:0 10px 40px #0008}
+.brand h1{font-size:72px;font-weight:800;letter-spacing:-2px}
+h2{font-size:40px;font-weight:700;line-height:1.12;letter-spacing:-.5px;margin-bottom:22px}
+h2 span{background:linear-gradient(90deg,#b9b2ff,#ff9ecf);-webkit-background-clip:text;color:transparent}
+p{max-width:500px;font-size:21px;line-height:1.45;color:#c9cbe8;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:15px;font-weight:600;padding:7px 13px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:#e6e6ff}
+.phones{position:absolute;left:650px;top:60px;width:600px;height:640px}
+.ph{position:absolute;width:205px;border-radius:30px;border:6px solid #0b0b14;box-shadow:0 30px 60px #000a;overflow:hidden;background:#000}
+.ph img{width:100%;display:block}
+.p1{left:0;top:105px;transform:rotate(-8deg)}
+.p2{left:180px;top:25px;z-index:2;width:228px}
+.p3{left:375px;top:105px;transform:rotate(8deg)}
+</style></head><body>
+<div class="glow"></div>
+<div class="left">
+ <div class="brand"><img src="play/icon-512.png"><h1>Calchas</h1></div>
+ <h2>Who will you <span>call next?</span></h2>
+ <p>A privacy-first Android dialer that learns on your phone and puts the right person, and the right app, first.</p>
+ <div class="chips"><span class="chip">🔒 No internet</span><span class="chip">🧠 On-device ML</span><span class="chip">🌍 20 languages</span><span class="chip">🎨 Material 3</span></div>
+</div>
+<div class="phones">
+ <div class="ph p1"><img src="../app/src/test/screenshots/details_el_dark.png"></div>
+ <div class="ph p2"><img src="../app/src/test/screenshots/home_en_light.png"></div>
+ <div class="ph p3"><img src="../app/src/test/screenshots/home_ar_rtl_sunset.png"></div>
+</div>
+</body></html>
