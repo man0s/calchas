@@ -1,8 +1,14 @@
 name: Release
 
-# Builds the release APKs and the Play bundle when a version tag is pushed (for example v3.0.0)
-# and attaches them to a draft GitHub release. Signing uses repository secrets:
-#   CALCHAS_KEYSTORE_BASE64  the upload keystore, base64-encoded
+# Pushing a version tag (for example v3.0.0) publishes a GitHub release with two signed APKs:
+#   calchas.apk           the normal app
+#   calchas-research.apk  the field-study build, which also reads the SMS history
+# The names carry no version, so releases/latest/download/calchas.apk always points at the newest
+# one. The release text is the matching section of CHANGELOG.md. The Play bundle and the R8
+# mapping are kept as artifacts of the workflow run, because they are of no use to visitors.
+#
+# Signing uses repository secrets:
+#   CALCHAS_KEYSTORE_BASE64  the release keystore, base64-encoded
 #   CALCHAS_STORE_PASSWORD, CALCHAS_KEY_ALIAS, CALCHAS_KEY_PASSWORD
 # Without them the job fails rather than publishing unsigned builds.
 
@@ -19,6 +25,14 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+
+      - name: Check the tag and collect the release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "versionName = \"$version\"" app/build.gradle.kts \
+            || { echo "Tag $GITHUB_REF_NAME does not match versionName in app/build.gradle.kts"; exit 1; }
+          awk -v h="## [$version]" 'index($0,"## [")==1 {on=(index($0,h)==1); next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no section for $version"; exit 1; }
 
       - uses: actions/setup-java@v6
         with:
@@ -48,14 +62,22 @@ jobs:
       - name: Collect files
         run: |
           mkdir dist
-          cp app/build/outputs/apk/play/release/*.apk "dist/calchas-${GITHUB_REF_NAME}-play.apk"
-          cp app/build/outputs/apk/research/release/*.apk "dist/calchas-${GITHUB_REF_NAME}-research.apk"
-          cp app/build/outputs/bundle/playRelease/*.aab "dist/calchas-${GITHUB_REF_NAME}-play.aab"
-          cp app/build/outputs/mapping/playRelease/mapping.txt "dist/mapping-${GITHUB_REF_NAME}-play.txt"
-          (cd dist && sha256sum * > SHA256SUMS)
+          cp app/build/outputs/apk/play/release/app-play-release.apk dist/calchas.apk
+          cp app/build/outputs/apk/research/release/app-research-release.apk dist/calchas-research.apk
+          (cd dist && sha256sum *.apk > SHA256SUMS)
 
-      - uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v7
         with:
-          draft: true
-          generate_release_notes: true
-          files: dist/*
+          name: play-bundle
+          path: |
+            app/build/outputs/bundle/playRelease/*.aab
+            app/build/outputs/mapping/playRelease/mapping.txt
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*
+          --verify-tag --latest
+          --title "Calchas ${GITHUB_REF_NAME#v}"
+          --notes-file "$RUNNER_TEMP/notes.md"

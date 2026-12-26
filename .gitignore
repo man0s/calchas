@@ -8,4 +8,5 @@ build/
 /captures
 *.keystore
 *.jks
+*.jks
 keystore.properties
