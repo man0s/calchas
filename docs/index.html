@@ -150,6 +150,19 @@ h2{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:-1.2px;font-
 .step h3{font-size:19px;margin-bottom:8px}
 .step p{color:var(--muted)}
 
+/* install */
+.installs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:56px;counter-reset:i}
+.how{counter-increment:i;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow)}
+.how img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.how div{padding:20px}
+.how h3{font-size:17px;line-height:1.3;margin-bottom:8px}
+.how h3::before{content:counter(i) ". ";color:var(--accent)}
+.how p{color:var(--muted);font-size:15px}
+.how b{color:var(--text)}
+.note{color:var(--muted);font-size:15px;max-width:760px;margin:32px auto 0;text-align:center}
+@media(max-width:1100px){.installs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.installs{grid-template-columns:1fr}.how{display:grid;grid-template-columns:42% 1fr;align-items:center}.how img{border-bottom:0;border-right:1px solid var(--line)}}
+
 /* privacy */
 .privacy{background:radial-gradient(ellipse at top,var(--glow3),transparent 70%),var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 40px;margin-top:40px}
@@ -193,6 +206,7 @@ footer a:hover{color:var(--text)}
     <div class="links">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#install">Install</a>
       <a href="#privacy">Privacy</a>
       <a href="#research">Research</a>
       <a href="https://github.com/man0s/calchas">GitHub</a>
@@ -304,6 +318,25 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
+<section id="install" style="padding-top:0">
+  <div class="wrap center">
+    <div class="kicker">Install</div>
+    <h2>On your phone in five steps</h2>
+    <p class="sub">Until Calchas is on Google Play, install it from the APK file. It needs Android 10 or later. The wording can differ a little from phone to phone.</p>
+    <div class="ctas" style="justify-content:center;margin:30px 0 0"><a class="btn primary" href="https://github.com/man0s/calchas/releases/latest/download/calchas.apk">Download the APK</a></div>
+  </div>
+  <div class="wrap">
+    <ol class="installs">
+      <li class="how"><img loading="lazy" src="assets/img/install/1-allow-source.png" alt="Switch that allows installs from this source" width="540" height="929"><div><h3>Allow the source</h3><p>Download the APK and open it. The first time, Android asks you to allow installs from the browser or file manager you used: turn on <b>Allow from this source</b>.</p></div></li>
+      <li class="how"><img loading="lazy" src="assets/img/install/2-install.png" alt="Android asks whether to install Calchas" width="540" height="929"><div><h3>Install</h3><p>Tap <b>Install</b>.</p></div></li>
+      <li class="how"><img loading="lazy" src="assets/img/install/3-play-protect.png" alt="Play Protect recommends an app scan" width="540" height="929"><div><h3>Pass Play Protect</h3><p>Play Protect does not know the app yet. Tap <b>Scan app</b>, or <b>More details</b> and then <b>Install without scanning</b>.</p></div></li>
+      <li class="how"><img loading="lazy" src="assets/img/install/4-restricted-settings.png" alt="App info menu with Allow restricted settings" width="540" height="929"><div><h3>Allow restricted settings</h3><p>Only for apps installed from a file. If Android says <i>App was denied access</i>, open <b>Settings › Apps › Calchas</b>, tap <b>⋮</b> and choose <b>Allow restricted settings</b>.</p></div></li>
+      <li class="how"><img loading="lazy" src="assets/img/install/5-default-phone-app.png" alt="Android asks which app should be the default Phone app" width="540" height="929"><div><h3>Make it your Phone app</h3><p>Open Calchas, tap <b>Set as default Phone app</b>, choose <b>Calchas</b>, then allow contacts, calls and notifications.</p></div></li>
+    </ol>
+    <p class="note">Calchas has no internet permission, so it cannot update itself: download the new APK and install it over the old one. Your data stays. Version 2.x has to be uninstalled first.</p>
+  </div>
+</section>
+
 <section id="privacy" class="privacy">
   <div class="wrap">
     <div class="kicker">Privacy by design</div>
@@ -360,7 +393,7 @@ footer a:hover{color:var(--text)}
     <p class="sub" style="margin:0 auto">Calchas is free and open source, and it is coming soon to Google Play and the App Store.</p>
     <div class="ctas">
       <a class="btn primary" href="https://github.com/man0s/calchas">Get the source</a>
-      <a class="btn ghost" href="https://github.com/man0s/calchas/releases">Releases</a>
+      <a class="btn ghost" href="#install">How to install</a>
     </div>
   </div>
 </section>

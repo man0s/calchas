@@ -13,6 +13,7 @@ Everything below is done in Play Console by the developer account owner; nothing
 ## Policy declarations
 
 - [ ] **Permissions declaration (Call log):** core functionality "Default Phone handler". Only the default Phone handler may read the call log ([Play policy: SMS and Call Log permissions](https://support.google.com/googleplay/android-developer/answer/10208820)). Explain that Calchas is a full dialer (in-call UI, incoming call screen) and that the call log powers recents and suggestions. Include a short video of setting Calchas as the default Phone app and placing a call.
+- [ ] **Contacts:** `READ_CONTACTS` needs its own declaration once the app targets API 37 ([policy](https://support.google.com/googleplay/android-developer/answer/16935362), mandatory from 27 January 2027). Reason: a Phone app shows the whole contact list and names callers, which the Contact Picker cannot do. At targetSdk 36 it is not yet in scope.
 - [ ] **No SMS permission** in the Play build: confirm the merged manifest of `playRelease` has no `READ_SMS` (`app/build/intermediates/merged_manifests/playRelease/…`).
 - [ ] **Full-screen intent:** declare use for incoming calls (calling apps are an allowed use).
 - [ ] **Notification listener:** described in the store listing and the in-app prominent disclosure; optional and off by default.

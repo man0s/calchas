@@ -22,6 +22,7 @@ Calchas started as the diploma thesis *«Πρόγνωση επικοινωνία
 
 ## Contents
 
+- [Install](#install)
 - [Features](#features)
 - [Privacy](#privacy)
 - [How suggestions work](#how-suggestions-work)
@@ -32,6 +33,19 @@ Calchas started as the diploma thesis *«Πρόγνωση επικοινωνία
 - [Platforms](#platforms)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Install
+
+Until Calchas is on Google Play, install it from the APK: **[download calchas.apk](https://github.com/man0s/calchas/releases/latest/download/calchas.apk)** (Android 10 or later). The wording of these screens can differ a little from phone to phone.
+
+| 1. Allow the source | 2. Install | 3. Pass Play Protect | 4. Allow restricted settings | 5. Make it your Phone app |
+|---|---|---|---|---|
+| <img src="docs/assets/img/install/1-allow-source.png" width="170" alt="Switch that allows installs from this source"> | <img src="docs/assets/img/install/2-install.png" width="170" alt="Android asks whether to install Calchas"> | <img src="docs/assets/img/install/3-play-protect.png" width="170" alt="Play Protect recommends an app scan"> | <img src="docs/assets/img/install/4-restricted-settings.png" width="170" alt="App info menu with Allow restricted settings"> | <img src="docs/assets/img/install/5-default-phone-app.png" width="170" alt="Android asks which app should be the default Phone app"> |
+| Download the APK and open it. The first time, Android asks you to allow installs from the browser or file manager you used: turn on **Allow from this source**. | Tap **Install**. | Play Protect does not know the app yet. Tap **Scan app**, or **More details** and then **Install without scanning**. | Only for apps installed from a file. If Android says *App was denied access*, open **Settings › Apps › Calchas**, tap **⋮** and choose **Allow restricted settings**. | Open Calchas, tap **Set as default Phone app**, choose **Calchas**, then allow contacts, calls and notifications. |
+
+- **Updates:** Calchas has no internet permission, so it cannot update itself. Install the new APK over the old one; your data stays. Version 2.x has to be uninstalled first, because it was signed with another key.
+- **Research build:** `calchas-research.apk` on the [releases page](https://github.com/man0s/calchas/releases) also learns from the SMS history. It installs next to the normal app.
+- **Check the file:** each release lists SHA-256 sums in `SHA256SUMS`.
 
 ## Features
 
@@ -142,6 +156,8 @@ store_password=…
 key_alias=calchas
 key_password=…
 ```
+
+To publish a release, set `versionName` and `versionCode`, describe the version in `CHANGELOG.md` and push a tag such as `v3.0.0`. The [release workflow](.github/workflows/release.yaml) tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
 
 The Play submission steps are in [docs/play/release-checklist.md](docs/play/release-checklist.md).
 
