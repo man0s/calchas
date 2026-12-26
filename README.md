@@ -29,6 +29,7 @@ Calchas started as the diploma thesis *«Πρόγνωση επικοινωνία
 - [Building](#building)
 - [Evaluation](#evaluation)
 - [Project layout](#project-layout)
+- [Platforms](#platforms)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -188,6 +189,15 @@ app/                  the Android app
 baselineprofile/      Baseline Profile generator and startup benchmarks
 docs/                 architecture, algorithm, privacy policy, Play checklist
 ```
+
+## Platforms
+
+| Platform | Status |
+|---|---|
+| Android 10+ | Available from source; Google Play release in preparation |
+| iOS | Planned, not started |
+
+The iOS version will do less than the Android one. Apple lets a [default dialer app](https://developer.apple.com/documentation/livecommunicationkit/preparing-your-app-to-be-the-default-dialer-app) see calls only from the moment it became the default, so it cannot learn from earlier history.
 
 ## Contributing
 
