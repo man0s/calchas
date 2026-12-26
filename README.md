@@ -1,104 +1,143 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" width="132" alt="Calchas logo: a crystal ball with a phone inside">
+
 # Calchas
 
-<p align="center"><img src="docs/play/icon-512.png" width="128" alt="Calchas icon"></p>
+**The phone app that knows who you will call next.**
 
-<p align="center">
-  <a href="https://github.com/man0s/calchas/actions/workflows/android.yaml"><img src="https://github.com/man0s/calchas/actions/workflows/android.yaml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84.svg" alt="Android 10+">
-  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF.svg" alt="Kotlin 2.5">
-</p>
+[![CI](https://github.com/man0s/calchas/actions/workflows/android.yaml/badge.svg)](https://github.com/man0s/calchas/actions/workflows/android.yaml) [![Latest release](https://img.shields.io/github/v/release/man0s/calchas?color=5b48e0&label=release)](https://github.com/man0s/calchas/releases/latest) [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)](#install) [![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white)](#for-developers) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**A phone app that knows who you will call next.** Calchas is a default Phone app for Android that puts the people you are most likely to contact right now at the top, by call, SMS, Viber, WhatsApp, Signal or Telegram. It learns on the phone from your own habits, and nothing ever leaves the device.
+### [⬇ Download the APK](https://github.com/man0s/calchas/releases/latest/download/calchas.apk)
 
-The first Calchas, and the frequency–recency (FR) method behind it, come from the work of Plessas, Stefanis, Komninos and Garofalakis ([2013](https://doi.org/10.4018/ijhcr.2013100104), [2013](https://doi.org/10.1145/2493190.2494432), [2017](https://doi.org/10.1016/j.pmcj.2016.04.011)). The diploma thesis *«Πρόγνωση επικοινωνίας σε κινητές συσκευές»* ("Communication prediction on mobile devices", University of Patras, 2022) rebuilt the app on that method and added messengers. Version 3 is a rewrite for current Android and Google Play, with a new on-device learning ranker.
+[Website](https://man0s.github.io/calchas/) · [How to install](#install) · [How it works](#how-it-works) · [Contribute](#contributing)
 
-<p align="center">
-  <img src="app/src/test/screenshots/home_en_light.png" width="22%" alt="Suggestions">
-  <img src="app/src/test/screenshots/details_el_dark.png" width="22%" alt="Person details in Greek, dark theme">
-  <img src="app/src/test/screenshots/home_ar_rtl_sunset.png" width="22%" alt="Arabic, right to left">
-  <img src="app/src/test/screenshots/incoming_call_de_amoled_ocean.png" width="22%" alt="Incoming call, AMOLED">
-</p>
+<br>
 
-## Contents
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Home screen with eight suggested people and recent calls">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="A person, with the usual way to reach them as the main button">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Incoming call screen">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="The home screen in three colour themes and languages">
 
-- [Install](#install)
-- [Features](#features)
-- [Privacy](#privacy)
-- [How suggestions work](#how-suggestions-work)
-- [Architecture](#architecture)
-- [Building](#building)
-- [Evaluation](#evaluation)
-- [Project layout](#project-layout)
-- [Platforms](#platforms)
-- [Contributing](#contributing)
-- [License](#license)
+</div>
+
+## Hello 👋
+
+You open the phone app, scroll, search, tap. Most of the time it is for one of the same few people.
+
+Calchas puts them in front of you. It looks at when and how you usually talk to each person, and suggests who you probably want **right now**, and whether to call, text or open WhatsApp, Viber, Signal or Telegram. It learns from your own habits, on your phone, and **nothing ever leaves it**.
+
+The name comes from the seer of Greek mythology who foretold the fall of Troy. This one only does phone calls.
+
+## What you get
+
+| Feature | What it does for you |
+|---|---|
+| 🔮 **Suggestions with a reason** | *Missed call*, *Usual time*, *Try again*, *Time to call*: when one reason stands out, you see it. |
+| 💬 **The right app for each person** | The way you usually reach someone is the big button. People with several numbers work too. |
+| 📞 **A complete phone app** | Calls, keypad, recents, contacts, conference calls, choice of SIM and blocked numbers. |
+| 🏠 **Without opening the app** | Home screen widget, launcher shortcuts and a Quick Settings tile. |
+| 📊 **Honest about itself** | The Insights screen shows how often it guesses right for you, and what it has learned. |
+| 🎨 **Yours to style** | Wallpaper colours, ten presets or your own, with light, dark and pure black themes. |
+| 🌍 **20 languages** | From Greek and German to Arabic, Hindi and Japanese. |
+
+## Private by design
+
+- **No internet permission.** The app has no way to send your data anywhere.
+- **No account, no ads, no analytics, no location.**
+- **Your messages stay private.** If you allow messenger notifications, Calchas keeps only who wrote and when, never the text, and skips group chats.
+- **You are in control.** *Delete all data* removes everything Calchas has stored. Your call log and contacts are not touched.
+
+More in the [privacy policy](docs/privacy-policy.md).
 
 ## Install
 
-Until Calchas is on Google Play, install it from the APK: **[download calchas.apk](https://github.com/man0s/calchas/releases/latest/download/calchas.apk)** (Android 10 or later). The wording of these screens can differ a little from phone to phone.
+Calchas is not on Google Play yet. Until then, **[download calchas.apk](https://github.com/man0s/calchas/releases/latest/download/calchas.apk)** on a phone with Android 10 or later, and follow these steps. The wording can differ a little from phone to phone.
 
 | 1. Allow the source | 2. Install | 3. Pass Play Protect | 4. Allow restricted settings | 5. Make it your Phone app |
 |---|---|---|---|---|
 | <img src="docs/assets/img/install/1-allow-source.png" width="170" alt="Switch that allows installs from this source"> | <img src="docs/assets/img/install/2-install.png" width="170" alt="Android asks whether to install Calchas"> | <img src="docs/assets/img/install/3-play-protect.png" width="170" alt="Play Protect recommends an app scan"> | <img src="docs/assets/img/install/4-restricted-settings.png" width="170" alt="App info menu with Allow restricted settings"> | <img src="docs/assets/img/install/5-default-phone-app.png" width="170" alt="Android asks which app should be the default Phone app"> |
-| Download the APK and open it. The first time, Android asks you to allow installs from the browser or file manager you used: turn on **Allow from this source**. | Tap **Install**. | Play Protect does not know the app yet. Tap **Scan app**, or **More details** and then **Install without scanning**. | Only for apps installed from a file. If Android says *App was denied access*, open **Settings › Apps › Calchas**, tap **⋮** and choose **Allow restricted settings**. | Open Calchas, tap **Set as default Phone app**, choose **Calchas**, then allow contacts, calls and notifications. |
+| Download the APK and open it. The first time, Android asks you to allow installs from the browser or file manager you used: turn on **Allow from this source**. | Android asks whether you want to install this app. Tap **Install** and wait a few seconds. | Play Protect does not know the app yet. Tap **Scan app**, or **More details** and then **Install without scanning**. | Only for apps installed from a file. If Android says *App was denied access*, open **Settings › Apps › Calchas**, tap **⋮** and choose **Allow restricted settings**. | Open Calchas, tap **Set as default Phone app**, choose **Calchas**, then allow contacts, calls and notifications. |
 
-- **Updates:** Calchas has no internet permission, so it cannot update itself. Install the new APK over the old one; your data stays. Version 2.x has to be uninstalled first, because it was signed with another key.
-- **Research build:** `calchas-research.apk` on the [releases page](https://github.com/man0s/calchas/releases) also learns from the SMS history. It installs next to the normal app.
-- **Check the file:** each release lists SHA-256 sums in `SHA256SUMS`.
+<details>
+<summary><b>Why does Android warn me?</b></summary>
+<br>
 
-## Features
+Android warns about every app that does not come from a store, and Play Protect does not know this one yet. Restricted settings are an extra lock on sensitive roles, such as the default Phone app, for apps installed from a file. If you want to check the file first, each [release](https://github.com/man0s/calchas/releases) lists its SHA-256 sums in `SHA256SUMS`.
 
-- **Suggestions with reasons.** An adaptive ranker scores everyone you have been in touch with in the last two months on 14 features. The features cover how often and how recently you talk, the usual time and day, unreturned missed calls, unanswered messages and your own unanswered calls. They also cover people you contact at a regular interval and people you usually contact one after the other. When one reason stands out, the tile says it: *Missed call*, *Usual time*, *Try again*, *Time to call*.
-- **Learns from what you do.** Every outgoing call in the call log and every message you start from Calchas is a training example (in the research build, sent SMS too). Android offers no way to see messages you send inside a messenger, so those are not learned from. A new install trains at once on the history already on the phone. The original frequency–recency method (Plessas et al., 2013) is still available as "Classic FR".
-- **The right channel.** For each person, the channels you use with them are ranked by a time-decayed estimate that also weighs the time of day. The most likely one is the main button.
-- **A complete Phone app.** Incoming and ongoing call screens, call-style notifications, keypad, recents (one row per person, no duplicates) and contacts. Android lets only the default Phone app read the call log.
-- **Outside the app.** Launcher shortcuts (long-press the icon), a resizable home screen widget and a Quick Settings tile all show the current suggestions.
-- **Insights.** How well suggestions work for you, measured on the phone (Hit@1, Hit@4, mean reciprocal rank, channel accuracy), and the weights the model has learned.
-- **Material 3 Expressive.** Wallpaper colours, or ten presets plus a custom colour. Nine palette styles, contrast levels, pure black for OLED, and light, dark or system theme. Shared element transitions, predictive back, and a two-pane layout on tablets and foldables.
-- **20 languages.** English, Greek, German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Ukrainian, Turkish, Arabic (right to left), Hindi, Japanese, Korean, Chinese (Simplified and Traditional), Indonesian and Vietnamese. The language follows the system's per-app language setting.
+</details>
 
-## Privacy
+<details>
+<summary><b>How do I update?</b></summary>
+<br>
 
-- **No internet permission.** It is removed from the merged manifest, so the app cannot send anything.
-- Messenger notifications are optional. Calchas reads only the **sender name and time**, never the message text, and skips group chats.
-- No location, no account, no analytics. Backups and device transfer exclude all app data.
-- The research export is opt-in. It writes a ZIP to a place you choose. Identifiers are pseudonymised by HMAC-SHA256 under a key that stays on the phone.
-- *Delete all data* removes everything Calchas stored. Your call log and contacts are not touched.
+Without internet permission Calchas cannot update itself. Install the new APK over the old one, and your data stays. Version 2.x has to be uninstalled first, because it was signed with another key.
 
-See the [privacy policy](docs/privacy-policy.md).
+</details>
 
-## How suggestions work
+<details>
+<summary><b>Why does it have to be my default Phone app?</b></summary>
+<br>
+
+Android lets only the default Phone app show calls, and Google Play allows only such apps to read the call log, which is what Calchas learns from. You can switch back at any time in the Android settings.
+
+</details>
+
+<details>
+<summary><b>What is calchas-research.apk?</b></summary>
+<br>
+
+A second build for field studies, which can also learn from your SMS history. Google Play does not allow that for a Phone app. It installs next to the normal one. Most people want `calchas.apk`.
+
+</details>
+
+<details>
+<summary><b>Is there an iPhone version?</b></summary>
+<br>
+
+It is planned but not started, and it will do less. Apple lets a [default dialer app](https://developer.apple.com/documentation/livecommunicationkit/preparing-your-app-to-be-the-default-dialer-app) see calls only from the moment it became the default, so it cannot learn from earlier ones.
+
+</details>
+
+## How it works
 
 ```mermaid
 flowchart LR
-    subgraph Sources
-        CL["Call log<br/>(with unanswered calls)"]
-        SMS["SMS<br/>(research build)"]
-        MSG["Messenger events<br/>(notifications, own sends)"]
-    end
-    CL & SMS & MSG --> H["History<br/>last 60 days,<br/>duplicates merged"]
-    H --> FS["FeatureState<br/>exponentially decayed<br/>counters per person"]
-    FS -->|"each new outgoing<br/>interaction"| L["Learning step<br/>softmax SGD"]
-    L --> W[("Weights<br/>DataStore")]
-    W --> R["Score = w · x<br/>+ reason"]
-    FS --> R
-    R --> UI["Suggestions<br/>app, widget, tile, shortcuts"]
+    A["📞 Your calls<br/>and messages"] --> B["🧮 14 signals<br/>for each person"]
+    B --> C["🔮 Suggestions<br/>app, widget, shortcuts"]
+    C --> D["👆 You contact<br/>someone"]
+    D -->|"Calchas learns"| B
 ```
 
-Each person is described by 14 features in `[0, 1]`. They are computed from counters that decay exponentially, so recent behaviour counts more and nothing has to be rescanned:
+1. **Remember.** Calchas looks at the last 60 days of calls and messages. Recent ones count more, and old ones fade out.
+2. **Compare.** Everyone you have been in touch with gets a score from 14 simple signals, listed below.
+3. **Learn.** Each time you contact someone, the weights of the signals move a little toward your habits.
 
-| Group | Features |
+| Signals | What they look at |
 |---|---|
-| How much | share of interactions (14-day half-life), log of the decayed count, share started by you |
-| How recently | decayed recency at 1 hour, 1 day and 1 week half-lives |
-| When | same time of day (±1 h), weekday or weekend, same day of the week |
-| Something open | unreturned missed call, unanswered incoming message, your own call not answered |
-| Patterns | due by your usual interval with this person, usually contacted right after the previous person |
+| How much | how much of your communication is with this person, and how often you start it |
+| How recently | contact in the last hours, days and weeks |
+| When | the same time of day, the same day of the week, weekday or weekend |
+| Something open | a missed call, a message you have not answered, a call of yours that nobody picked up |
+| Patterns | people you call at regular intervals, and people you usually call one after the other |
 
-The score is a weighted sum of the features. The weights start from a hand-set prior and learn from every outgoing interaction. For each one, the ranker computes the features as they were just before it. It then takes one gradient step that makes the person actually contacted more likely among all candidates. The details are in [docs/algorithm.md](docs/algorithm.md).
+Calls and messages you start from Calchas are learned from. Android does not show apps what you send inside a messenger, so those messages are not. The maths, the sources and the evaluation method are in [docs/algorithm.md](docs/algorithm.md).
 
-## Architecture
+## For developers
+
+You need JDK 21 and the Android SDK (platform 37.2).
+
+```sh
+git clone https://github.com/man0s/calchas.git
+cd calchas
+./gradlew assemblePlayDebug
+```
+
+The ranking code is plain Kotlin without Android. The same classes run in the app and in the evaluation on a laptop, so what is measured is what ships. See [docs/architecture.md](docs/architecture.md) for the full picture.
+
+<details>
+<summary><b>Modules</b></summary>
+<br>
 
 ```mermaid
 flowchart TB
@@ -127,11 +166,29 @@ flowchart TB
     ANDROID["Android: Telecom, CallLog,<br/>Contacts, NotificationListener"] <--> TEL & DATA & MSGL
 ```
 
-The ranking code has no Android dependency. The same classes run in the app and in the evaluation CLI on a laptop, so what is measured is what ships. More diagrams are in [docs/architecture.md](docs/architecture.md): the refresh sequence, learning, call handling and the data model.
+```
+predictor/            ranking and channel models, features, replay evaluation (JVM, no Android)
+  Model.kt            Interaction, Suggestion, ContactPredictor, duplicate merging
+  Features.kt         Feature, Reason, FeatureState (incremental decayed counters)
+  AdaptivePredictor   the learning ranker
+  ClassicFrPredictor  the FR method (Plessas et al., 2013), its exponential variant, recency and frequency baselines
+  ChannelPredictor    majority, last and decayed channel predictors
+  eval/               prequential replay, CSV format, synthetic logs, command line
+app/                  the Android app
+  data/               repository, call log, SMS, messenger events, contacts, settings, Room
+  telecom/            InCallService, call notifications, in-call activity
+  messenger/          notification listener for messenger senders
+  surfaces/           launcher shortcuts, home screen widget, Quick Settings tile
+  ui/                 Compose: home, person details, keypad, in-call, settings, insights, onboarding
+baselineprofile/      Baseline Profile generator and startup benchmarks
+docs/                 architecture, algorithm, privacy policy, Play checklist
+```
 
-## Building
+</details>
 
-Requirements: JDK 21 and the Android SDK (platform 37.2). The phone needs Android 10 (API 29) or later.
+<details>
+<summary><b>Build variants and commands</b></summary>
+<br>
 
 | Flavor | Application id | Distribution | Sources |
 |---|---|---|---|
@@ -148,6 +205,12 @@ Requirements: JDK 21 and the Android SDK (platform 37.2). The phone needs Androi
 ./gradlew :app:generatePlayReleaseBaselineProfile   # on a Gradle-managed emulator
 ```
 
+</details>
+
+<details>
+<summary><b>Signing and releases</b></summary>
+<br>
+
 Release signing reads `keystore.properties` in the project root, which is never committed. It can also read the environment variables `CALCHAS_STORE_FILE`, `CALCHAS_STORE_PASSWORD`, `CALCHAS_KEY_ALIAS` and `CALCHAS_KEY_PASSWORD`:
 
 ```properties
@@ -157,11 +220,15 @@ key_alias=calchas
 key_password=…
 ```
 
-To publish a release, set `versionName` and `versionCode`, describe the version in `CHANGELOG.md` and push a tag such as `v3.0.0`. The [release workflow](.github/workflows/release.yaml) tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
+To publish a release, set `versionName` and `versionCode`, describe the version in `CHANGELOG.md` and push a tag such as `v3.1.0`. The [release workflow](.github/workflows/release.yaml) tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
 
 The Play submission steps are in [docs/play/release-checklist.md](docs/play/release-checklist.md).
 
-## Evaluation
+</details>
+
+<details>
+<summary><b>Evaluation and results on synthetic data</b></summary>
+<br>
 
 The `predictor` module runs on any JVM. It replays an interaction log **prequentially**: each outgoing interaction is predicted from the past only, then revealed and learned from. It reports Hit@k, mean reciprocal rank (MRR), time per prediction, channel accuracy and macro-F1. All of them are macro-averaged over participants.
 
@@ -186,39 +253,26 @@ The `predictor` module runs on any JVM. It replays an interaction log **prequent
 
 The CSV format is `participant_id,contact_id,channel,direction,timestamp_ms,utc_offset_minutes,unanswered`. Files from version 2 without the last column are accepted.
 
-## Project layout
-
-```
-predictor/            ranking and channel models, features, replay evaluation (JVM, no Android)
-  Model.kt            Interaction, Suggestion, ContactPredictor, duplicate merging
-  Features.kt         Feature, Reason, FeatureState (incremental decayed counters)
-  AdaptivePredictor   the learning ranker
-  ClassicFrPredictor  the FR method (Plessas et al., 2013), its exponential variant, recency and frequency baselines
-  ChannelPredictor    majority, last and decayed channel predictors
-  eval/               prequential replay, CSV format, synthetic logs, command line
-app/                  the Android app
-  data/               repository, call log, SMS, messenger events, contacts, settings, Room
-  telecom/            InCallService, call notifications, in-call activity
-  messenger/          notification listener for messenger senders
-  surfaces/           launcher shortcuts, home screen widget, Quick Settings tile
-  ui/                 Compose: home, person details, keypad, in-call, settings, insights, onboarding
-baselineprofile/      Baseline Profile generator and startup benchmarks
-docs/                 architecture, algorithm, privacy policy, Play checklist
-```
-
-## Platforms
-
-| Platform | Status |
-|---|---|
-| Android 10+ | Available from source; Google Play release in preparation |
-| iOS | Planned, not started |
-
-The iOS version will do less than the Android one. Apple lets a [default dialer app](https://developer.apple.com/documentation/livecommunicationkit/preparing-your-app-to-be-the-default-dialer-app) see calls only from the moment it became the default, so it cannot learn from earlier history.
+</details>
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Bug reports, ideas, translations and code are all welcome, and so are first contributions. Not all 20 translations have been checked by a native speaker, so fixing a sentence in your language is a great way to start.
+
+- 🐛 Something wrong, or an idea? [Open an issue](https://github.com/man0s/calchas/issues).
+- 🛠 Want to change the code or a translation? Read [CONTRIBUTING.md](CONTRIBUTING.md).
+- 🔒 Found a security problem? Please report it privately, as described in [SECURITY.md](SECURITY.md).
+
+What changed in each version is in the [changelog](CHANGELOG.md).
+
+## Research and credits
+
+The first Calchas, and the frequency–recency (FR) method behind it, come from the work of **A. Plessas, V. Stefanis, A. Komninos and J. Garofalakis**: the [method (2013)](https://doi.org/10.4018/ijhcr.2013100104), the [app (2013)](https://doi.org/10.1145/2493190.2494432) and its [field evaluation (2017)](https://doi.org/10.1016/j.pmcj.2016.04.011). Their method is still in the app as *Classic FR*.
+
+The diploma thesis *«Πρόγνωση επικοινωνίας σε κινητές συσκευές»* ("Communication prediction on mobile devices", University of Patras, 2022) by Emmanouil Katefidis rebuilt the app on that method and added messengers. It is in Greek: [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download), [library record](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full). Version 3 is a rewrite with a new model that learns on the phone.
+
+All sources are listed in [docs/algorithm.md](docs/algorithm.md#references).
 
 ## License
 
-Calchas is released under the [MIT License](LICENSE). The thesis (in Greek) is available as a [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download) from [Nemertes](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full), the University of Patras repository. The sources of the algorithm are listed in [docs/algorithm.md](docs/algorithm.md#references).
+[MIT](LICENSE). Use it, change it, share it.
