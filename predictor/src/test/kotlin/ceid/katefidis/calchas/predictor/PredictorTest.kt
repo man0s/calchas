@@ -233,4 +233,13 @@ class PredictorTest {
         assertEquals(4, kept.size)
         assertEquals(listOf(t + 10 * 60_000, t + 30_000, t + 20_000, t + 5_000), kept.map { it.timestampMillis })
     }
+
+    @Test
+    fun `the shuffled control keeps how often each person is contacted and when anyone is`() {
+        val original = ceid.katefidis.calchas.predictor.eval.SyntheticLog(days = 30).participant(0).log
+        val control = ceid.katefidis.calchas.predictor.eval.SyntheticLog(days = 30).shuffled(0).log
+        assertEquals(original.map { it.timestampMillis to it.channel }, control.map { it.timestampMillis to it.channel })
+        assertEquals(original.groupingBy { it.contactKey }.eachCount(), control.groupingBy { it.contactKey }.eachCount())
+        assertTrue(original.map { it.contactKey } != control.map { it.contactKey })
+    }
 }

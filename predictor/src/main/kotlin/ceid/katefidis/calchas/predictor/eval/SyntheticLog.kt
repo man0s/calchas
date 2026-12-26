@@ -84,6 +84,17 @@ class SyntheticLog(private val seed: Long = 42, private val days: Int = 120, pri
     }
 
     /**
+     * A control for [participant]: the same times, channels and directions, with the people shuffled
+     * among them. Each person is contacted as often as before but at random moments, so only
+     * frequency is informative and a gain from any other feature would be a mistake.
+     */
+    fun shuffled(index: Int): LogCsv.Participant {
+        val base = participant(index)
+        val people = base.log.map { it.contactKey }.shuffled(Random(seed * 31 + index))
+        return base.copy(log = base.log.mapIndexed { i, e -> e.copy(contactKey = people[i]) })
+    }
+
+    /**
      * The log of participant [index] with new outcomes for all outgoing calls, to test the answer
      * model. With [timePattern] each person has hours in which they pick up (90 %) and others in
      * which they rarely do (35 %). Without it each person has one rate all day, so any advice about

@@ -240,7 +240,8 @@ This fixes the main issues of the thesis' §5.3 analysis:
 - **No random split.** A random train/test split lets the model learn from the future. Prequential replay never does.
 - **The right task and model.** The target (which person, which channel) is categorical. It is evaluated with ranking and classification metrics, not a regressor with MAPE or R².
 - **Baselines.** Majority class and last channel are reported next to every channel predictor. In the thesis data about 82% of interactions were calls, so a channel accuracy has to be read against that.
-- **No leakage through features.** The thesis' strongest feature, the last chosen channel, came from the same record as the target. Here every feature, including the last channel, is computed only from interactions before the target.
+- **A persistence baseline.** The channel of the previous contact carried 78% of the feature importance in the thesis, and 92.61% of its records kept the same channel. "Same channel as last time" is therefore reported as a baseline of its own.
+- **Features from the past only.** Every feature, including the last channel, is computed from interactions before the target.
 
 `--ablation` reruns the adaptive ranker with each feature held at zero, to show how much each one contributes on a given dataset.
 
@@ -255,14 +256,14 @@ The thesis reviews other ways to predict the next contact. These are the ones cl
 |---|---|---|
 | [Lee et al. (2010)](https://doi.org/10.1145/1753326.1753632) | Speed-call list from time of day and day of the week | `HOUR_AFFINITY`, `DAYTYPE_AFFINITY`, `WEEKDAY_AFFINITY` |
 | [Barzaiq & Loke (2011)](https://doi.org/10.1007/s00779-011-0401-5) | Frequency and regularity of past calls | `FREQUENCY`, `RHYTHM_DUE` |
-| [Phithakkitnukoon et al. (2011)](https://doi.org/10.1145/2019583.2019588) | Probabilistic model of incoming and outgoing calls | The task itself |
+| [Phithakkitnukoon et al. (2011)](https://doi.org/10.1145/2019583.2019588) | Call probability from the behaviour and reciprocity of both sides, and recent trends | `OUTGOING_SHARE`, decayed counts |
 | [Haddad et al. (2014)](https://doi.org/10.1016/j.knosys.2014.03.018) | Poisson processes for recurring calls | `RHYTHM_DUE` |
 | [Nasim et al. (2017)](https://doi.org/10.1016/j.pmcj.2017.08.002) | Clusters in the times two people talk | `HOUR_AFFINITY`, `WEEKDAY_AFFINITY` |
 | [Fatima et al. (2019)](https://doi.org/10.1371/journal.pone.0223780) | FR with time information added | FR plus the time features |
 | [Hayat et al. (2020)](https://doi.org/10.1186/s13673-020-00217-x) | Person and channel (call or text) together | Channel prediction |
 | [Bergman et al. (2012)](https://doi.org/10.1007/s00779-011-0411-3) | Demoting contacts that are no longer used | Decay of old interactions |
 
-Location is left out on purpose: [Plessas et al. (2015)](https://doi.org/10.1109/CIT/IUCC/DASC/PICOM.2015.195) found that it does not improve the prediction and sometimes makes it worse.
+Location is left out on purpose: [Plessas et al. (2015)](https://doi.org/10.1109/CIT/IUCC/DASC/PICOM.2015.195) found that it does not necessarily improve the accuracy for all types of users.
 
 ## References
 

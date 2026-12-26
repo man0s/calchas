@@ -19,6 +19,7 @@ import java.util.Locale
  * Usage:
  *   ./gradlew :predictor:run --args="--csv export.csv [--ablation]"
  *   ./gradlew :predictor:run --args="--synthetic 8 [--ablation]"
+ *   ./gradlew :predictor:run --args="--synthetic 30 --seed 2026 [--shuffled]"  (another set of logs; the control)
  *   ./gradlew :predictor:run --args="--answers --csv export.csv"  (or --synthetic 8)
  * With --answers it evaluates who picks up and when, instead of who is contacted.
  * Prints macro-averaged (over participants) Hit@k, MRR, channel accuracy and macro-F1, the
@@ -31,9 +32,11 @@ fun main(args: Array<String>) {
         "--synthetic" -> {
             val n = args.getOrNull(1)?.toInt() ?: 8
             println("> SYNTHETIC DATA: generated logs, not people. Use only to check the pipeline.\n")
-            (0 until n).map { SyntheticLog().participant(it) }
+            val source = SyntheticLog(seed(args))
+            if ("--shuffled" in args) println("> Control: the people are shuffled among the interactions, so only frequency is informative.\n")
+            (0 until n).map { if ("--shuffled" in args) source.shuffled(it) else source.participant(it) }
         }
-        else -> error("Usage: --csv <file> | --synthetic <participants> [--ablation]")
+        else -> error("Usage: --csv <file> | --synthetic <participants> [--seed <n>] [--shuffled] [--ablation]")
     }
     val ablation = "--ablation" in args
     val ks = listOf(1, 3, 5, 8)
@@ -93,9 +96,10 @@ private fun answers(args: List<String>) {
         "--synthetic" -> {
             println("> SYNTHETIC DATA: generated logs, not people. Use only to check the pipeline.\n")
             val n = args.getOrNull(1)?.toInt() ?: 8
+            val source = SyntheticLog(seed(args))
             mapOf(
-                "Synthetic, people answer at certain hours" to (0 until n).map { SyntheticLog().participantWithAnswers(it, timePattern = true) },
-                "Synthetic, no time pattern" to (0 until n).map { SyntheticLog().participantWithAnswers(it, timePattern = false) },
+                "Synthetic, people answer at certain hours" to (0 until n).map { source.participantWithAnswers(it, timePattern = true) },
+                "Synthetic, no time pattern" to (0 until n).map { source.participantWithAnswers(it, timePattern = false) },
             )
         }
         else -> error("Usage: --answers --csv <file> | --answers --synthetic <participants>")
@@ -117,6 +121,10 @@ private fun answers(args: List<String>) {
         println("| All calls | 100% | ${pct(a.sumOf { it.answered } / calls)} |\n")
     }
 }
+
+/** The value after --seed; 42 when it is not given. */
+private fun seed(args: Array<String>) = seed(args.asList())
+private fun seed(args: List<String>): Long = args.indexOf("--seed").let { if (it < 0) 42L else args[it + 1].toLong() }
 
 private fun pct(x: Double) = String.format(Locale.ROOT, "%.1f%%", 100 * x)
 private fun f3(x: Double) = String.format(Locale.ROOT, "%.3f", x)
