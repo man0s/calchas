@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/man0s/calchas"
 url: "https://man0s.github.io/calchas/"
 license: MIT
-version: 3.2.0
+version: 3.2.1
 date-released: 2026-12-27
 preferred-citation:
   type: thesis

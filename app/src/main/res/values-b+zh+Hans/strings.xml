@@ -167,7 +167,7 @@
     <string name="next">继续</string>
     <string name="not_now">以后再说</string>
     <string name="grant">允许</string>
-    <string name="privacy_text">Calchas 是一款电话应用，会推荐你接下来可能联系的人。\n\n读取的内容：你的联系人和通话记录（作为默认电话应用）；研究版还会读取短信；可选读取 Viber、WhatsApp、Signal 和 Telegram 通知中的发送者姓名和时间（绝不读取内容或群组）；可选记录你开始对话时的身体活动。\n\n保存的内容：你从 Calchas 发起的对话记录，包括显示的推荐和基本情境（铃声模式、网络类型、电量、活动），以及学到的权重。不收集位置信息。\n\n数据去向：哪里都不去。Calchas 没有互联网权限。如果你选择“导出研究数据”，Calchas 会把包含假名化 ID（HMAC-SHA256，密钥保存在手机上）的文件写入你选择的位置；如何处理该文件由你决定。\n\n你的控制权：在设置中关闭来源、删除所有 Calchas 数据，或卸载应用。\n\n联系方式：请查看 Google Play 上的开发者信息。</string>
+    <string name="privacy_text">Calchas 是一款电话应用，会推荐你接下来可能联系的人。\n\n读取的内容：你的联系人和通话记录（作为默认电话应用）；研究版还会读取短信；可选读取 Viber、WhatsApp、Signal 和 Telegram 通知中的发送者姓名和时间（绝不读取内容或群组）；可选记录你开始对话时的身体活动。\n\n保存的内容：你从 Calchas 发起的对话记录，包括显示的推荐和基本情境（铃声模式、网络类型、电量、活动），以及学到的权重。不收集位置信息。\n\n数据去向：哪里都不去。Calchas 没有互联网权限。如果你选择“导出研究数据”，Calchas 会把包含假名化 ID（HMAC-SHA256，密钥保存在手机上）的文件写入你选择的位置；如何处理该文件由你决定。\n\n你的控制权：在设置中关闭来源、删除所有 Calchas 数据，或卸载应用。\n\n联系方式：e.katefidis@outlook.com</string>
     <string name="history">历史记录</string>
     <string name="select_person">选择一个人以查看联系方式</string>
     <string name="widget_name">Calchas 推荐</string>

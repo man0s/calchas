@@ -41,6 +41,7 @@ If the health apps form asks for features: the app has no health features.
 |---|---|
 | Privacy policy | `https://man0s.github.io/calchas/privacy-policy.html` |
 | App access | All functionality is available without special access. The reviewer has to make Calchas the default Phone app. |
+| Contact email | `e.katefidis@outlook.com` |
 | Ads | No |
 | Data safety | No data collected, no data shared. The app has no internet permission. |
 | Data deletion | No account. Settings › Your data deletes everything, and so does uninstalling. |

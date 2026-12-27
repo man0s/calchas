@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.1] — 2026-12-27
+
+### Changed
+
+- The privacy policy, in the app and on the website, gives an email address for questions: e.katefidis@outlook.com.
+
 ## [3.2.0] — 2026-12-27
 
 ### Added

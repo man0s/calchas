@@ -30,12 +30,12 @@ Ready texts for every form, and the script of the video, are in [declarations.md
 
 ## Store listing
 
-- [x] Texts, icon, feature graphic and phone screenshots in English and Greek: `fastlane/metadata/android/`. The other 18 languages show the English listing until they are translated and reviewed.
-- [ ] Privacy policy URL: publish `docs/privacy-policy.md` (for example with GitHub Pages) and add the developer contact.
+- [x] Texts, icon, feature graphic and phone screenshots in English and Greek: `fastlane/metadata/android/`. The other 24 languages show the English listing until they are translated and reviewed.
+- [x] Privacy policy, with the developer contact: `https://man0s.github.io/calchas/privacy-policy.html`.
 - [ ] Category: Communication. Content rating questionnaire. Target audience 13+.
 
 ## Before production
 
-- [ ] Native-speaker review of all 19 translations (strings, plurals, privacy text).
+- [ ] Native-speaker review of all 25 translations (strings, plurals, privacy text).
 - [ ] Test on Android 10, 13, 14, 16 and a foldable or tablet: default Phone role, incoming call on a locked screen, Bluetooth headset, widget, tile, shortcuts.
-- [ ] Closed testing with at least 12 testers for 14 days if the developer account is a new personal account.
+- [ ] Closed testing with at least 12 testers for 14 days if the developer account is a personal account created after 13 November 2023 ([Play testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465)).

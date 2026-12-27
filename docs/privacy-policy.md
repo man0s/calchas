@@ -1,6 +1,6 @@
 # Calchas privacy policy
 
-*Effective 2026-12-25. Ελληνικά παρακάτω.*
+*Effective 2026-12-27. Ελληνικά παρακάτω.*
 
 Calchas is a Phone app that suggests who you are likely to contact next. Everything it does happens on your phone.
 
@@ -27,13 +27,13 @@ Turn sources off in Settings, delete all Calchas data in Settings › Your data,
 
 ## Contact
 
-Use the developer contact shown on the app's Google Play page.
+Emmanouil Katefidis, developer of Calchas: [e.katefidis@outlook.com](mailto:e.katefidis@outlook.com)
 
 ---
 
 # Πολιτική απορρήτου του Calchas
 
-*Ισχύει από 25/12/2026.*
+*Ισχύει από 27/12/2026.*
 
 Το Calchas είναι εφαρμογή Τηλεφώνου που προτείνει με ποιον είναι πιθανό να επικοινωνήσετε στη συνέχεια. Ό,τι κάνει, το κάνει μέσα στο κινητό σας.
 
@@ -60,4 +60,4 @@ Use the developer contact shown on the app's Google Play page.
 
 ## Επικοινωνία
 
-Μέσω των στοιχείων προγραμματιστή στη σελίδα της εφαρμογής στο Google Play.
+Εμμανουήλ Κατεφίδης, προγραμματιστής του Calchas: [e.katefidis@outlook.com](mailto:e.katefidis@outlook.com)
