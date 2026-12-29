@@ -4,6 +4,14 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.AddIcCall
 import androidx.compose.material.icons.automirrored.filled.CallMerge
 import androidx.compose.foundation.clickable
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.Sms
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material3.FilledTonalButton
 import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.ltr
@@ -62,8 +70,12 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
     var keypad by remember { mutableStateOf(false) }
     var digits by remember { mutableStateOf("") }
 
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    var replying by remember(primary.id) { mutableStateOf(false) }
+    if (replying && primary.isRinging) ReplyDialog(primary.replies, onSend = { replying = false; CallManager.rejectWith(primary.id, it) }, onDismiss = { replying = false })
+
+    // Who is calling and for how long. [compact] on short screens, where the keypad needs the room.
+    val info: @Composable (Boolean) -> Unit = { compact ->
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             others.forEach { o ->
                 val resume = Modifier.clickable(enabled = o.isOnHold && !primary.isRinging, onClickLabel = stringResource(R.string.swap_calls)) { CallManager.toggleHold(o.id) }
                 Text(
@@ -74,10 +86,12 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.height(32.dp))
+            if (!compact) Spacer(Modifier.height(32.dp))
             val title = titleOf(primary)
-            Avatar(title, primary.photoUri?.let(android.net.Uri::parse), size = 112.dp)
-            Spacer(Modifier.height(16.dp))
+            if (!compact || !keypad) {
+                Avatar(title, primary.photoUri?.let(android.net.Uri::parse), size = if (compact) 72.dp else 112.dp)
+                Spacer(Modifier.height(if (compact) 8.dp else 16.dp))
+            }
             Text(title, style = MaterialTheme.typography.headlineMedium)
             if (primary.name != null) primary.number?.let { Text(ltr(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Spacer(Modifier.height(8.dp))
@@ -90,46 +104,106 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
                 }
             }
             if (keypad) Text(digits, style = MaterialTheme.typography.headlineSmall)
-
-            Spacer(Modifier.weight(1f))
-            if (primary.isRinging) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    RoundAction(Icons.Default.CallEnd, stringResource(R.string.decline), CallRed) { CallManager.reject(primary.id) }
-                    RoundAction(Icons.Default.Call, stringResource(R.string.answer), CallGreen) { CallManager.answer(primary.id) }
-                }
-            } else if (primary.needsSim) {
+        }
+    }
+    // What there is to choose during the call: a SIM, the keypad, or mute, speaker and hold.
+    val options: @Composable () -> Unit = {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (primary.needsSim) {
                 primary.sims.forEach { sim ->
                     FilledTonalButton(onClick = { CallManager.chooseSim(primary.id, sim) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).height(56.dp)) {
                         Text(sim.label)
                     }
                 }
-                Spacer(Modifier.height(24.dp))
-                RoundAction(Icons.Default.CallEnd, stringResource(R.string.cancel), CallRed) { CallManager.hangUp(primary.id) }
+            } else if (keypad) {
+                Keypad(onKey = { d -> digits += d; CallManager.dtmf(primary.id, d) })
             } else {
-                if (keypad) {
-                    Keypad(onKey = { d -> digits += d; CallManager.dtmf(primary.id, d) })
-                    Spacer(Modifier.height(16.dp))
-                } else {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        Toggle(Icons.Default.MicOff, stringResource(R.string.mute), audio.muted) { CallManager.setMuted(!audio.muted) }
-                        if (audio.canSpeaker) Toggle(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.speaker), audio.speaker) { CallManager.setSpeaker(!audio.speaker) }
-                        if (primary.canHold) Toggle(Icons.Default.Pause, stringResource(R.string.hold), primary.isOnHold) { CallManager.toggleHold(primary.id) }
-                    }
-                    Spacer(Modifier.height(24.dp))
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                    Toggle(Icons.Default.Dialpad, stringResource(R.string.keypad), keypad) { keypad = !keypad }
-                    RoundAction(Icons.Default.CallEnd, stringResource(R.string.hang_up), CallRed) { CallManager.hangUp(primary.id) }
-                    when {
-                        primary.canMerge -> Toggle(Icons.AutoMirrored.Filled.CallMerge, stringResource(R.string.merge_calls), false) { CallManager.merge(primary.id) }
-                        others.isEmpty() && !primary.isDialing -> Toggle(Icons.Default.AddIcCall, stringResource(R.string.add_call), false, onAddCall)
-                        else -> Spacer(Modifier.size(64.dp))
-                    }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Toggle(Icons.Default.MicOff, stringResource(R.string.mute), audio.muted) { CallManager.setMuted(!audio.muted) }
+                    if (audio.canSpeaker) Toggle(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.speaker), audio.speaker) { CallManager.setSpeaker(!audio.speaker) }
+                    if (primary.canHold) Toggle(Icons.Default.Pause, stringResource(R.string.hold), primary.isOnHold) { CallManager.toggleHold(primary.id) }
                 }
             }
-            Spacer(Modifier.height(24.dp))
         }
     }
+    // Answering and ending the call. Always on screen, whatever else has to scroll.
+    val actions: @Composable () -> Unit = {
+        if (primary.isRinging) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (primary.replies.isNotEmpty()) {
+                    TextButton(onClick = { replying = true }, modifier = Modifier.padding(bottom = 16.dp)) {
+                        Icon(Icons.Default.Sms, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.reply_message))
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    RoundAction(Icons.Default.CallEnd, stringResource(R.string.decline), CallRed) { CallManager.reject(primary.id) }
+                    RoundAction(Icons.Default.Call, stringResource(R.string.answer), CallGreen) { CallManager.answer(primary.id) }
+                }
+            }
+        } else if (primary.needsSim) {
+            RoundAction(Icons.Default.CallEnd, stringResource(R.string.cancel), CallRed) { CallManager.hangUp(primary.id) }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                Toggle(Icons.Default.Dialpad, stringResource(R.string.keypad), keypad) { keypad = !keypad }
+                RoundAction(Icons.Default.CallEnd, stringResource(R.string.hang_up), CallRed) { CallManager.hangUp(primary.id) }
+                when {
+                    primary.canMerge -> Toggle(Icons.AutoMirrored.Filled.CallMerge, stringResource(R.string.merge_calls), false) { CallManager.merge(primary.id) }
+                    others.isEmpty() && !primary.isDialing -> Toggle(Icons.Default.AddIcCall, stringResource(R.string.add_call), false, onAddCall)
+                    else -> Spacer(Modifier.size(64.dp))
+                }
+            }
+        }
+    }
+
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            val short = maxHeight < 520.dp
+            if (short && maxWidth >= 520.dp) {
+                // A phone on its side: the caller on one half, the buttons on the other.
+                Row(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) { info(true) }
+                        if (!primary.isRinging) actions()
+                    }
+                    Spacer(Modifier.width(24.dp))
+                    Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.Center, Alignment.CenterHorizontally) {
+                        if (primary.isRinging) actions() else options()
+                    }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                        info(short)
+                        if (short && !primary.isRinging) options() // split screen
+                    }
+                    if (!short && !primary.isRinging) {
+                        options()
+                        Spacer(Modifier.height(if (keypad && !primary.needsSim) 16.dp else 24.dp))
+                    }
+                    actions()
+                    if (!short) Spacer(Modifier.height(24.dp))
+                }
+            }
+        }
+    }
+}
+
+/** The messages to decline with. Android keeps the list; the Phone settings of the system can change it. */
+@Composable
+private fun ReplyDialog(replies: List<String>, onSend: (String) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.reply_message)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                replies.forEach { r -> TextButton(onClick = { onSend(r) }, modifier = Modifier.fillMaxWidth()) { Text(r, Modifier.fillMaxWidth()) } }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable

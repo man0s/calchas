@@ -13,7 +13,7 @@ Calchas is a Phone app that suggests who you are likely to contact next. Everyth
 
 ## What Calchas stores
 
-On your phone only: a log of the conversations you start from Calchas, with the suggestions shown and basic context (ringer mode, network type, battery level, activity); messenger and SMS events (who, which app and when), deleted after 60 days; your settings and the learned model weights. Calchas does not collect your location.
+On your phone only: a log of the conversations you start from Calchas, with the suggestions shown and basic context (ringer mode, network type, battery level, activity), kept until you delete it or uninstall the app; messenger and SMS events (who, which app and when), deleted after 60 days; your settings and the learned model weights. Calchas does not collect your location.
 
 ## What Calchas shares
 
@@ -46,7 +46,7 @@ Emmanouil Katefidis, developer of Calchas: [e.katefidis@outlook.com](mailto:e.ka
 
 ## Τι αποθηκεύει
 
-Μόνο στο κινητό: αρχείο των συνομιλιών που ξεκινάτε από το Calchas, με τις προτάσεις που εμφανίστηκαν και βασικό πλαίσιο (λειτουργία κουδουνιού, τύπος δικτύου, μπαταρία, δραστηριότητα)· συμβάντα από εφαρμογές μηνυμάτων και SMS (ποιος, ποια εφαρμογή και πότε), που διαγράφονται μετά από 60 ημέρες· ρυθμίσεις και βάρη του μοντέλου. Δεν συλλέγει τοποθεσία.
+Μόνο στο κινητό: αρχείο των συνομιλιών που ξεκινάτε από το Calchas, με τις προτάσεις που εμφανίστηκαν και βασικό πλαίσιο (λειτουργία κουδουνιού, τύπος δικτύου, μπαταρία, δραστηριότητα), που διατηρείται μέχρι να το διαγράψετε ή να απεγκαταστήσετε την εφαρμογή· συμβάντα από εφαρμογές μηνυμάτων και SMS (ποιος, ποια εφαρμογή και πότε), που διαγράφονται μετά από 60 ημέρες· ρυθμίσεις και βάρη του μοντέλου. Δεν συλλέγει τοποθεσία.
 
 ## Τι μοιράζεται
 

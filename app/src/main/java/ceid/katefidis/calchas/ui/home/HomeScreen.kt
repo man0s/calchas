@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.window.core.layout.WindowSizeClass
 import ceid.katefidis.calchas.ui.components.LocalSharedScopes
+import ceid.katefidis.calchas.ui.components.displayName
 import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.AppLogo
 import ceid.katefidis.calchas.ui.components.compactElapsed
@@ -139,6 +140,9 @@ import ceid.katefidis.calchas.ui.components.relativeTime
 import ceid.katefidis.calchas.ui.dialpad.DialpadContent
 import kotlinx.coroutines.launch
 
+/** Android asked for the call list, from its missed call notification. A new object each time. */
+class RecentsRequest
+
 /** The main screen's destinations, with their label and selected/unselected icons. */
 enum class Tab(val label: Int, val selected: ImageVector, val unselected: ImageVector) {
     FOR_YOU(R.string.tab_for_you, Icons.Filled.AutoAwesome, Icons.Outlined.AutoAwesome),
@@ -159,11 +163,12 @@ fun MainScreen(
     vm: HomeViewModel,
     dialRequest: DialRequest?,
     openRequest: OpenRequest?,
+    recentsRequest: RecentsRequest?,
     onSettings: () -> Unit,
     onInsights: () -> Unit,
     onFinishSetup: () -> Unit,
 ) {
-    var tab by rememberSaveable { mutableStateOf(if (dialRequest != null) Tab.KEYPAD else Tab.FOR_YOU) }
+    var tab by rememberSaveable { mutableStateOf(if (dialRequest != null) Tab.KEYPAD else if (recentsRequest != null) Tab.RECENTS else Tab.FOR_YOU) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val failed = stringResource(R.string.could_not_start)
@@ -182,8 +187,9 @@ fun MainScreen(
         vm.refresh()
         onPauseOrDispose { }
     }
-    LaunchedEffect(dialRequest) { if (dialRequest != null) { vm.dismiss(); tab = Tab.KEYPAD } }
-    LaunchedEffect(openRequest) { openRequest?.let { vm.openKey(it.key, it.origin) } }
+    LaunchedEffect(dialRequest) { if (vm.isNew(dialRequest)) { vm.dismiss(); tab = Tab.KEYPAD } }
+    LaunchedEffect(recentsRequest) { if (vm.isNew(recentsRequest)) { vm.dismiss(); tab = Tab.RECENTS } }
+    LaunchedEffect(openRequest) { openRequest?.takeIf(vm::isNew)?.let { vm.openKey(it.key, it.origin) } }
 
     val detail: @Composable (Selection, Modifier) -> Unit = { sel, modifier ->
         PersonDetail(
@@ -377,6 +383,10 @@ private fun AppSearchBar(vm: HomeViewModel, onSettings: () -> Unit, onInsights: 
 private fun Recents(vm: HomeViewModel, listState: LazyListState) {
     val snapshot by vm.snapshot.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(Unit) {
+        vm.missedCallsSeen()
+        onPauseOrDispose { }
+    }
     LazyColumn(Modifier.fillMaxSize().testTag("recents_list"), state = listState, contentPadding = PaddingValues(vertical = 8.dp)) {
         item { ScreenTitle(stringResource(R.string.recents)) }
         if (snapshot.recents.isEmpty()) item { EmptyText(stringResource(R.string.no_recents)) }
@@ -468,11 +478,11 @@ private fun LazyListScope.recentItems(recents: List<RecentEntry>, showPhotos: Bo
                         Text(relativeTime(r.interaction.timestampMillis))
                     }
                 },
-                leading = { Avatar(r.person.name, r.person.photoUri, size = 40.dp, showPhoto = showPhotos, modifier = Modifier.sharedElement("avatar:$id")) },
+                leading = { Avatar(displayName(r.person), r.person.photoUri, size = 40.dp, showPhoto = showPhotos, modifier = Modifier.sharedElement("avatar:$id")) },
                 trailing = if (!r.person.isContact && r.person.number != null) {
                     { IconButton(onClick = { vm.addContact(r.person.number) }) { Icon(Icons.Default.PersonAdd, stringResource(R.string.add_contact)) } }
                 } else null,
-        ) { Text(isolate(r.person.name), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.sharedBounds("name:$id")) }
+        ) { Text(isolate(displayName(r.person)), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.sharedBounds("name:$id")) }
     }
 }
 

@@ -4,6 +4,7 @@ import ceid.katefidis.calchas.ui.components.ltr
 import ceid.katefidis.calchas.ui.components.isolate
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Voicemail
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
@@ -70,13 +76,13 @@ private val KEYS = listOf(
     "*" to "", "0" to "+", "#" to "",
 )
 
-/** Twelve-key pad with letters, haptic feedback and long-press 0 for "+". */
+/** Twelve-key pad with letters and haptic feedback. Holding 0 gives "+", holding 1 calls the voicemail. */
 @Composable
-fun Keypad(onKey: (Char) -> Unit, modifier: Modifier = Modifier, onLongZero: (() -> Unit)? = null) {
+fun Keypad(onKey: (Char) -> Unit, modifier: Modifier = Modifier, onLongZero: (() -> Unit)? = null, onLongOne: (() -> Unit)? = null) {
     Column(modifier.widthIn(max = 360.dp).fillMaxWidth().padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         KEYS.chunked(3).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                row.forEach { (digit, letters) -> Key(digit, letters, Modifier.weight(1f), onKey, if (digit == "0") onLongZero else null) }
+                row.forEach { (digit, letters) -> Key(digit, letters, Modifier.weight(1f), onKey, when (digit) { "0" -> onLongZero; "1" -> onLongOne; else -> null }) }
             }
         }
     }
@@ -91,11 +97,13 @@ private fun Key(digit: String, letters: String, modifier: Modifier, onKey: (Char
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = modifier.aspectRatio(1.5f).clip(CircleShape).combinedClickable(
             onClick = { haptics.performHapticFeedback(HapticFeedbackType.VirtualKey); onKey(digit[0]) },
+            onLongClickLabel = if (digit == "1" && onLong != null) stringResource(R.string.voicemail) else null,
             onLongClick = onLong?.let { { haptics.performHapticFeedback(HapticFeedbackType.LongPress); it() } },
         ),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text(digit, fontSize = 28.sp, style = MaterialTheme.typography.headlineSmall)
+            if (digit == "1" && onLong != null) Icon(Icons.Default.Voicemail, null, Modifier.size(16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
             if (letters.isNotEmpty()) Text(letters, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -125,8 +133,8 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
         onCall(ok)
     }
 
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Bottom) {
+    val suggestions: @Composable (Modifier) -> Unit = { modifier ->
+        LazyColumn(modifier.fillMaxWidth(), verticalArrangement = Arrangement.Bottom) {
             itemsIndexed(matches, key = { _, p -> p.key }) { i, p ->
                 SegmentedRow(
                     i, matches.size,
@@ -136,6 +144,8 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
                 ) { Text(isolate(p.name)) }
             }
         }
+    }
+    val entry: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.size(48.dp))
             Text(
@@ -143,6 +153,8 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
                 style = MaterialTheme.typography.displaySmall,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
+                // The last digits are the ones being typed: a long number shrinks instead of losing them.
+                autoSize = TextAutoSize.StepBased(minFontSize = 14.sp, maxFontSize = MaterialTheme.typography.displaySmall.fontSize),
                 modifier = Modifier.weight(1f),
             )
             Box(Modifier.size(48.dp)) {
@@ -153,8 +165,16 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
                 }
             }
         }
-        Keypad(onKey = { number += it }, onLongZero = { number += "+" })
-        Spacer(Modifier.height(20.dp))
+    }
+    val pad: @Composable () -> Unit = {
+        Keypad(
+            onKey = { number += it },
+            onLongZero = { number += "+" },
+            // Only as the first key, so that a slow press inside a number does not call anyone.
+            onLongOne = { if (number.isEmpty()) onCall(graph.launcher.voicemail()) else number += "1" },
+        )
+    }
+    val callButton: @Composable () -> Unit = {
         LargeFloatingActionButton(
             onClick = { if (number.isNotEmpty()) call(number) },
             containerColor = CallGreen,
@@ -163,5 +183,27 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
             elevation = FloatingActionButtonDefaults.elevation(0.dp),
             modifier = Modifier.padding(bottom = 20.dp).height(72.dp).widthIn(min = 128.dp),
         ) { Icon(Icons.Default.Call, stringResource(R.string.channel_call), Modifier.size(32.dp)) }
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (maxHeight < 520.dp && maxWidth >= 520.dp) {
+            // A phone on its side: the number and the call button beside the keys.
+            Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    suggestions(Modifier.weight(1f))
+                    entry()
+                    callButton()
+                }
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.Center, Alignment.CenterHorizontally) { pad() }
+            }
+        } else {
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                suggestions(Modifier.weight(1f))
+                entry()
+                pad()
+                Spacer(Modifier.height(20.dp))
+                callButton()
+            }
+        }
     }
 }

@@ -28,6 +28,12 @@ data class Person(
 ) {
     val isContact: Boolean get() = contactId != null
 
+    /** Callers who hid their number: they share one entry, without a name or a number. */
+    val isHidden: Boolean get() = key == HIDDEN_KEY
+
+    /** A number too short to belong to a person, such as 112 or a service number. */
+    val isShortCode: Boolean get() = key.startsWith(SHORT_PREFIX)
+
     /**
      * The number to use on [channel]. A messenger that has listed its accounts is only given a
      * number it knows: a Greek number without WhatsApp must not be opened there when the German one
@@ -42,6 +48,10 @@ data class Person(
     companion object {
         fun contactKey(id: Long) = "c:$id"
         fun numberKey(e164: String) = "n:$e164"
+        private const val HIDDEN_KEY = "h:"
+        private const val SHORT_PREFIX = "s:"
+        val HIDDEN = Person(HIDDEN_KEY, "", null, null, null)
+        fun shortCode(number: String) = Person(SHORT_PREFIX + number, number, number, null, null)
         fun nameKey(name: String) = "m:${name.trim().lowercase()}"
     }
 }

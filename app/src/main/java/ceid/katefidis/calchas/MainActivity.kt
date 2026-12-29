@@ -16,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import android.content.Intent
 import android.os.Bundle
+import android.provider.CallLog
+import ceid.katefidis.calchas.ui.home.RecentsRequest
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -71,7 +73,11 @@ class MainActivity : ComponentActivity() {
     /** A number to dial, from a tel: link or another app. */
     private var dialRequest by mutableStateOf<DialRequest?>(null)
 
+    /** The call list, asked for by the missed call notification of Android. */
+    private var recentsRequest by mutableStateOf<RecentsRequest?>(null)
+
     private fun handle(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW && intent.type == CallLog.Calls.CONTENT_TYPE) recentsRequest = RecentsRequest()
         OpenPerson.parse(intent)?.let { openRequest = it }
         dialNumber(intent)?.let { dialRequest = DialRequest(it) }
     }
@@ -96,7 +102,7 @@ class MainActivity : ComponentActivity() {
         val home: HomeViewModel = viewModel(factory = remember { viewModelFactory { initializer { HomeViewModel(graph) } } })
         // Ignored while a screen is already leaving, so a double tap does not go back twice.
         val back: @androidx.compose.runtime.Composable () -> () -> Unit = { dropUnlessResumed { nav.popBackStack() } }
-        LaunchedEffect(openRequest, dialRequest) { if (openRequest != null || dialRequest != null) nav.popBackStack("main", inclusive = false) }
+        LaunchedEffect(openRequest, dialRequest, recentsRequest) { if (openRequest != null || dialRequest != null || recentsRequest != null) nav.popBackStack("main", inclusive = false) }
         // Test tags double as resource ids so UI Automator (baseline profile generator) can find them.
         NavHost(
             nav,
@@ -117,6 +123,7 @@ class MainActivity : ComponentActivity() {
                     vm = home,
                     dialRequest = dialRequest,
                     openRequest = openRequest,
+                    recentsRequest = recentsRequest,
                     onSettings = { nav.navigate("settings") },
                     onInsights = { nav.navigate("insights") },
                     onFinishSetup = { nav.navigate("onboarding") },

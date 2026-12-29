@@ -40,6 +40,7 @@ class CalchasInCallService : InCallService() {
             CallNotifications.update(this@CalchasInCallService, call)
         }
         override fun onChildrenChanged(call: Call, children: List<Call>) = CallManager.publish()
+        override fun onCannedTextResponsesLoaded(call: Call, cannedTextResponses: List<String>) = CallManager.publish()
         override fun onConferenceableCallsChanged(call: Call, conferenceableCalls: List<Call>) = CallManager.publish()
     }
 

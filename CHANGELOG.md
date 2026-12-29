@@ -2,6 +2,26 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.3] — 2026-12-30
+
+### Added
+
+- Decline a call with a message, from the list of quick replies set in Android.
+- Hold 1 on the keypad to call the voicemail.
+
+### Changed
+
+- The privacy policy says how long the log of conversations is kept.
+
+### Fixed
+
+- With the phone on its side, the button to hang up and the call button of the keypad were cut off.
+- Calls from hidden numbers, and calls with short numbers such as 112, were missing from the recents.
+- Someone opened from a shortcut or the widget no longer opens again on the way back from Settings.
+- The suggestions stay complete after a number is saved as a contact or its calls are deleted.
+- Long numbers shrink on the keypad instead of losing their last digits.
+- Android's missed call notification opens the recents, and goes away once they have been seen.
+
 ## [3.2.2] — 2026-12-30
 
 ### Changed

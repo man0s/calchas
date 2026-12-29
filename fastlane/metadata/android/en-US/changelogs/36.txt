@@ -1,0 +1,6 @@
+• Decline a call with a message
+• Hold 1 on the keypad to call your voicemail
+• Call screen and keypad work with the phone on its side
+• Recents also show hidden and short numbers
+• Missed call notifications open the recents
+• Fixes for suggestions and long numbers

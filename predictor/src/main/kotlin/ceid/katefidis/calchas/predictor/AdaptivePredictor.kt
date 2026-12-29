@@ -49,7 +49,10 @@ class AdaptivePredictor(
      * and learns from the new outgoing ones. Returns the number of learning steps taken.
      */
     fun ingest(history: Collection<Interaction>, zone: ZoneId): Int {
-        val s = state?.takeIf { it.zone == zone } ?: FeatureState(zone).also { state = it }
+        // Someone who left the history (saved as a contact, calls deleted, a source turned off) must not
+        // stay a candidate: start over from the history, which keeps the weights.
+        val people = history.mapTo(HashSet()) { it.contactKey }
+        val s = state?.takeIf { it.zone == zone && people.containsAll(it.contacts.keys) } ?: FeatureState(zone).also { state = it }
         var steps = 0
         s.ingest(history) { e ->
             if (learning && e.direction == Direction.OUTGOING && e.timestampMillis > learnedUntil) {

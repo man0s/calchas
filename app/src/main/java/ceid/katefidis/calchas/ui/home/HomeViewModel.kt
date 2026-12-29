@@ -100,7 +100,8 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         val picked = person.number.takeIf { origin == Origin.SEARCH && it != main }
         // Channels never used with anyone are missing from the prediction. A messenger that lists its
         // accounts but not this contact goes last: it would probably fail.
-        val available = (predicted + Channel.entries).distinct().filter(graph.launcher::isAvailable).sortedBy { ch ->
+        val available = (predicted + Channel.entries).distinct().filter(graph.launcher::isAvailable)
+            .filter { !person.isShortCode || it == Channel.CALL || it == Channel.SMS }.sortedBy { ch ->
             person.isContact && ch in graph.contacts.listedMessengers && person.messengerNumbers[ch] == null && ch !in lastUsed
         }
         _selection.value = Selection(person, available.ifEmpty { listOf(Channel.CALL, Channel.SMS) }, origin, sourceId, picked, lastUsed, blocked, graph.repository.callAdvice(person))
@@ -121,16 +122,30 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         open(person, origin)
     }
 
+    private val handled = HashSet<Any>()
+
+    /**
+     * True the first time it is asked about [request]. The main screen starts anew after Settings,
+     * and what a shortcut, a link or a notification once asked for must not happen again then.
+     */
+    fun isNew(request: Any?): Boolean = request != null && handled.add(request)
+
     /** Closes the details. */
     fun dismiss() { _selection.value = null }
 
     /** Starts the communication on [number]; returns false when it could not be started. */
     fun communicate(person: Person, channel: Channel, number: String?, origin: Origin): Boolean {
         val ok = graph.launcher.start(channel, number)
-        if (ok) viewModelScope.launch { graph.repository.recordChoice(person.copy(number = number), channel, origin) }
+        // A service number is not a person: it must not become a suggestion.
+        if (ok && !person.isShortCode) viewModelScope.launch { graph.repository.recordChoice(person.copy(number = number), channel, origin) }
         if (ok) LauncherShortcuts.reportUsed(graph.context, person)
         if (ok) _selection.value = null
         return ok
+    }
+
+    /** The missed calls are on screen: removes Android's notification about them. */
+    fun missedCallsSeen() {
+        if (graph.capabilities.isDefaultDialer) viewModelScope.launch(Dispatchers.IO) { graph.launcher.clearMissedCalls() }
     }
 
     /** Opens the system screen to save [number] as a contact. */

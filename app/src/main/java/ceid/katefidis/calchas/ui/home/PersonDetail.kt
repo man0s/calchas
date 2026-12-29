@@ -65,6 +65,7 @@ import ceid.katefidis.calchas.ui.components.DirectionIcon
 import ceid.katefidis.calchas.ui.components.SegmentedRow
 import ceid.katefidis.calchas.ui.components.channelLabel
 import ceid.katefidis.calchas.ui.components.relativeTime
+import ceid.katefidis.calchas.ui.components.displayName
 import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.ltr
 import ceid.katefidis.calchas.ui.components.sharedBounds
@@ -105,10 +106,10 @@ fun PersonDetail(
         ) {
             item(key = "header") {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Avatar(person.name, person.photoUri, size = 112.dp, showPhoto = showPhotos, modifier = Modifier.sharedElement("avatar:${selection.sourceId}"))
+                    Avatar(displayName(person), person.photoUri, size = 112.dp, showPhoto = showPhotos, modifier = Modifier.sharedElement("avatar:${selection.sourceId}"))
                     Spacer(Modifier.height(16.dp))
                     Text(
-                        isolate(person.name),
+                        isolate(displayName(person)),
                         style = MaterialTheme.typography.headlineMedium,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.sharedBounds("name:${selection.sourceId}"),
@@ -116,12 +117,12 @@ fun PersonDetail(
                     if (person.numbers.size > 1) {
                         Numbers(person, selected = picked ?: numberFor(selection.channels.first()), selection.channels) { picked = it }
                     } else {
-                        person.number?.let { Text(ltr(it), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        person.number?.takeIf { it != person.name }?.let { Text(ltr(it), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     Spacer(Modifier.height(28.dp))
                     val number = person.number
                     if (number == null) {
-                        Text(stringResource(R.string.no_number), textAlign = TextAlign.Center)
+                        if (!person.isHidden) Text(stringResource(R.string.no_number), textAlign = TextAlign.Center)
                     } else {
                         Actions(selection.channels) { onCommunicate(it, numberFor(it)) }
                         selection.advice?.let { Advice(it) }

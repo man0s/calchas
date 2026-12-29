@@ -75,6 +75,29 @@ class Launcher(private val context: Context) {
         }
     }
 
+    /** Calls the voicemail of the SIM. Returns false when no voicemail number is known. */
+    @SuppressLint("MissingPermission") // the default Phone app may; otherwise caught
+    fun voicemail(): Boolean = try {
+        val telecom = context.getSystemService(TelecomManager::class.java)
+        // Without a default SIM Android asks which one to use, so any of them will do here.
+        val sims = telecom.getDefaultOutgoingPhoneAccount("tel")?.let(::listOf) ?: telecom.callCapablePhoneAccounts
+        val known = sims.any { !telecom.getVoiceMailNumber(it).isNullOrEmpty() }
+        if (known) telecom.placeCall(Uri.fromParts("voicemail", "", null), null)
+        known
+    } catch (_: SecurityException) {
+        false
+    }
+
+    /** Removes Android's missed call notification and marks those calls as seen. */
+    @SuppressLint("MissingPermission") // the default Phone app may
+    fun clearMissedCalls() {
+        try {
+            context.getSystemService(TelecomManager::class.java).cancelMissedCallsNotification()
+        } catch (_: SecurityException) {
+            // The role was lost a moment ago: the new Phone app takes care of it.
+        }
+    }
+
     /** Opens the system "new contact" screen with [number] filled in. */
     fun addContact(number: String) {
         context.startActivity(

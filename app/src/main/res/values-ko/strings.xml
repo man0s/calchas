@@ -51,6 +51,8 @@
     <string name="call_on_hold">대기 중</string>
     <string name="answer">받기</string>
     <string name="decline">거절</string>
+    <string name="reply_message">메시지로 답장</string>
+    <string name="voicemail">음성사서함</string>
     <string name="hang_up">끊기</string>
     <string name="mute">음소거</string>
     <string name="speaker">스피커</string>
@@ -167,7 +169,7 @@
     <string name="next">계속</string>
     <string name="not_now">나중에</string>
     <string name="grant">허용</string>
-    <string name="privacy_text">Calchas는 다음에 연락할 가능성이 높은 사람을 추천하는 전화 앱입니다.\n\n읽는 정보: 연락처와 통화 기록(기본 전화 앱으로서), 연구용 버전에서는 SMS도 읽습니다. 선택 사항으로 Viber, WhatsApp, Signal, Telegram 알림의 보낸 사람 이름과 시간(내용이나 그룹은 읽지 않음), 선택 사항으로 대화를 시작할 때의 신체 활동. 기본 전화 앱으로서 차단한 사람을 추천하지 않도록 휴대전화의 차단 번호 목록도 읽고, 사용자가 차단한 번호를 목록에 추가합니다. 또한 올바른 채팅을 열기 위해 연락처에서 어떤 번호에 Viber, WhatsApp, Signal, Telegram 계정이 있는지 읽습니다.\n\n저장하는 정보: Calchas에서 시작한 대화 기록(표시된 추천과 벨소리 모드, 네트워크 유형, 배터리, 활동 같은 기본 상황 포함)과 학습된 가중치. 위치는 수집하지 않습니다. 메신저 및 SMS 이벤트(상대, 앱, 시간)는 60일 후 삭제됩니다.\n\n데이터 전송: 없습니다. Calchas에는 인터넷 권한이 없습니다. 연구 데이터 내보내기를 선택하면 가명 처리된 ID(HMAC-SHA256, 키는 휴대전화에 보관)가 담긴 파일을 원하는 위치에 저장합니다. 그 파일을 어떻게 할지는 사용자가 결정합니다.\n\n사용자 제어: 설정에서 소스를 끄거나, Calchas 데이터를 모두 삭제하거나, 앱을 제거하세요.\n\n문의: e.katefidis@outlook.com</string>
+    <string name="privacy_text">Calchas는 다음에 연락할 가능성이 높은 사람을 추천하는 전화 앱입니다.\n\n읽는 정보: 연락처와 통화 기록(기본 전화 앱으로서), 연구용 버전에서는 SMS도 읽습니다. 선택 사항으로 Viber, WhatsApp, Signal, Telegram 알림의 보낸 사람 이름과 시간(내용이나 그룹은 읽지 않음), 선택 사항으로 대화를 시작할 때의 신체 활동. 기본 전화 앱으로서 차단한 사람을 추천하지 않도록 휴대전화의 차단 번호 목록도 읽고, 사용자가 차단한 번호를 목록에 추가합니다. 또한 올바른 채팅을 열기 위해 연락처에서 어떤 번호에 Viber, WhatsApp, Signal, Telegram 계정이 있는지 읽습니다.\n\n저장하는 정보: Calchas에서 시작한 대화 기록(표시된 추천과 벨소리 모드, 네트워크 유형, 배터리, 활동 같은 기본 상황 포함)과 학습된 가중치. 위치는 수집하지 않습니다. 메신저 및 SMS 이벤트(상대, 앱, 시간)는 60일 후 삭제됩니다. 기록은 삭제하거나 앱을 제거할 때까지 보관됩니다.\n\n데이터 전송: 없습니다. Calchas에는 인터넷 권한이 없습니다. 연구 데이터 내보내기를 선택하면 가명 처리된 ID(HMAC-SHA256, 키는 휴대전화에 보관)가 담긴 파일을 원하는 위치에 저장합니다. 그 파일을 어떻게 할지는 사용자가 결정합니다.\n\n사용자 제어: 설정에서 소스를 끄거나, Calchas 데이터를 모두 삭제하거나, 앱을 제거하세요.\n\n문의: e.katefidis@outlook.com</string>
     <string name="history">기록</string>
     <string name="select_person">연락 방법을 보려면 사람을 선택하세요</string>
     <string name="widget_name">Calchas 추천</string>

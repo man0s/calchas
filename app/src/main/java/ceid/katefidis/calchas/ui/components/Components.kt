@@ -110,6 +110,10 @@ fun channelLabel(channel: Channel): String = stringResource(
     },
 )
 
+/** The name to show for [person]; callers who hid their number have none of their own. */
+@Composable
+fun displayName(person: ceid.katefidis.calchas.data.Person): String = if (person.isHidden) stringResource(R.string.unknown_caller) else person.name
+
 /** "5 minutes ago", "Yesterday" and so on, in the app's language. */
 fun relativeTime(timestamp: Long, now: Long = System.currentTimeMillis()): String =
     DateUtils.getRelativeTimeSpanString(timestamp, now, DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE).toString()

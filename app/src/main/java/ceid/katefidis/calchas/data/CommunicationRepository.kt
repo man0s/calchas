@@ -85,7 +85,8 @@ class CommunicationRepository(
     private val _snapshot = MutableStateFlow(Snapshot())
     val snapshot: StateFlow<Snapshot> = _snapshot
 
-    private class History(val observed: List<Observed>) {
+    /** [observed] is what the predictors see; [others] are calls that only the recents show. */
+    private class History(val observed: List<Observed>, val others: List<Observed>) {
         val interactions = observed.map { it.interaction }
         /** Each person with the number of the newest interaction (the list is newest first). */
         val people: Map<String, Person> = observed.asReversed().associate { it.interaction.contactKey to it.person }
@@ -97,7 +98,8 @@ class CommunicationRepository(
     private suspend fun loadHistory(now: Long, s: UserSettings): History = withContext(Dispatchers.IO) {
         val since = now - HISTORY_DAYS * DAY_MS
         val observed = ArrayList<Observed>()
-        if (capabilities.callLog) observed += callLog.read(since)
+        val others = ArrayList<Observed>()
+        if (capabilities.callLog) callLog.read(since).let { observed += it.people; others += it.others }
         if (s.useSms && capabilities.sms) observed += sms.read(since)
         observed += db.messengerEvents().since(since).mapNotNull { e ->
             // Notification-derived events count only while enabled; conversations started in Calchas always count.
@@ -111,7 +113,7 @@ class CommunicationRepository(
                 ?: Person(e.contactKey, e.displayName, e.number, null, null)
             Observed(Interaction(person.key, channel, Direction.valueOf(e.direction), e.timestamp), person)
         }
-        History(collapseDuplicates(observed) { it.interaction })
+        History(collapseDuplicates(observed) { it.interaction }, collapseDuplicates(others) { it.interaction })
     }
 
     /**
@@ -164,11 +166,12 @@ class CommunicationRepository(
             val dist = channelPredictor.distribution(sg.contactKey, history.interactions, context)
             SuggestedPerson(person, sg, dist.entries.sortedByDescending { it.value }.map { it.key })
         }
-        val byPerson = history.observed.groupBy { it.interaction.contactKey }
+        val everything = (history.observed + history.others).sortedByDescending { it.interaction.timestampMillis }
+        val byPerson = everything.groupBy { it.interaction.contactKey }
         val recents = byPerson.values.map { list ->
             RecentEntry(list.first().person, list.first().interaction, list.map { it.interaction.channel }.distinct())
         }.sortedByDescending { it.interaction.timestampMillis }.take(RECENTS_LIMIT)
-        val timeline = history.observed.take(TIMELINE_LIMIT).map { RecentEntry(it.person, it.interaction) }
+        val timeline = everything.take(TIMELINE_LIMIT).map { RecentEntry(it.person, it.interaction) }
         Snapshot(suggestions, recents, timeline, now).also { _snapshot.value = it }
     }
 

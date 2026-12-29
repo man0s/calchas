@@ -30,6 +30,8 @@ data class CallUi(
     val isConference: Boolean = false,
     /** The people in a conference; they are not listed as calls of their own. */
     val participants: List<Participant> = emptyList(),
+    /** Short messages to decline with, as set in Android; empty when the caller cannot be sent one. */
+    val replies: List<String> = emptyList(),
 ) {
     val needsSim get() = state == Call.STATE_SELECT_PHONE_ACCOUNT
     val isRinging get() = state == Call.STATE_RINGING
@@ -97,6 +99,7 @@ object CallManager {
                 sims = if (stateOf(c) == Call.STATE_SELECT_PHONE_ACCOUNT) sims(c) else emptyList(),
                 canMerge = c.details.can(Call.Details.CAPABILITY_MERGE_CONFERENCE) || c.conferenceableCalls.isNotEmpty(),
                 isConference = c.details.hasProperty(Call.Details.PROPERTY_CONFERENCE),
+                replies = if (stateOf(c) == Call.STATE_RINGING && c.details.can(Call.Details.CAPABILITY_RESPOND_VIA_TEXT)) c.cannedTextResponses.orEmpty() else emptyList(),
                 participants = c.children.map { p ->
                     val who = names[idOf(p)]
                     Participant(idOf(p), who?.second ?: who?.first ?: p.details.handle?.schemeSpecificPart, p.details.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE))
@@ -129,6 +132,8 @@ object CallManager {
     fun answer(id: Int) = call(id)?.answer(VideoProfile.STATE_AUDIO_ONLY)
     /** Rejects ringing call [id]. */
     fun reject(id: Int) = call(id)?.reject(false, null)
+    /** Rejects ringing call [id]; Android sends the caller [message] by SMS. */
+    fun rejectWith(id: Int, message: String) = call(id)?.reject(true, message)
     /** Ends call [id]. */
     fun hangUp(id: Int) = call(id)?.disconnect()
     /** Holds call [id], or resumes it when held. */
