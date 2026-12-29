@@ -147,6 +147,7 @@ class CommunicationRepository(
     suspend fun refresh(): Snapshot = withContext(Dispatchers.Default) {
         val s = settings.current()
         val now = clock()
+        deleteExpired()
         val history = loadHistory(now, s).also { latest = it }
         val context = PredictionContext(now, ZoneId.systemDefault())
         val adaptive = learn(history.interactions)
@@ -231,8 +232,14 @@ class CommunicationRepository(
         val latest = db.messengerEvents().latest(person.key, channel.code)
         if (latest != null && timestamp - latest.timestamp < BURST_MS && latest.direction == direction.name) return@withContext
         db.messengerEvents().insert(MessengerEventEntity(0, person.key, person.name, person.number, channel.code, direction.name, timestamp))
-        db.messengerEvents().deleteBefore(clock() - HISTORY_DAYS * DAY_MS)
+        deleteExpired()
     }
+
+    /**
+     * Deletes messenger and SMS events older than [HISTORY_DAYS] days, as the privacy policy promises.
+     * Also runs without messenger notifications: conversations started in Calchas are stored there too.
+     */
+    suspend fun deleteExpired() = db.messengerEvents().deleteBefore(clock() - HISTORY_DAYS * DAY_MS)
 
     /**
      * Deletes everything Calchas stored (messenger events, suggestion log, learned weights, pseudonym key).

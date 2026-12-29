@@ -1,0 +1,3 @@
+• Incoming calls on a locked phone open the call screen even when full-screen notifications are not allowed
+• Messenger and SMS events are always deleted after 60 days
+• The privacy text in the app is more complete

@@ -2,6 +2,17 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.2] — 2026-12-30
+
+### Changed
+
+- The privacy text in the app also covers the blocked numbers, the messenger accounts of contacts and how long events are kept, as the website does.
+
+### Fixed
+
+- An incoming call on a locked phone opens the call screen also when Android does not allow Calchas full-screen notifications, or when the notifications for incoming calls are turned down.
+- Messenger and SMS conversations started in Calchas are deleted after 60 days also when messenger notifications are off.
+
 ## [3.2.1] — 2026-12-27
 
 ### Changed

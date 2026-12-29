@@ -66,7 +66,7 @@ class CalchasInCallService : InCallService() {
             }
         }
         CallNotifications.update(this, call)
-        // A ringing call opens through its notification; without notifications nothing would show it.
+        // A ringing call opens through its notification; when that cannot show it, open the screen here.
         if (CallManager.stateOf(call) != Call.STATE_RINGING || !CallNotifications.canShowIncoming(this)) {
             startActivity(InCallActivity.intent(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }

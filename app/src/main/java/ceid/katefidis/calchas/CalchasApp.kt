@@ -58,6 +58,14 @@ class CalchasApp : Application() {
         super.onCreate()
         graph = AppGraph(this)
         CallNotifications.createChannels(this)
+        // Also when only a call started the process and no suggestions are shown.
+        graph.appScope.launch {
+            try {
+                graph.repository.deleteExpired()
+            } catch (e: android.database.SQLException) {
+                android.util.Log.w("Calchas", "Clean-up failed", e) // the next refresh tries again
+            }
+        }
         // Android forgets the activity updates on reboot; ask again while the option is on.
         graph.appScope.launch {
             if (graph.settings.current().useActivity && graph.capabilities.activityRecognition) graph.deviceContext.setActivityUpdates(true)

@@ -1,11 +1,14 @@
 package ceid.katefidis.calchas.telecom
 
 import android.app.NotificationChannel
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.PowerManager
 import android.telecom.Call
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -31,10 +34,19 @@ object CallNotifications {
         )
     }
 
-    /** False when the user has turned off notifications, or the channel for incoming calls. */
+    /**
+     * Whether the notification alone makes an incoming call visible now. It does not when notifications
+     * are off or the channel is turned down, so that nothing pops up. On a locked or dark screen it
+     * also needs the full-screen access, which can be withdrawn on Android 14+.
+     */
     fun canShowIncoming(context: Context): Boolean {
         val nm = NotificationManagerCompat.from(context)
-        return nm.areNotificationsEnabled() && nm.getNotificationChannel(INCOMING)?.importance != NotificationManager.IMPORTANCE_NONE
+        val importance = nm.getNotificationChannel(INCOMING)?.importance ?: NotificationManager.IMPORTANCE_HIGH
+        if (!nm.areNotificationsEnabled() || importance < NotificationManager.IMPORTANCE_HIGH) return false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true
+        val inUse = context.getSystemService(PowerManager::class.java).isInteractive &&
+            !context.getSystemService(KeyguardManager::class.java).isKeyguardLocked
+        return inUse || context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
     }
 
     /** Answering opens the in-call screen itself: Android 12+ does not let a receiver do that. */

@@ -167,7 +167,7 @@
     <string name="next">繼續</string>
     <string name="not_now">以後再說</string>
     <string name="grant">允許</string>
-    <string name="privacy_text">Calchas 是一款電話應用程式，會建議你接下來可能聯絡的對象。\n\n讀取的內容：你的聯絡人和通話記錄（作為預設電話應用程式）；研究版也會讀取簡訊；可選擇讀取 Viber、WhatsApp、Signal 和 Telegram 通知中的傳送者名稱和時間（絕不讀取內容或群組）；可選擇記錄你開始對話時的身體活動。\n\n儲存的內容：你從 Calchas 開始的對話記錄，包括顯示的建議和基本情境（鈴聲模式、網路類型、電量、活動），以及學到的權重。不會收集位置資訊。\n\n資料去向：哪裡都不去。Calchas 沒有網際網路權限。如果你選擇「匯出研究資料」，Calchas 會將含有假名化 ID（HMAC-SHA256，金鑰保存在手機上）的檔案寫入你選擇的位置；如何處理該檔案由你決定。\n\n你的控制權：在設定中關閉來源、刪除所有 Calchas 資料，或解除安裝應用程式。\n\n聯絡方式：e.katefidis@outlook.com</string>
+    <string name="privacy_text">Calchas 是一款電話應用程式，會建議你接下來可能聯絡的對象。\n\n讀取的內容：你的聯絡人和通話記錄（作為預設電話應用程式）；研究版也會讀取簡訊；可選擇讀取 Viber、WhatsApp、Signal 和 Telegram 通知中的傳送者名稱和時間（絕不讀取內容或群組）；可選擇記錄你開始對話時的身體活動。作為預設電話應用程式，它也會讀取手機的封鎖號碼清單，以免建議這些人，並將你封鎖的號碼加入其中。它也會從聯絡人中讀取哪些號碼擁有 Viber、WhatsApp、Signal 或 Telegram 帳號，以便開啟正確的聊天。\n\n儲存的內容：你從 Calchas 開始的對話記錄，包括顯示的建議和基本情境（鈴聲模式、網路類型、電量、活動），以及學到的權重。不會收集位置資訊。通訊應用程式和簡訊事件（聯絡對象、應用程式和時間）會在 60 天後刪除。\n\n資料去向：哪裡都不去。Calchas 沒有網際網路權限。如果你選擇「匯出研究資料」，Calchas 會將含有假名化 ID（HMAC-SHA256，金鑰保存在手機上）的檔案寫入你選擇的位置；如何處理該檔案由你決定。\n\n你的控制權：在設定中關閉來源、刪除所有 Calchas 資料，或解除安裝應用程式。\n\n聯絡方式：e.katefidis@outlook.com</string>
     <string name="history">記錄</string>
     <string name="select_person">選擇一個人以查看聯絡方式</string>
     <string name="widget_name">Calchas 建議</string>
