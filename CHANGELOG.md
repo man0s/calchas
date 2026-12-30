@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.5] — 2026-12-31
+
+### Fixed
+
+- The keypad has its call button again with the phone on its side, also on large phones and during a call.
+- A phone number tapped in another app is shown on the keypad also when Android had closed Calchas in the background.
+- The keypad is empty after a call, so that the next number is not added to the last one.
+- No second notification stays behind when the app is stopped during a call.
+- The letters on the keys and the names of the tabs fit at the largest text size.
+
 ## [3.2.4] — 2026-12-30
 
 ### Added

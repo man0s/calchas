@@ -1,15 +1,19 @@
 package ceid.katefidis.calchas.telecom
 
 import android.app.KeyguardManager
+import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
 import android.os.PowerManager
 import androidx.test.core.app.ApplicationProvider
+import ceid.katefidis.calchas.R
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -60,6 +64,15 @@ class IncomingCallVisibilityTest {
         shadowOf(notifications).setNotificationsEnabled(true)
         notifications.getNotificationChannel("incoming_calls").importance = NotificationManager.IMPORTANCE_LOW
         assertFalse(CallNotifications.canShowIncoming(context))
+    }
+
+    @Test
+    fun `a notification left from a crash during a call goes away`() {
+        notifications.notify(7, Notification.Builder(context, "ongoing_calls").setSmallIcon(R.drawable.ic_stat_call).setOngoing(true).build())
+        assertEquals(1, shadowOf(notifications).size())
+        val service = Robolectric.buildService(CalchasInCallService::class.java).create()
+        assertEquals(0, shadowOf(notifications).size())
+        service.destroy()
     }
 }
 

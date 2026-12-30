@@ -48,6 +48,7 @@ class CalchasInCallService : InCallService() {
     override fun onCreate() {
         super.onCreate()
         CallManager.service = this
+        CallNotifications.clearLeftovers(this)
     }
 
     override fun onDestroy() {

@@ -70,6 +70,7 @@ import ceid.katefidis.calchas.data.Origin
 import ceid.katefidis.calchas.graph
 import ceid.katefidis.calchas.predictor.Channel
 import ceid.katefidis.calchas.ui.components.Avatar
+import ceid.katefidis.calchas.ui.components.LimitedFontScale
 import ceid.katefidis.calchas.ui.components.SegmentedRow
 import ceid.katefidis.calchas.ui.theme.CallGreen
 import kotlinx.coroutines.Dispatchers
@@ -108,10 +109,13 @@ private fun Key(digit: String, letters: String, modifier: Modifier, onKey: (Char
             onLongClick = onLong?.let { { haptics.performHapticFeedback(HapticFeedbackType.LongPress); it() } },
         ),
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Text(digit, fontSize = 28.sp, style = MaterialTheme.typography.headlineSmall)
-            if (digit == "1" && onLong != null) Icon(Icons.Default.Voicemail, null, Modifier.size(16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-            if (letters.isNotEmpty()) Text(letters, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // The digits are large already, and at the largest text sizes the letters would not fit in the key.
+        LimitedFontScale(1.15f) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Text(digit, fontSize = 28.sp, style = MaterialTheme.typography.headlineSmall)
+                if (digit == "1" && onLong != null) Icon(Icons.Default.Voicemail, null, Modifier.size(16.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+                if (letters.isNotEmpty()) Text(letters, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
@@ -126,7 +130,12 @@ internal fun dialable(text: CharSequence?): String {
 }
 
 /** A number another app asked to dial (a tel: link). A new object each time, so the same link works twice. */
-class DialRequest(val number: String)
+class DialRequest(private val number: String) {
+    private var taken = false
+
+    /** The number the first time, then null: what the user typed since must not be overwritten. */
+    fun take(): String? = number.takeIf { !taken }.also { taken = true }
+}
 
 /** The keypad tab: matching contacts, the number, the pad and a call button. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -134,7 +143,9 @@ class DialRequest(val number: String)
 fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
     val graph = LocalContext.current.graph
     val scope = rememberCoroutineScope()
-    var number by rememberSaveable(request) { mutableStateOf(request?.number.orEmpty()) }
+    var number by rememberSaveable { mutableStateOf("") }
+    // Set, not used as the initial value: that would lose to the saved one when Android restores the app for this link.
+    LaunchedEffect(request) { request?.take()?.let { number = it } }
     val matches by produceState(emptyList(), number) {
         value = withContext(Dispatchers.IO) { if (number.length < 3) emptyList() else graph.contacts.search(number).take(3) }
     }
@@ -153,6 +164,8 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
         // Dialled exactly as typed and before anything else: short numbers such as 112 and codes such
         // as *123# belong to no person, and an emergency call must not wait for the contacts.
         val ok = graph.launcher.start(Channel.CALL, raw)
+        // Otherwise the next number typed would be added to this one.
+        if (ok) number = ""
         if (ok) scope.launch {
             withContext(Dispatchers.IO) { graph.contacts.forNumber(raw) }?.let { graph.repository.recordChoice(it, Channel.CALL, Origin.DIALPAD) }
         }
@@ -202,8 +215,9 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
             }
         }
     }
-    val pad: @Composable () -> Unit = {
+    val pad: @Composable (Modifier) -> Unit = { modifier ->
         Keypad(
+            modifier = modifier,
             onKey = { number += it },
             onLongZero = { number += "+" },
             // Only as the first key, so that a slow press inside a number does not call anyone.
@@ -222,7 +236,8 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        if (maxHeight < 520.dp && maxWidth >= 520.dp) {
+        val height = maxHeight
+        if (height < 520.dp && maxWidth >= 520.dp) {
             // A phone on its side: the number and the call button beside the keys.
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -230,13 +245,16 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
                     entry()
                     callButton()
                 }
-                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.Center, Alignment.CenterHorizontally) { pad() }
+                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()), Arrangement.Center, Alignment.CenterHorizontally) {
+                    // As wide as lets all four rows fit in the height; below that the pad scrolls.
+                    pad(Modifier.widthIn(max = ((height - 30.dp) * 1.125f + 76.dp).coerceAtLeast(280.dp)))
+                }
             }
         } else {
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
                 suggestions(Modifier.weight(1f))
                 entry()
-                pad()
+                pad(Modifier)
                 Spacer(Modifier.height(20.dp))
                 callButton()
             }

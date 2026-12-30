@@ -104,6 +104,9 @@ object CallNotifications {
         )
     }
 
+    /** Removes those left from before the app was stopped during a call: nothing else would. Calchas posts no other kind. */
+    fun clearLeftovers(context: Context) = NotificationManagerCompat.from(context).cancelAll()
+
     /** Removes the call notification. */
     fun cancel(context: Context, call: Call) = NotificationManagerCompat.from(context).cancel(CallManager.idOf(call))
 }

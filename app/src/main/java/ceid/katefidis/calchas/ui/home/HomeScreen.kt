@@ -143,6 +143,7 @@ import ceid.katefidis.calchas.ui.components.DirectionIcon
 import ceid.katefidis.calchas.ui.components.SegmentedRow
 import ceid.katefidis.calchas.ui.components.channelLabel
 import ceid.katefidis.calchas.ui.components.relativeTime
+import ceid.katefidis.calchas.ui.components.LimitedFontScale
 import ceid.katefidis.calchas.ui.dialpad.DialpadContent
 import kotlinx.coroutines.launch
 
@@ -218,7 +219,7 @@ fun MainScreen(
                         selected = tab == t,
                         onClick = { tab = t },
                         icon = { Icon(if (tab == t) t.selected else t.unselected, null) },
-                        label = { Text(stringResource(t.label)) },
+                        label = { LimitedFontScale(1.3f) { Text(stringResource(t.label), maxLines = 1, overflow = TextOverflow.Ellipsis) } },
                         modifier = Modifier.testTag("tab_${t.name.lowercase()}"),
                     )
                 }
@@ -236,7 +237,8 @@ fun MainScreen(
                             }
                         }
                     }
-                    if (wide) {
+                    // The keypad calls directly and never fills the pane, and a phone on its side has no room for both.
+                    if (wide && tab != Tab.KEYPAD) {
                         Surface(
                             shape = RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceContainer,
