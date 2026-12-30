@@ -272,6 +272,13 @@ What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Research and credits
 
+| 2013 | 2022 | 2026 |
+|---|---|---|
+| <img src="docs/assets/img/history/2013.webp" width="220" alt="The first Calchas: a black list of people under a blue bar with a search field"> | <img src="docs/assets/img/history/2022.webp" width="220" alt="The thesis version: a light grey list of people, each with the app last used to reach them"> | <img src="docs/assets/img/history/2026.webp" width="220" alt="Version 3: eight suggested people, some with a reason such as Missed call or Usual time"> |
+| The original: frequency and recency | The thesis: SMS, Viber and WhatsApp join in | Version 3: learns on the phone |
+
+<sub>The first two screenshots are from the thesis, with private details covered. The names in the third are made up.</sub>
+
 The first Calchas, and the frequency–recency (FR) method behind it, come from the work of **A. Plessas, V. Stefanis, A. Komninos and J. Garofalakis**: the [method (2013)](https://doi.org/10.4018/ijhcr.2013100104), the [app (2013)](https://doi.org/10.1145/2493190.2494432) and its [field evaluation (2017)](https://doi.org/10.1016/j.pmcj.2016.04.011). Their method is still in the app as *Classic FR*.
 
 The diploma thesis *«Πρόγνωση επικοινωνίας σε κινητές συσκευές»* ("Communication prediction on mobile devices", University of Patras, 2022) by Emmanouil Katefidis rebuilt the app on that method and added messengers. It is in Greek: [PDF](https://nemertes.library.upatras.gr/bitstreams/6c800867-1d4c-4a73-9619-281365773f44/download), [library record](https://nemertes.library.upatras.gr/items/45b703a7-d389-427f-b0b4-f1fb615611df/full). Version 3 is a rewrite with a new model that learns on the phone.
