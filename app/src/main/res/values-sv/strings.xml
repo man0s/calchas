@@ -53,6 +53,12 @@
     <string name="decline">Avvisa</string>
     <string name="reply_message">Svara med meddelande</string>
     <string name="voicemail">Röstbrevlåda</string>
+    <string name="return_to_call">Tillbaka till samtalet</string>
+    <string name="audio_output">Ljud</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_headset">Headset</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Klistra in</string>
     <string name="hang_up">Lägg på</string>
     <string name="mute">Stäng av mikrofon</string>
     <string name="speaker">Högtalare</string>

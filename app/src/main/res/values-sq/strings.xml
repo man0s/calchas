@@ -53,6 +53,12 @@
     <string name="decline">Refuzo</string>
     <string name="reply_message">Përgjigju me mesazh</string>
     <string name="voicemail">Posta zanore</string>
+    <string name="return_to_call">Kthehu te telefonata</string>
+    <string name="audio_output">Audio</string>
+    <string name="audio_phone">Telefoni</string>
+    <string name="audio_headset">Kufje</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Ngjit</string>
     <string name="hang_up">Mbylle</string>
     <string name="mute">Pa mikrofon</string>
     <string name="speaker">Altoparlant</string>

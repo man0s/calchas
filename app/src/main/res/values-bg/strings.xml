@@ -53,6 +53,12 @@
     <string name="decline">Отхвърляне</string>
     <string name="reply_message">Отговор със съобщение</string>
     <string name="voicemail">Гласова поща</string>
+    <string name="return_to_call">Обратно към разговора</string>
+    <string name="audio_output">Звук</string>
+    <string name="audio_phone">Телефон</string>
+    <string name="audio_headset">Слушалки</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Поставяне</string>
     <string name="hang_up">Затваряне</string>
     <string name="mute">Без микрофон</string>
     <string name="speaker">Високоговорител</string>

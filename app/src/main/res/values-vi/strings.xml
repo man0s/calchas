@@ -53,6 +53,12 @@
     <string name="decline">Từ chối</string>
     <string name="reply_message">Trả lời bằng tin nhắn</string>
     <string name="voicemail">Thư thoại</string>
+    <string name="return_to_call">Quay lại cuộc gọi</string>
+    <string name="audio_output">Âm thanh</string>
+    <string name="audio_phone">Điện thoại</string>
+    <string name="audio_headset">Tai nghe</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Dán</string>
     <string name="hang_up">Kết thúc</string>
     <string name="mute">Tắt tiếng</string>
     <string name="speaker">Loa ngoài</string>

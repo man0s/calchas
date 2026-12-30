@@ -47,7 +47,21 @@ data class Participant(val id: Int, val name: String?, val canHangUp: Boolean)
 data class Sim(val handle: PhoneAccountHandle, val label: String)
 
 /** Audio state shown on the in-call screen. */
-data class AudioUi(val muted: Boolean = false, val speaker: Boolean = false, val canSpeaker: Boolean = true)
+data class AudioUi(
+    val muted: Boolean = false,
+    val speaker: Boolean = false,
+    val canSpeaker: Boolean = true,
+    /** Where the sound can go. */
+    val outputs: List<AudioOutput> = emptyList(),
+) {
+    /** With a headset connected on or off is not enough: the user picks from [outputs]. */
+    val hasChoice get() = outputs.any { it.kind == AudioOutput.Kind.BLUETOOTH } && outputs.size > 1
+}
+
+/** A place the sound of the call can go. [name] is that of a Bluetooth device, if known; [id] tells several apart. */
+data class AudioOutput(val kind: Kind, val id: String, val active: Boolean, val name: String? = null) {
+    enum class Kind { EARPIECE, SPEAKER, WIRED, BLUETOOTH }
+}
 
 /** Shared state between [CalchasInCallService], its notifications and the in-call screen. */
 object CallManager {
@@ -74,7 +88,7 @@ object CallManager {
     internal fun remove(call: Call) { calls.remove(idOf(call)); names.remove(idOf(call)); publish() }
 
     /** Forgets everything when Android unbinds the service, also if a call was not reported as removed. */
-    internal fun clear() { calls.clear(); names.clear(); service = null; publish() }
+    internal fun clear() { calls.clear(); names.clear(); service = null; _audio.value = AudioUi(); publish() }
 
     /** Sets the caller's number, contact name and photo once they are resolved. */
     internal fun setIdentity(call: Call, number: String?, name: String?, photo: String?) {
@@ -179,7 +193,34 @@ object CallManager {
         }
     }
 
+    /** Sends the sound to [output]. */
+    @Suppress("DEPRECATION")
+    fun setOutput(output: AudioOutput) {
+        val s = service ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val endpoint = s.endpoints.firstOrNull { it.identifier.toString() == output.id } ?: return
+            s.requestCallEndpointChange(endpoint, s.mainExecutor) { }
+        } else {
+            s.setAudioRoute(
+                when (output.kind) {
+                    AudioOutput.Kind.SPEAKER -> CallAudioState.ROUTE_SPEAKER
+                    AudioOutput.Kind.BLUETOOTH -> CallAudioState.ROUTE_BLUETOOTH
+                    AudioOutput.Kind.WIRED, AudioOutput.Kind.EARPIECE -> CallAudioState.ROUTE_WIRED_OR_EARPIECE
+                },
+            )
+        }
+    }
+
+    /** The outputs in a [CallAudioState], up to Android 13. */
+    @Suppress("DEPRECATION")
+    internal fun outputsOf(supported: Int, route: Int): List<AudioOutput> = listOf(
+        CallAudioState.ROUTE_EARPIECE to AudioOutput.Kind.EARPIECE,
+        CallAudioState.ROUTE_WIRED_HEADSET to AudioOutput.Kind.WIRED,
+        CallAudioState.ROUTE_BLUETOOTH to AudioOutput.Kind.BLUETOOTH,
+        CallAudioState.ROUTE_SPEAKER to AudioOutput.Kind.SPEAKER,
+    ).filter { (bit, _) -> supported and bit != 0 }.map { (bit, kind) -> AudioOutput(kind, kind.name, active = route == bit) }
+
     /** Updates the audio state from the in-call service callbacks. */
-    internal fun onAudio(muted: Boolean, speaker: Boolean, canSpeaker: Boolean = true) =
-        _audio.update { AudioUi(muted, speaker, canSpeaker) }
+    internal fun onAudio(muted: Boolean, speaker: Boolean, canSpeaker: Boolean = true, outputs: List<AudioOutput> = _audio.value.outputs) =
+        _audio.update { AudioUi(muted, speaker, canSpeaker, outputs) }
 }

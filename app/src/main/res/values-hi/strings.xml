@@ -53,6 +53,12 @@
     <string name="decline">अस्वीकार करें</string>
     <string name="reply_message">मैसेज से जवाब दें</string>
     <string name="voicemail">वॉइसमेल</string>
+    <string name="return_to_call">कॉल पर लौटें</string>
+    <string name="audio_output">ऑडियो</string>
+    <string name="audio_phone">फ़ोन</string>
+    <string name="audio_headset">हेडसेट</string>
+    <string name="audio_bluetooth">ब्लूटूथ</string>
+    <string name="paste">पेस्ट करें</string>
     <string name="hang_up">कॉल काटें</string>
     <string name="mute">म्यूट</string>
     <string name="speaker">स्पीकर</string>

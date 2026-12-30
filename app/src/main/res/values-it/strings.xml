@@ -53,6 +53,12 @@
     <string name="decline">Rifiuta</string>
     <string name="reply_message">Rispondi con un messaggio</string>
     <string name="voicemail">Segreteria telefonica</string>
+    <string name="return_to_call">Torna alla chiamata</string>
+    <string name="audio_output">Audio</string>
+    <string name="audio_phone">Telefono</string>
+    <string name="audio_headset">Auricolare</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Incolla</string>
     <string name="hang_up">Riaggancia</string>
     <string name="mute">Muto</string>
     <string name="speaker">Vivavoce</string>

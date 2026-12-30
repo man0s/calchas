@@ -56,6 +56,12 @@
     <string name="decline">Απόρριψη</string>
     <string name="reply_message">Απάντηση με μήνυμα</string>
     <string name="voicemail">Αυτόματος τηλεφωνητής</string>
+    <string name="return_to_call">Επιστροφή στην κλήση</string>
+    <string name="audio_output">Ήχος</string>
+    <string name="audio_phone">Τηλέφωνο</string>
+    <string name="audio_headset">Ακουστικά</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Επικόλληση</string>
     <string name="hang_up">Τερματισμός</string>
     <string name="mute">Σίγαση</string>
     <string name="speaker">Ηχείο</string>

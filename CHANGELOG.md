@@ -2,6 +2,19 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.4] — 2026-12-30
+
+### Added
+
+- A bar that leads back to the call screen while a call is on.
+- Choice of where the sound goes when a Bluetooth headset is connected: headset, phone or loudspeaker.
+- How long each call lasted, in the history of a person.
+- Paste a number on the keypad, and hold the delete key to clear it.
+
+### Fixed
+
+- Finishing the setup opens the Android settings when a permission was refused for good.
+
 ## [3.2.3] — 2026-12-30
 
 ### Added

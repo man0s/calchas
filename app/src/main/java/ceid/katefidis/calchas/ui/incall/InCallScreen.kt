@@ -4,6 +4,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.AddIcCall
 import androidx.compose.material.icons.automirrored.filled.CallMerge
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.filled.BluetoothAudio
+import androidx.compose.material.icons.filled.Headset
+import androidx.compose.material.icons.filled.PhoneInTalk
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.filled.Sms
@@ -53,6 +60,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ceid.katefidis.calchas.R
+import ceid.katefidis.calchas.telecom.AudioOutput
 import ceid.katefidis.calchas.telecom.AudioUi
 import ceid.katefidis.calchas.telecom.CallManager
 import ceid.katefidis.calchas.telecom.CallUi
@@ -72,6 +80,9 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
 
     var replying by remember(primary.id) { mutableStateOf(false) }
     if (replying && primary.isRinging) ReplyDialog(primary.replies, onSend = { replying = false; CallManager.rejectWith(primary.id, it) }, onDismiss = { replying = false })
+
+    var choosing by remember { mutableStateOf(false) }
+    if (choosing && audio.hasChoice) OutputDialog(audio.outputs, onPick = { choosing = false; CallManager.setOutput(it) }, onDismiss = { choosing = false })
 
     // Who is calling and for how long. [compact] on short screens, where the keypad needs the room.
     val info: @Composable (Boolean) -> Unit = { compact ->
@@ -120,7 +131,8 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
             } else {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     Toggle(Icons.Default.MicOff, stringResource(R.string.mute), audio.muted) { CallManager.setMuted(!audio.muted) }
-                    if (audio.canSpeaker) Toggle(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.speaker), audio.speaker) { CallManager.setSpeaker(!audio.speaker) }
+                    if (audio.hasChoice) Toggle(outputIcon(audio.outputs.firstOrNull { it.active }?.kind), stringResource(R.string.audio_output), !audio.outputs.any { it.active && it.kind == AudioOutput.Kind.EARPIECE }) { choosing = true }
+                    else if (audio.canSpeaker) Toggle(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.speaker), audio.speaker) { CallManager.setSpeaker(!audio.speaker) }
                     if (primary.canHold) Toggle(Icons.Default.Pause, stringResource(R.string.hold), primary.isOnHold) { CallManager.toggleHold(primary.id) }
                 }
             }
@@ -188,6 +200,49 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
             }
         }
     }
+}
+
+private fun outputIcon(kind: AudioOutput.Kind?): ImageVector = when (kind) {
+    AudioOutput.Kind.BLUETOOTH -> Icons.Default.BluetoothAudio
+    AudioOutput.Kind.WIRED -> Icons.Default.Headset
+    AudioOutput.Kind.EARPIECE -> Icons.Default.PhoneInTalk
+    AudioOutput.Kind.SPEAKER, null -> Icons.AutoMirrored.Filled.VolumeUp
+}
+
+/** Where the sound goes: the phone at the ear, its loudspeaker or a headset. */
+@Composable
+private fun OutputDialog(outputs: List<AudioOutput>, onPick: (AudioOutput) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.audio_output)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
+                outputs.forEach { o ->
+                    Row(
+                        Modifier.fillMaxWidth().selectable(o.active, role = Role.RadioButton) { onPick(o) }.padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(outputIcon(o.kind), null)
+                        Spacer(Modifier.width(16.dp))
+                        Text(
+                            o.name ?: stringResource(
+                                when (o.kind) {
+                                    AudioOutput.Kind.EARPIECE -> R.string.audio_phone
+                                    AudioOutput.Kind.SPEAKER -> R.string.speaker
+                                    AudioOutput.Kind.WIRED -> R.string.audio_headset
+                                    AudioOutput.Kind.BLUETOOTH -> R.string.audio_bluetooth
+                                },
+                            ),
+                            Modifier.weight(1f),
+                        )
+                        RadioButton(o.active, onClick = null)
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 /** The messages to decline with. Android keeps the list; the Phone settings of the system can change it. */

@@ -66,6 +66,12 @@ class RecentCallsTest {
         assertEquals(people.drop(1).toSet(), app.graph.repository.refresh().suggestions.map { it.person.number }.toSet())
     }
 
+    @Test
+    fun `calls have a length`() = runBlocking {
+        val snapshot = app.graph.repository.refresh()
+        assertEquals(listOf(30L, 0L, 60L, 60L), snapshot.timeline.map { it.seconds })
+    }
+
     class FakeCallLog : ContentProvider() {
         override fun onCreate() = true
         override fun query(uri: Uri, projection: Array<String>?, selection: String?, args: Array<String>?, order: String?): Cursor {
@@ -76,12 +82,14 @@ class RecentCallsTest {
                     list.forEach { n -> addRow(arrayOf<Any>(n, start - n.last().digitToInt() * HOUR, CallLog.Calls.OUTGOING_TYPE, calls, 60)) }
                 }
             }
-            return MatrixCursor(projection!!).apply {
-                addRow(arrayOf<Any>("112", now - 1 * HOUR, CallLog.Calls.OUTGOING_TYPE, calls, 30))
-                addRow(arrayOf<Any>("", now - 2 * HOUR, CallLog.Calls.MISSED_TYPE, CallLog.Calls.PRESENTATION_RESTRICTED, 0))
-                addRow(arrayOf<Any>("+306941234567", now - 3 * HOUR, CallLog.Calls.OUTGOING_TYPE, calls, 60))
-                addRow(arrayOf<Any>("-1", now - 4 * HOUR, CallLog.Calls.INCOMING_TYPE, CallLog.Calls.PRESENTATION_UNKNOWN, 60))
-            }
+            val all = listOf(CallLog.Calls._ID, CallLog.Calls.NUMBER, CallLog.Calls.DATE, CallLog.Calls.TYPE, CallLog.Calls.NUMBER_PRESENTATION, CallLog.Calls.DURATION)
+            val rows = listOf(
+                listOf<Any>(1, "112", now - 1 * HOUR, CallLog.Calls.OUTGOING_TYPE, calls, 30),
+                listOf<Any>(2, "", now - 2 * HOUR, CallLog.Calls.MISSED_TYPE, CallLog.Calls.PRESENTATION_RESTRICTED, 0),
+                listOf<Any>(3, "+306941234567", now - 3 * HOUR, CallLog.Calls.OUTGOING_TYPE, calls, 60),
+                listOf<Any>(4, "-1", now - 4 * HOUR, CallLog.Calls.INCOMING_TYPE, CallLog.Calls.PRESENTATION_UNKNOWN, 60),
+            )
+            return MatrixCursor(projection!!).apply { rows.forEach { r -> addRow(projection.map { r[all.indexOf(it)] }) } }
         }
         override fun getType(uri: Uri): String? = null
         override fun insert(uri: Uri, values: ContentValues?): Uri? = null

@@ -53,6 +53,12 @@
     <string name="decline">Recusar</string>
     <string name="reply_message">Responder com mensagem</string>
     <string name="voicemail">Correio de voz</string>
+    <string name="return_to_call">Voltar à chamada</string>
+    <string name="audio_output">Áudio</string>
+    <string name="audio_phone">Telefone</string>
+    <string name="audio_headset">Fone de ouvido</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Colar</string>
     <string name="hang_up">Desligar</string>
     <string name="mute">Silenciar</string>
     <string name="speaker">Alto-falante</string>

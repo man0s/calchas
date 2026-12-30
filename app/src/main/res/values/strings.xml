@@ -67,6 +67,12 @@
     <string name="decline">Decline</string>
     <string name="reply_message">Reply with message</string>
     <string name="voicemail">Voicemail</string>
+    <string name="return_to_call">Return to call</string>
+    <string name="audio_output">Audio</string>
+    <string name="audio_phone">Phone</string>
+    <string name="audio_headset">Headset</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Paste</string>
     <string name="hang_up">Hang up</string>
     <string name="mute">Mute</string>
     <string name="speaker">Speaker</string>

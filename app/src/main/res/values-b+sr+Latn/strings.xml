@@ -53,6 +53,12 @@
     <string name="decline">Odbij</string>
     <string name="reply_message">Odgovori porukom</string>
     <string name="voicemail">Govorna pošta</string>
+    <string name="return_to_call">Nazad na poziv</string>
+    <string name="audio_output">Zvuk</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_headset">Slušalice</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Nalepi</string>
     <string name="hang_up">Prekini</string>
     <string name="mute">Bez mikrofona</string>
     <string name="speaker">Zvučnik</string>

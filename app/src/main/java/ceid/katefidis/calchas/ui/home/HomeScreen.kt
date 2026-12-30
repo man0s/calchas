@@ -37,6 +37,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.window.core.layout.WindowSizeClass
 import ceid.katefidis.calchas.ui.components.LocalSharedScopes
 import ceid.katefidis.calchas.ui.components.displayName
+import androidx.compose.material.icons.filled.Call
+import androidx.compose.foundation.layout.statusBarsPadding
+import ceid.katefidis.calchas.ui.theme.CallGreen
+import ceid.katefidis.calchas.telecom.InCallActivity
+import ceid.katefidis.calchas.telecom.CallManager
+import ceid.katefidis.calchas.telecom.CallUi
 import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.AppLogo
 import ceid.katefidis.calchas.ui.components.compactElapsed
@@ -218,7 +224,7 @@ fun MainScreen(
                 }
             },
         ) {
-            Scaffold { padding ->
+            Scaffold(topBar = { ReturnToCall() }) { padding ->
                 Row(Modifier.padding(padding)) {
                     Box(Modifier.weight(1f)) {
                         AnimatedContent(tab, label = "tab") { current ->
@@ -269,6 +275,34 @@ fun MainScreen(
             snackbar,
             Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = if (selection == null && !wide) 88.dp else 16.dp),
         )
+    }
+}
+
+/** The way back to the call screen, which the user may have left without a notification to return by. */
+@Composable
+private fun ReturnToCall() {
+    val calls by CallManager.ui.collectAsStateWithLifecycle()
+    val call = calls.firstOrNull { !it.isRinging } ?: calls.firstOrNull() ?: return
+    val context = LocalContext.current
+    ReturnToCallBar(call) { context.startActivity(InCallActivity.intent(context)) }
+}
+
+@Composable
+internal fun ReturnToCallBar(call: CallUi, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        color = CallGreen,
+        contentColor = Color.White,
+        modifier = modifier.fillMaxWidth().testTag("return_to_call"),
+    ) {
+        Row(Modifier.statusBarsPadding().padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Call, null, Modifier.size(20.dp))
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.return_to_call), style = MaterialTheme.typography.labelLarge)
+            (call.name ?: call.number)?.let {
+                Text(" · " + isolate(it), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+            }
+        }
     }
 }
 

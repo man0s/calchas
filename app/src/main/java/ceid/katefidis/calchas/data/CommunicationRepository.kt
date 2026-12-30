@@ -47,7 +47,7 @@ data class SuggestedPerson(
  * One person in the recents list: their latest interaction and the channels used recently,
  * newest first. A person appears once however many calls and messages there were.
  */
-data class RecentEntry(val person: Person, val interaction: Interaction, val channels: List<Channel> = listOf(interaction.channel))
+data class RecentEntry(val person: Person, val interaction: Interaction, val channels: List<Channel> = listOf(interaction.channel), val seconds: Long = 0)
 
 /** Everything the main screen and the surfaces outside the app show, computed by [CommunicationRepository.refresh]. */
 data class Snapshot(
@@ -171,7 +171,7 @@ class CommunicationRepository(
         val recents = byPerson.values.map { list ->
             RecentEntry(list.first().person, list.first().interaction, list.map { it.interaction.channel }.distinct())
         }.sortedByDescending { it.interaction.timestampMillis }.take(RECENTS_LIMIT)
-        val timeline = everything.take(TIMELINE_LIMIT).map { RecentEntry(it.person, it.interaction) }
+        val timeline = everything.take(TIMELINE_LIMIT).map { RecentEntry(it.person, it.interaction, seconds = it.seconds) }
         Snapshot(suggestions, recents, timeline, now).also { _snapshot.value = it }
     }
 

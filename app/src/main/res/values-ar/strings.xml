@@ -53,6 +53,12 @@
     <string name="decline">رفض</string>
     <string name="reply_message">الرد برسالة</string>
     <string name="voicemail">البريد الصوتي</string>
+    <string name="return_to_call">العودة إلى المكالمة</string>
+    <string name="audio_output">الصوت</string>
+    <string name="audio_phone">الهاتف</string>
+    <string name="audio_headset">سماعة سلكية</string>
+    <string name="audio_bluetooth">بلوتوث</string>
+    <string name="paste">لصق</string>
     <string name="hang_up">إنهاء</string>
     <string name="mute">كتم</string>
     <string name="speaker">مكبّر الصوت</string>

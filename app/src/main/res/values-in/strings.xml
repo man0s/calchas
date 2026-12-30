@@ -53,6 +53,12 @@
     <string name="decline">Tolak</string>
     <string name="reply_message">Balas dengan pesan</string>
     <string name="voicemail">Pesan suara</string>
+    <string name="return_to_call">Kembali ke panggilan</string>
+    <string name="audio_output">Audio</string>
+    <string name="audio_phone">Ponsel</string>
+    <string name="audio_headset">Headset</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Tempel</string>
     <string name="hang_up">Tutup</string>
     <string name="mute">Bisukan</string>
     <string name="speaker">Speaker</string>

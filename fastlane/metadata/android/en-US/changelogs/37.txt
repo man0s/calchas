@@ -1,0 +1,5 @@
+• A bar leads back to the call screen during a call
+• Choose between Bluetooth, phone and speaker
+• See how long each call lasted
+• Paste a number on the keypad, hold delete to clear it
+• Finish setup opens the Android settings when needed

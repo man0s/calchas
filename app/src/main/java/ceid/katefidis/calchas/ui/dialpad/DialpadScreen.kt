@@ -26,6 +26,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Voicemail
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.runtime.LaunchedEffect
+import android.content.ClipboardManager
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.rememberScrollState
@@ -43,6 +49,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -109,6 +116,15 @@ private fun Key(digit: String, letters: String, modifier: Modifier, onKey: (Char
     }
 }
 
+/** What can be dialled in a copied [text]: its digits, *, # and a leading +. Empty when there is no number in it. */
+internal fun dialable(text: CharSequence?): String {
+    val number = text?.toString()?.substringAfter("tel:").orEmpty().trim()
+    // A sentence is not a number, even if it has digits in it.
+    if (number.length > 40 || number.any(Char::isLetter)) return ""
+    val keys = number.mapNotNull { c -> if (c.isDigit()) Character.getNumericValue(c).digitToChar() else c.takeIf { it in "*#+" } }
+    return keys.filterIndexed { i, c -> c != '+' || i == 0 }.joinToString("")
+}
+
 /** A number another app asked to dial (a tel: link). A new object each time, so the same link works twice. */
 class DialRequest(val number: String)
 
@@ -121,6 +137,16 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
     var number by rememberSaveable(request) { mutableStateOf(request?.number.orEmpty()) }
     val matches by produceState(emptyList(), number) {
         value = withContext(Dispatchers.IO) { if (number.length < 3) emptyList() else graph.contacts.search(number).take(3) }
+    }
+
+    val haptics = LocalHapticFeedback.current
+    val clipboard = LocalClipboard.current
+    // Only whether there is text: reading it would make Android announce it each time the keypad opens.
+    var canPaste by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val focused = LocalWindowInfo.current.isWindowFocused // Android tells it only to the window in front
+    LaunchedEffect(focused) {
+        if (focused) canPaste = context.getSystemService(ClipboardManager::class.java).primaryClipDescription?.hasMimeType("text/*") == true
     }
 
     fun call(raw: String) {
@@ -159,9 +185,19 @@ fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
             )
             Box(Modifier.size(48.dp)) {
                 if (number.isNotEmpty()) {
-                    IconButton(onClick = { number = number.dropLast(1) }) {
-                        Icon(Icons.AutoMirrored.Filled.Backspace, stringResource(R.string.delete_digit))
-                    }
+                    Box(
+                        Modifier.size(48.dp).clip(CircleShape).combinedClickable(
+                            role = Role.Button,
+                            onLongClickLabel = stringResource(R.string.clear),
+                            onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); number = "" },
+                            onClick = { number = number.dropLast(1) },
+                        ),
+                        contentAlignment = Alignment.Center,
+                    ) { Icon(Icons.AutoMirrored.Filled.Backspace, stringResource(R.string.delete_digit)) }
+                } else if (canPaste) {
+                    IconButton(onClick = {
+                        scope.launch { number = dialable(clipboard.getClipEntry()?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text) }
+                    }) { Icon(Icons.Default.ContentPaste, stringResource(R.string.paste)) }
                 }
             }
         }

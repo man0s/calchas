@@ -10,6 +10,7 @@ import java.util.Calendar
 import androidx.compose.runtime.remember
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.filled.Block
+import android.text.format.DateUtils
 import ceid.katefidis.calchas.data.Person
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
@@ -150,7 +151,10 @@ fun PersonDetail(
                     SegmentedRow(
                         i, history.size,
                         leading = { ChannelIcon(r.interaction.channel, Modifier.size(24.dp), MaterialTheme.colorScheme.primary) },
-                        supporting = { Text(relativeTime(r.interaction.timestampMillis)) },
+                        supporting = {
+                            val time = relativeTime(r.interaction.timestampMillis)
+                            Text(if (r.seconds > 0) "$time · ${DateUtils.formatElapsedTime(r.seconds)}" else time)
+                        },
                         trailing = { DirectionIcon(r.interaction.direction, Modifier.size(20.dp)) },
                     ) { Text(channelLabel(r.interaction.channel)) }
                 }

@@ -53,6 +53,12 @@
     <string name="decline">Reddet</string>
     <string name="reply_message">Mesajla yanıtla</string>
     <string name="voicemail">Sesli mesaj</string>
+    <string name="return_to_call">Aramaya dön</string>
+    <string name="audio_output">Ses</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_headset">Kulaklık</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Yapıştır</string>
     <string name="hang_up">Kapat</string>
     <string name="mute">Sessiz</string>
     <string name="speaker">Hoparlör</string>

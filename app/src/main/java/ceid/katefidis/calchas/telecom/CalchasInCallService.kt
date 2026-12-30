@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 class CalchasInCallService : InCallService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     internal var endpoints: List<CallEndpoint> = emptyList()
+    private var current: CallEndpoint? = null
 
     private val callback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
@@ -81,7 +82,10 @@ class CalchasInCallService : InCallService() {
 
     @Deprecated("Replaced by onCallEndpointChanged on API 34+")
     override fun onCallAudioStateChanged(audioState: CallAudioState) {
-        CallManager.onAudio(audioState.isMuted, audioState.route == CallAudioState.ROUTE_SPEAKER)
+        CallManager.onAudio(
+            audioState.isMuted, audioState.route == CallAudioState.ROUTE_SPEAKER,
+            outputs = CallManager.outputsOf(audioState.supportedRouteMask, audioState.route),
+        )
     }
 
     override fun onMuteStateChanged(isMuted: Boolean) {
@@ -90,13 +94,32 @@ class CalchasInCallService : InCallService() {
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     override fun onCallEndpointChanged(callEndpoint: CallEndpoint) {
-        CallManager.onAudio(CallManager.audio.value.muted, callEndpoint.endpointType == CallEndpoint.TYPE_SPEAKER, CallManager.audio.value.canSpeaker)
+        current = callEndpoint
+        publishAudio()
     }
 
     @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     override fun onAvailableCallEndpointsChanged(availableEndpoints: List<CallEndpoint>) {
         endpoints = availableEndpoints
-        val a = CallManager.audio.value
-        CallManager.onAudio(a.muted, a.speaker, availableEndpoints.any { it.endpointType == CallEndpoint.TYPE_SPEAKER })
+        publishAudio()
+    }
+
+    /** The two callbacks above come in any order, so each publishes the whole picture. */
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun publishAudio() {
+        val outputs = endpoints.mapNotNull { e ->
+            val kind = when (e.endpointType) {
+                CallEndpoint.TYPE_EARPIECE -> AudioOutput.Kind.EARPIECE
+                CallEndpoint.TYPE_SPEAKER -> AudioOutput.Kind.SPEAKER
+                CallEndpoint.TYPE_WIRED_HEADSET -> AudioOutput.Kind.WIRED
+                CallEndpoint.TYPE_BLUETOOTH -> AudioOutput.Kind.BLUETOOTH
+                else -> return@mapNotNull null
+            }
+            AudioOutput(kind, e.identifier.toString(), active = e.identifier == current?.identifier, name = e.endpointName.toString().takeIf { kind == AudioOutput.Kind.BLUETOOTH })
+        }
+        CallManager.onAudio(
+            CallManager.audio.value.muted, current?.endpointType == CallEndpoint.TYPE_SPEAKER,
+            canSpeaker = endpoints.isEmpty() || outputs.any { it.kind == AudioOutput.Kind.SPEAKER }, outputs = outputs,
+        )
     }
 }

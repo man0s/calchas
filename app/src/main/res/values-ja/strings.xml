@@ -53,6 +53,12 @@
     <string name="decline">拒否</string>
     <string name="reply_message">メッセージで返信</string>
     <string name="voicemail">留守番電話</string>
+    <string name="return_to_call">通話に戻る</string>
+    <string name="audio_output">音声</string>
+    <string name="audio_phone">電話</string>
+    <string name="audio_headset">ヘッドセット</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">貼り付け</string>
     <string name="hang_up">終了</string>
     <string name="mute">ミュート</string>
     <string name="speaker">スピーカー</string>

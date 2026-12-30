@@ -2,6 +2,14 @@ package ceid.katefidis.calchas.ui.onboarding
 
 import androidx.compose.ui.platform.testTag
 import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.runBlocking
 import android.app.role.RoleManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -59,9 +67,18 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val context = LocalContext.current
     val graph = context.graph
     val scope = rememberCoroutineScope()
+    // The setup was finished before, with something missing.
+    val retry = remember { runBlocking { graph.settings.current().onboardingDone } }
     var step by rememberSaveable { mutableIntStateOf(0) }
 
-    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { answers ->
+        // Android does not ask again after two refusals. Coming back here to finish the setup would
+        // then do nothing, so the settings of the app open instead.
+        val refused = answers.filterValues { !it }.keys.filter { it in needed }
+        val activity = context.findActivity()
+        if (retry && activity != null && refused.isNotEmpty() && refused.none(activity::shouldShowRequestPermissionRationale)) {
+            context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+        }
         scope.launch { graph.settings.update { it.copy(onboardingDone = true) } }
         graph.contacts.invalidate()
         onDone()
@@ -104,6 +121,15 @@ fun OnboardingScreen(onDone: () -> Unit) {
             )
         }
     }
+}
+
+/** Without these there are no suggestions; the other permissions can be refused for good. */
+private val needed = setOf(Manifest.permission.READ_CONTACTS, Manifest.permission.READ_CALL_LOG)
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 @Composable

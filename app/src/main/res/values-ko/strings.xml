@@ -53,6 +53,12 @@
     <string name="decline">거절</string>
     <string name="reply_message">메시지로 답장</string>
     <string name="voicemail">음성사서함</string>
+    <string name="return_to_call">통화로 돌아가기</string>
+    <string name="audio_output">오디오</string>
+    <string name="audio_phone">휴대전화</string>
+    <string name="audio_headset">헤드셋</string>
+    <string name="audio_bluetooth">블루투스</string>
+    <string name="paste">붙여넣기</string>
     <string name="hang_up">끊기</string>
     <string name="mute">음소거</string>
     <string name="speaker">스피커</string>

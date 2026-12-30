@@ -53,6 +53,12 @@
     <string name="decline">Відхилити</string>
     <string name="reply_message">Відповісти повідомленням</string>
     <string name="voicemail">Голосова пошта</string>
+    <string name="return_to_call">Повернутися до дзвінка</string>
+    <string name="audio_output">Звук</string>
+    <string name="audio_phone">Телефон</string>
+    <string name="audio_headset">Гарнітура</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Вставити</string>
     <string name="hang_up">Завершити</string>
     <string name="mute">Без звуку</string>
     <string name="speaker">Динамік</string>

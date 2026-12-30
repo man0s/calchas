@@ -53,6 +53,12 @@
     <string name="decline">Odmítnout</string>
     <string name="reply_message">Odpovědět zprávou</string>
     <string name="voicemail">Hlasová schránka</string>
+    <string name="return_to_call">Zpět k hovoru</string>
+    <string name="audio_output">Zvuk</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_headset">Sluchátka</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Vložit</string>
     <string name="hang_up">Zavěsit</string>
     <string name="mute">Ztlumit mikrofon</string>
     <string name="speaker">Reproduktor</string>

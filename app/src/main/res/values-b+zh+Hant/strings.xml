@@ -53,6 +53,12 @@
     <string name="decline">拒接</string>
     <string name="reply_message">以簡訊回覆</string>
     <string name="voicemail">語音信箱</string>
+    <string name="return_to_call">返回通話</string>
+    <string name="audio_output">音訊</string>
+    <string name="audio_phone">手機</string>
+    <string name="audio_headset">耳機</string>
+    <string name="audio_bluetooth">藍牙</string>
+    <string name="paste">貼上</string>
     <string name="hang_up">掛斷</string>
     <string name="mute">靜音</string>
     <string name="speaker">擴音</string>

@@ -8,8 +8,8 @@ import ceid.katefidis.calchas.predictor.Channel
 import ceid.katefidis.calchas.predictor.Direction
 import ceid.katefidis.calchas.predictor.Interaction
 
-/** An interaction together with who it was with, for display. */
-data class Observed(val interaction: Interaction, val person: Person)
+/** An interaction together with who it was with, for display. [seconds] is how long a call lasted, if known. */
+data class Observed(val interaction: Interaction, val person: Person, val seconds: Long = 0)
 
 /**
  * The calls of the log, newest first. Suggestions are made from [people]. [others] are hidden numbers
@@ -41,7 +41,7 @@ class CallLogSource(private val resolver: ContentResolver, private val contacts:
                 val person = known ?: number?.let(Person::shortCode) ?: Person.HIDDEN
                 // An outgoing call with zero duration was not picked up: the user will probably try again.
                 val unanswered = direction == Direction.OUTGOING && c.getLong(4) == 0L
-                (if (known != null) people else others) += Observed(Interaction(person.key, Channel.CALL, direction, c.getLong(1), unanswered), person)
+                (if (known != null) people else others) += Observed(Interaction(person.key, Channel.CALL, direction, c.getLong(1), unanswered), person, c.getLong(4))
             }
         }
         return LoggedCalls(people, others)

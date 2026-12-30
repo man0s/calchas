@@ -53,6 +53,12 @@
     <string name="decline">Respingeți</string>
     <string name="reply_message">Răspundeți cu un mesaj</string>
     <string name="voicemail">Mesagerie vocală</string>
+    <string name="return_to_call">Înapoi la apel</string>
+    <string name="audio_output">Audio</string>
+    <string name="audio_phone">Telefon</string>
+    <string name="audio_headset">Căști</string>
+    <string name="audio_bluetooth">Bluetooth</string>
+    <string name="paste">Lipiți</string>
     <string name="hang_up">Închideți</string>
     <string name="mute">Fără microfon</string>
     <string name="speaker">Difuzor</string>
