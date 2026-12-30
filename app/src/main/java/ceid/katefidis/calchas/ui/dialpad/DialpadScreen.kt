@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -131,19 +132,20 @@ internal fun dialable(text: CharSequence?): String {
 
 /** A number another app asked to dial (a tel: link). A new object each time, so the same link works twice. */
 class DialRequest(private val number: String) {
-    private var taken = false
+    var taken = false
+        private set
 
     /** The number the first time, then null: what the user typed since must not be overwritten. */
     fun take(): String? = number.takeIf { !taken }.also { taken = true }
 }
 
-/** The keypad tab: matching contacts, the number, the pad and a call button. */
+/** The keypad tab: matching contacts, the number, the pad and a call button. [typed] is the number, kept by the caller. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DialpadContent(request: DialRequest?, onCall: (Boolean) -> Unit) {
+fun DialpadContent(request: DialRequest?, typed: MutableState<String> = rememberSaveable { mutableStateOf("") }, onCall: (Boolean) -> Unit) {
     val graph = LocalContext.current.graph
     val scope = rememberCoroutineScope()
-    var number by rememberSaveable { mutableStateOf("") }
+    var number by typed
     // Set, not used as the initial value: that would lose to the saved one when Android restores the app for this link.
     LaunchedEffect(request) { request?.take()?.let { number = it } }
     val matches by produceState(emptyList(), number) {

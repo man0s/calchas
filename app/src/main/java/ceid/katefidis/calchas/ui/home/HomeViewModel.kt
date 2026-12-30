@@ -130,6 +130,9 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
      */
     fun isNew(request: Any?): Boolean = request != null && handled.add(request)
 
+    /** Whether [request] still waits for the main screen. */
+    fun isWaiting(request: Any?): Boolean = request != null && request !in handled
+
     /** Closes the details. */
     fun dismiss() { _selection.value = null }
 

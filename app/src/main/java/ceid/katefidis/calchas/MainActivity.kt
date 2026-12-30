@@ -21,11 +21,10 @@ import ceid.katefidis.calchas.ui.home.RecentsRequest
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.compose.NavHost
@@ -58,14 +57,21 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         // Settings are a small local file; read once so the first frame has the right theme.
         val initial = runBlocking { graph.settings.settings.first() }
-        // Only for a new start: after a rotation the same intent is still there but was already handled.
-        if (savedInstanceState == null) handle(intent)
+        // After a rotation the same intent is still there but was already handled, unless the rotation came first.
+        if (savedInstanceState == null || savedInstanceState.getBoolean(WAITING)) handle(intent)
         setContent {
             val settings by graph.settings.settings.collectAsStateWithLifecycle(initial)
             CalchasTheme(ThemeChoice.of(settings)) {
                 App(settings)
             }
         }
+    }
+
+    private val home: HomeViewModel by viewModels { viewModelFactory { initializer { HomeViewModel(graph) } } }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(WAITING, dialRequest?.taken == false || home.isWaiting(openRequest) || home.isWaiting(recentsRequest))
     }
 
     /** Someone to open, from a launcher shortcut, the widget or the Quick Settings tile. */
@@ -99,7 +105,6 @@ class MainActivity : ComponentActivity() {
         val nav = rememberNavController()
         // Fixed for this start: the graph would be rebuilt, mid-animation, when onboarding ends.
         val start = rememberSaveable { if (settings.onboardingDone) "main" else "onboarding" }
-        val home: HomeViewModel = viewModel(factory = remember { viewModelFactory { initializer { HomeViewModel(graph) } } })
         // Ignored while a screen is already leaving, so a double tap does not go back twice.
         val back: @androidx.compose.runtime.Composable () -> () -> Unit = { dropUnlessResumed { nav.popBackStack() } }
         LaunchedEffect(openRequest, dialRequest, recentsRequest) { if (openRequest != null || dialRequest != null || recentsRequest != null) nav.popBackStack("main", inclusive = false) }
@@ -138,6 +143,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+/** Saved when what the intent asks for was not shown yet. */
+private const val WAITING = "waiting"
 
 /** Duration of the slide between screens. */
 private const val SLIDE_MS = 320

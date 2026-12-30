@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.6] — 2026-12-31
+
+### Fixed
+
+- Turning a large phone keeps the number on the keypad, typed or tapped in another app.
+
 ## [3.2.5] — 2026-12-31
 
 ### Fixed

@@ -188,6 +188,8 @@ fun MainScreen(
     val recentsList = rememberLazyListState()
     val contactsList = rememberLazyListState()
     val contactsFilter = rememberTextFieldState()
+    // Here and not in the keypad: turning a large phone changes the layout, and what is kept inside it is lost.
+    val typed = rememberSaveable { mutableStateOf("") }
     val wide = currentWindowAdaptiveInfoV2().windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
 
     LifecycleResumeEffect(Unit) {
@@ -233,7 +235,7 @@ fun MainScreen(
                                 Tab.FOR_YOU -> ForYou(vm, forYouList, onSettings, onInsights, onFinishSetup) { tab = it }
                                 Tab.RECENTS -> Recents(vm, recentsList)
                                 Tab.CONTACTS -> Contacts(vm, contactsList, contactsFilter)
-                                Tab.KEYPAD -> DialpadContent(dialRequest, onCall = { ok -> notify(ok) })
+                                Tab.KEYPAD -> DialpadContent(dialRequest, typed, onCall = { ok -> notify(ok) })
                             }
                         }
                     }

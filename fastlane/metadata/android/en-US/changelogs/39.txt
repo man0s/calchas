@@ -1,0 +1,4 @@
+• Turning the phone keeps the number on the keypad
+• Call from the keypad with the phone on its side
+• Phone numbers tapped in other apps always reach the keypad
+• The keypad is empty after a call

@@ -25,8 +25,8 @@ android {
         applicationId = "ceid.katefidis.calchas"
         minSdk = 29
         targetSdk = 36
-        versionCode = 38
-        versionName = "3.2.5"
+        versionCode = 39
+        versionName = "3.2.6"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
