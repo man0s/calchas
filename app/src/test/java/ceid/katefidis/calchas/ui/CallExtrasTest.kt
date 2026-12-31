@@ -3,6 +3,9 @@ package ceid.katefidis.calchas.ui
 import android.telecom.Call
 import android.telecom.CallAudioState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -15,6 +18,7 @@ import ceid.katefidis.calchas.telecom.AudioOutput
 import ceid.katefidis.calchas.telecom.AudioUi
 import ceid.katefidis.calchas.telecom.CallManager
 import ceid.katefidis.calchas.telecom.CallUi
+import ceid.katefidis.calchas.ui.components.isolate
 import ceid.katefidis.calchas.ui.components.ltr
 import ceid.katefidis.calchas.ui.dialpad.DialRequest
 import ceid.katefidis.calchas.ui.dialpad.DialpadContent
@@ -64,6 +68,35 @@ class CallExtrasTest {
         rule.onNodeWithText("Bluetooth").assertIsSelected()
         rule.onNodeWithText("Phone").assertIsDisplayed()
         rule.onNodeWithText("Speaker").assertIsDisplayed()
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun `the list of outputs does not come back with the next headset`() {
+        rule.mainClock.autoAdvance = false
+        val phone = CallAudioState.ROUTE_EARPIECE or CallAudioState.ROUTE_SPEAKER
+        val with = AudioUi(outputs = outputs(phone or CallAudioState.ROUTE_BLUETOOTH, CallAudioState.ROUTE_BLUETOOTH))
+        var audio by mutableStateOf(with)
+        rule.setContent { MaterialTheme { InCallScreen(listOf(call), audio) } }
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithContentDescription("Audio", useUnmergedTree = true).performClick()
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithText("Bluetooth").assertIsDisplayed()
+        audio = AudioUi(outputs = outputs(phone, CallAudioState.ROUTE_EARPIECE))
+        rule.mainClock.advanceTimeBy(500)
+        audio = with
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithText("Bluetooth").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the call shows its SIM and the newest call comes first`() {
+        rule.mainClock.autoAdvance = false
+        val newer = call.copy(id = 2, name = "Nikos", sim = "Vodafone")
+        rule.setContent { MaterialTheme { InCallScreen(listOf(call.copy(sim = "Cosmote"), newer), AudioUi()) } }
+        rule.mainClock.advanceTimeBy(500)
+        rule.onNodeWithText(isolate("Vodafone")).assertIsDisplayed()
+        rule.onNodeWithText(isolate("Cosmote")).assertDoesNotExist()
     }
 
     @Test

@@ -14,6 +14,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
 import ceid.katefidis.calchas.R
+import ceid.katefidis.calchas.ui.components.isolate
 
 /** Call-style notifications: a full-screen incoming call and an ongoing call with a hang-up action. */
 object CallNotifications {
@@ -71,12 +72,21 @@ object CallNotifications {
         if (call.parent != null) return cancel(context, call) // the conference has its own
         val ui = CallManager.ui.value.firstOrNull { it.id == CallManager.idOf(call) }
         val title = context.getString(R.string.conference_call).takeIf { ui?.isConference == true } ?: ui?.name ?: ui?.number ?: context.getString(R.string.unknown_caller)
-        val person = Person.Builder().setName(title).setImportant(true).build()
+        // The number lets Do Not Disturb recognise the people who may call through it.
+        val person = Person.Builder().setName(title).setImportant(true).setUri(call.details.handle?.toString()).build()
         val open = PendingIntent.getActivity(
             context, CallManager.idOf(call), InCallActivity.intent(context),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val state = CallManager.stateOf(call)
+        val status = context.getString(
+            when (state) {
+                Call.STATE_RINGING -> R.string.incoming_call
+                Call.STATE_HOLDING -> R.string.call_on_hold
+                Call.STATE_SELECT_PHONE_ACCOUNT -> R.string.choose_sim
+                else -> R.string.call_ongoing
+            },
+        )
         val builder = if (state == Call.STATE_RINGING) {
             NotificationCompat.Builder(context, INCOMING)
                 .setStyle(
@@ -89,7 +99,6 @@ object CallNotifications {
         } else if (state != Call.STATE_DISCONNECTED) {
             NotificationCompat.Builder(context, ONGOING)
                 .setContentTitle(title)
-                .setContentText(context.getString(if (state == Call.STATE_HOLDING) R.string.call_on_hold else R.string.call_ongoing))
                 .addAction(0, context.getString(R.string.hang_up), action(context, call, CallActionReceiver.HANG_UP))
                 .setUsesChronometer(ui?.connectedAtMillis != null)
                 .also { b -> ui?.connectedAtMillis?.let { b.setWhen(it) } }
@@ -100,6 +109,8 @@ object CallNotifications {
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setOngoing(true)
                 .setContentIntent(open)
+                .addPerson(person)
+                .setContentText(listOfNotNull(status, ui?.sim?.let(::isolate)).joinToString(" · "))
                 .build(),
         )
     }

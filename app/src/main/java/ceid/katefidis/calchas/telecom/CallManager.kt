@@ -32,6 +32,8 @@ data class CallUi(
     val participants: List<Participant> = emptyList(),
     /** Short messages to decline with, as set in Android; empty when the caller cannot be sent one. */
     val replies: List<String> = emptyList(),
+    /** The SIM the call is on, when the phone has more than one. */
+    val sim: String? = null,
 ) {
     val needsSim get() = state == Call.STATE_SELECT_PHONE_ACCOUNT
     val isRinging get() = state == Call.STATE_RINGING
@@ -45,6 +47,23 @@ data class Participant(val id: Int, val name: String?, val canHangUp: Boolean)
 
 /** A SIM (or other calling account) a call can be made with. */
 data class Sim(val handle: PhoneAccountHandle, val label: String)
+
+/** Labels that tell the SIMs apart: two of the same carrier have the same name, so theirs gets the number or the position. */
+internal fun simLabels(sims: List<Pair<String?, String?>>): List<String> {
+    val names = sims.mapIndexed { i, (label, _) -> label?.takeIf(String::isNotBlank) ?: "SIM ${i + 1}" }
+    val numbers = sims.map { (_, number) -> number?.takeIf(String::isNotBlank) }
+    return names.mapIndexed { i, name ->
+        val same = names.indices.filter { names[it] == name }
+        when {
+            same.size == 1 -> name
+            same.map { numbers[it] }.let { null !in it && it.toSet().size == it.size } -> "$name · ${numbers[i]}"
+            else -> "$name · SIM ${i + 1}"
+        }
+    }
+}
+
+/** Whether the screen should go dark against the ear: during a call, but not on loudspeaker, while ringing or choosing a SIM. */
+internal fun darkAtEar(calls: List<CallUi>, audio: AudioUi) = calls.any { !it.isRinging && !it.needsSim } && !audio.speaker
 
 /** Audio state shown on the in-call screen. */
 data class AudioUi(
@@ -74,6 +93,9 @@ object CallManager {
 
     internal var service: CalchasInCallService? = null
 
+    /** Every SIM of the phone, read again for each new call. */
+    private var phoneSims: List<Sim> = emptyList()
+
     /** A stable id for [call] while it exists. */
     internal fun idOf(call: Call) = System.identityHashCode(call)
 
@@ -83,7 +105,7 @@ object CallManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) call.details.state else call.state
 
     /** Tracks a new call. */
-    internal fun add(call: Call) { calls[idOf(call)] = call; publish() }
+    internal fun add(call: Call) { calls[idOf(call)] = call; phoneSims = sims(null); publish() }
     /** Forgets a call that ended. */
     internal fun remove(call: Call) { calls.remove(idOf(call)); names.remove(idOf(call)); publish() }
 
@@ -118,22 +140,23 @@ object CallManager {
                     val who = names[idOf(p)]
                     Participant(idOf(p), who?.second ?: who?.first ?: p.details.handle?.schemeSpecificPart, p.details.can(Call.Details.CAPABILITY_DISCONNECT_FROM_CONFERENCE))
                 },
+                sim = phoneSims.takeIf { it.size > 1 }?.firstOrNull { it.handle == c.details.accountHandle }?.label,
             )
         }
     }
 
     private fun call(id: Int) = calls[id]
 
-    /** The accounts Telecom offers for [call], or all that can call when it names none. */
+    /** The accounts Telecom offers for [call], or all that can call when it names none or there is no call. */
     @Suppress("DEPRECATION")
     @SuppressLint("MissingPermission") // the default Phone app may read them
-    private fun sims(call: Call): List<Sim> {
+    private fun sims(call: Call?): List<Sim> {
         val telecom = service?.getSystemService(TelecomManager::class.java) ?: return emptyList()
-        val offered = call.details.intentExtras?.getParcelableArrayList<PhoneAccountHandle>(Call.AVAILABLE_PHONE_ACCOUNTS)
+        val offered = call?.details?.intentExtras?.getParcelableArrayList<PhoneAccountHandle>(Call.AVAILABLE_PHONE_ACCOUNTS)
         return try {
-            (offered?.takeIf { it.isNotEmpty() } ?: telecom.callCapablePhoneAccounts).mapIndexed { i, h ->
-                Sim(h, telecom.getPhoneAccount(h)?.label?.toString()?.takeIf(String::isNotBlank) ?: "SIM ${i + 1}")
-            }
+            val handles = offered?.takeIf { it.isNotEmpty() } ?: telecom.callCapablePhoneAccounts
+            val labels = simLabels(handles.map { h -> telecom.getPhoneAccount(h).let { it?.label?.toString() to it?.address?.schemeSpecificPart } })
+            handles.zip(labels, ::Sim)
         } catch (_: SecurityException) {
             offered.orEmpty().mapIndexed { i, h -> Sim(h, "SIM ${i + 1}") }
         }

@@ -1,0 +1,4 @@
+• With two SIMs, see which one a call is on
+• Two SIMs of the same carrier can be told apart
+• People allowed through Do Not Disturb light up the screen
+• The screen no longer goes dark after a call has ended

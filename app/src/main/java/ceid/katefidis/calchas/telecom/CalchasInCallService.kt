@@ -2,6 +2,7 @@ package ceid.katefidis.calchas.telecom
 
 import android.content.Intent
 import android.os.Build
+import android.os.PowerManager
 import androidx.annotation.RequiresApi
 import android.telecom.Call
 import android.telecom.CallAudioState
@@ -12,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -22,6 +24,7 @@ class CalchasInCallService : InCallService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     internal var endpoints: List<CallEndpoint> = emptyList()
     private var current: CallEndpoint? = null
+    private var proximity: PowerManager.WakeLock? = null
 
     private val callback = object : Call.Callback() {
         override fun onStateChanged(call: Call, state: Int) {
@@ -49,11 +52,22 @@ class CalchasInCallService : InCallService() {
         super.onCreate()
         CallManager.service = this
         CallNotifications.clearLeftovers(this)
+        val proximity = getSystemService(PowerManager::class.java)
+            .takeIf { it.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK) }
+            ?.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "calchas:in-call") ?: return
+        this.proximity = proximity
+        // Here and not in the call screen, which does not notice the end of the call when the user has left it.
+        scope.launch {
+            combine(CallManager.ui, CallManager.audio, ::darkAtEar).collect { dark ->
+                if (dark && !proximity.isHeld) proximity.acquire(3 * 60 * 60_000L) else if (!dark && proximity.isHeld) proximity.release()
+            }
+        }
     }
 
     override fun onDestroy() {
         CallManager.clear()
         scope.cancel()
+        proximity?.takeIf { it.isHeld }?.release()
         super.onDestroy()
     }
 

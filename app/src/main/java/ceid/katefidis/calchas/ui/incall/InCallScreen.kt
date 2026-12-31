@@ -13,6 +13,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.SimCard
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -73,7 +74,7 @@ import kotlinx.coroutines.delay
 /** Incoming call (answer/decline) or ongoing call (mute, speaker, hold, keypad, hang up) for [calls]. */
 @Composable
 fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}) {
-    val primary = calls.firstOrNull { it.isRinging } ?: calls.firstOrNull { it.needsSim } ?: calls.firstOrNull { it.isActive || it.isDialing } ?: calls.firstOrNull() ?: return
+    val primary = calls.firstOrNull { it.isRinging } ?: calls.firstOrNull { it.needsSim } ?: calls.lastOrNull { it.isActive || it.isDialing } ?: calls.firstOrNull() ?: return
     val others = calls.filter { it.id != primary.id }
     var keypad by remember { mutableStateOf(false) }
     var digits by remember { mutableStateOf("") }
@@ -82,6 +83,7 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
     if (replying && primary.isRinging) ReplyDialog(primary.replies, onSend = { replying = false; CallManager.rejectWith(primary.id, it) }, onDismiss = { replying = false })
 
     var choosing by remember { mutableStateOf(false) }
+    LaunchedEffect(audio.hasChoice) { if (!audio.hasChoice) choosing = false } // or it would come back with the next headset
     if (choosing && audio.hasChoice) OutputDialog(audio.outputs, onPick = { choosing = false; CallManager.setOutput(it) }, onDismiss = { choosing = false })
 
     // Who is calling and for how long. [compact] on short screens, where the keypad needs the room.
@@ -92,7 +94,14 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
                 Text(
                     modifier = resume.padding(12.dp),
                     text =
-                    stringResource(R.string.other_call, titleOf(o), stringResource(if (o.isOnHold) R.string.call_on_hold else R.string.call_ongoing)),
+                    stringResource(R.string.other_call, titleOf(o), stringResource(
+                        when {
+                            o.isOnHold -> R.string.call_on_hold
+                            o.isRinging -> R.string.incoming_call
+                            o.needsSim -> R.string.choose_sim
+                            else -> R.string.call_ongoing
+                        },
+                    )),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -107,6 +116,13 @@ fun InCallScreen(calls: List<CallUi>, audio: AudioUi, onAddCall: () -> Unit = {}
             if (primary.name != null) primary.number?.let { Text(ltr(it), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Spacer(Modifier.height(8.dp))
             Text(status(primary), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            primary.sim?.let {
+                Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.SimCard, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(4.dp))
+                    Text(isolate(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             primary.participants.forEach { p ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(p.name?.let(::isolate) ?: stringResource(R.string.unknown_caller), style = MaterialTheme.typography.bodyLarge)

@@ -2,6 +2,19 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.7] — 2026-12-31
+
+### Added
+
+- With two SIMs, the call screen and the notification show which one a call is on.
+
+### Fixed
+
+- The screen no longer goes dark near the hand after a call that ended while another app was open.
+- People allowed through Do Not Disturb light up the screen when they call.
+- Two SIMs of the same carrier can be told apart, by their number or position.
+- The list of audio outputs does not come back by itself when a headset reconnects.
+
 ## [3.2.6] — 2026-12-31
 
 ### Fixed
