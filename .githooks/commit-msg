@@ -1,0 +1,14 @@
+#!/bin/sh
+# Accepts only Conventional Commits, because the messages decide the next version.
+# Turn it on once per clone: git config core.hooksPath .githooks
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: [^ ].*|^(Merge|Revert|fixup!|squash!) '
+head -n 1 "$1" | grep -qE "$pattern" && exit 0
+cat >&2 <<'TEXT'
+Commit message rejected. Use: type(optional scope): summary
+
+  fix: ...    a bug fix, raises the patch version
+  feat: ...   a new feature, raises the minor version
+  feat!: ...  a breaking change, raises the major version
+  No release: docs, style, refactor, perf, test, build, ci, chore, revert
+TEXT
+exit 1

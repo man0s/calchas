@@ -25,6 +25,10 @@ CI runs these on every pull request. Run them locally first:
 
 If you change the UI on purpose, run `./gradlew recordRoborazziPlayDebug` and commit the updated screenshots in `app/src/test/screenshots/`. Look at them first: they cover Greek, German, Arabic (right to left) and Japanese in several themes. `python3 tools/listing_images.py` then rebuilds the images of the README, the site and the store listing from them. Use placeholder names such as Max Mustermann or Jane Doe in samples, never real people.
 
+## Commit messages
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. Turn on the check once per clone with `git config core.hooksPath .githooks`.
+
 ## Code style
 
 - Kotlin official code style (`kotlin.code.style=official`).
