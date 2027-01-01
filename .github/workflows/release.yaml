@@ -1,11 +1,16 @@
 name: Release
 
-# Pushing a version tag (for example v3.0.0) publishes a GitHub release with two signed APKs:
+# release-please reads the commit messages on master and keeps a release pull request open:
+# "fix:" raises the patch version, "feat:" the minor one and "feat!:" the major one.
+# The pull request also raises versionCode by one. Merging it drafts a GitHub release, and this
+# workflow builds the signed app, attaches it and publishes the release with its tag.
+#
+# Each release has two signed APKs:
 #   calchas.apk           the normal app
 #   calchas-research.apk  the field-study build, which also reads the SMS history
 # The names carry no version, so releases/latest/download/calchas.apk always points at the newest
-# one. The release text is the matching section of CHANGELOG.md. The Play bundle and the R8
-# mapping are kept as artifacts of the workflow run, because they are of no use to visitors.
+# one. The Play bundle and the R8 mapping are kept as artifacts of the workflow run, because they
+# are of no use to visitors.
 #
 # Signing uses repository secrets:
 #   CALCHAS_KEYSTORE_BASE64  the release keystore, base64-encoded
@@ -14,27 +19,57 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [master]
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release
 
 jobs:
-  release:
+  prepare:
+    name: 🔖 Prepare the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      released: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: 🔖 Update the release pull request, or draft the release
+        id: release
+        uses: googleapis/release-please-action@v5
+      - name: 📥 Checkout
+        if: steps.release.outputs.pr
+        uses: actions/checkout@v7
+      - name: 🔢 Raise versionCode by one in the pull request
+        if: steps.release.outputs.pr
+        env:
+          PR: ${{ steps.release.outputs.pr }}
+          GRADLE: app/build.gradle.kts
+        run: |
+          branch=$(jq -r .headBranchName <<< "$PR")
+          code=$(sed -nE 's/^ *versionCode = ([0-9]+).*/\1/p' "$GRADLE")
+          git fetch --depth 1 origin "$branch"
+          git checkout -B "$branch" FETCH_HEAD
+          sed -i -E "s/(versionCode = )[0-9]+/\1$((code + 1))/" "$GRADLE"
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: raise versionCode to $((code + 1))"
+          git push origin "$branch"
+
+  android:
     name: 🚀 Build, sign and publish
+    needs: prepare
+    if: needs.prepare.outputs.released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
-
-      - name: 🏷️ Check the tag and collect the release notes
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          grep -q "versionName = \"$version\"" app/build.gradle.kts \
-            || { echo "Tag $GITHUB_REF_NAME does not match versionName in app/build.gradle.kts"; exit 1; }
-          awk -v h="## [$version]" 'index($0,"## [")==1 {on=(index($0,h)==1); next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no section for $version"; exit 1; }
 
       - name: ☕ Set up Java
         uses: actions/setup-java@v6
@@ -81,8 +116,7 @@ jobs:
       - name: 🚀 Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" dist/*
-          --verify-tag --latest
-          --title "Calchas ${GITHUB_REF_NAME#v}"
-          --notes-file "$RUNNER_TEMP/notes.md"
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          gh release upload "$TAG" dist/* --clobber
+          gh release edit "$TAG" --draft=false --latest --title "Calchas ${TAG#v}"

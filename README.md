@@ -223,7 +223,7 @@ key_alias=calchas
 key_password=…
 ```
 
-To publish a release, set `versionName` and `versionCode`, describe the version in `CHANGELOG.md` and push a tag such as `v3.1.0`. The [release workflow](.github/workflows/release.yaml) tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
+Releases follow the commit messages: `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. The [release workflow](.github/workflows/release.yaml) keeps a release pull request open with the new version, `versionCode` and changelog. Merging it tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
 
 The Play submission steps are in [docs/play/release-checklist.md](docs/play/release-checklist.md).
 

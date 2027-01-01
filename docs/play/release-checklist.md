@@ -6,7 +6,7 @@ Everything below is done in Play Console by the developer account owner; nothing
 
 - [ ] Create the upload key once and keep it outside the repository (`keytool -genkeypair -v -keystore release.jks -alias calchas -keyalg RSA -keysize 4096 -validity 10000`); fill `keystore.properties`.
 - [ ] Enrol in Play App Signing (Google keeps the app signing key).
-- [ ] Raise `versionCode` in `app/build.gradle.kts`.
+- [ ] Merge the release pull request, which raises `versionName` and `versionCode`.
 - [ ] `./gradlew :app:generatePlayReleaseBaselineProfile` (refresh the profile), then `./gradlew bundlePlayRelease`.
 - [ ] Upload `app/build/outputs/bundle/playRelease/app-play-release.aab` to the internal testing track first.
 
