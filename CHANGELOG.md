@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.8] — 2027-01-02
+
+### Fixed
+
+- Remove the physical activity permission from the Google Play version.
+
 ## [3.2.7] — 2026-12-31
 
 ### Added
