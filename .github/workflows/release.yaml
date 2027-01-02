@@ -1,9 +1,10 @@
 name: Release
 
-# release-please reads the commit messages on master and keeps a release pull request open:
-# "fix:" raises the patch version, "feat:" the minor one and "feat!:" the major one.
-# The pull request also raises versionCode by one. Merging it drafts a GitHub release, and this
-# workflow builds the signed app, attaches it and publishes the release with its tag.
+# Every push to master with a "fix:" or "feat:" commit becomes a release, without a pull request.
+# tools/next_release.py reads the commit messages since the last tag: "fix:" raises the patch version,
+# "feat:" the minor one and "feat!:" the major one. Other pushes, such as "docs:", release nothing.
+# The new version, versionCode and changelog are committed and tagged only after the tests and the
+# signed build have passed.
 #
 # Each release has two signed APKs:
 #   calchas.apk           the normal app
@@ -23,64 +24,42 @@ on:
 
 permissions:
   contents: write
-  issues: write
-  pull-requests: write
 
 concurrency:
   group: release
 
 jobs:
-  prepare:
-    name: 🔖 Prepare the release
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      released: ${{ steps.release.outputs.release_created }}
-      tag: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - name: 🔖 Update the release pull request, or draft the release
-        id: release
-        uses: googleapis/release-please-action@v5
-      - name: 📥 Checkout
-        if: steps.release.outputs.pr
-        uses: actions/checkout@v7
-      - name: 🔢 Raise versionCode by one in the pull request
-        if: steps.release.outputs.pr
-        env:
-          PR: ${{ steps.release.outputs.pr }}
-          GRADLE: app/build.gradle.kts
-        run: |
-          branch=$(jq -r .headBranchName <<< "$PR")
-          code=$(sed -nE 's/^ *versionCode = ([0-9]+).*/\1/p' "$GRADLE")
-          git fetch --depth 1 origin "$branch"
-          git checkout -B "$branch" FETCH_HEAD
-          sed -i -E "s/(versionCode = )[0-9]+/\1$((code + 1))/" "$GRADLE"
-          git diff --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: raise versionCode to $((code + 1))"
-          git push origin "$branch"
-
-  android:
+  release:
     name: 🚀 Build, sign and publish
-    needs: prepare
-    if: needs.prepare.outputs.released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: 🔖 Work out the next version
+        id: next
+        run: |
+          version=$(python3 tools/next_release.py "$RUNNER_TEMP/notes.md")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "${version:-Nothing to release}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: ☕ Set up Java
+        if: steps.next.outputs.version
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
       - name: 🐘 Set up Gradle and its cache
+        if: steps.next.outputs.version
         uses: gradle/actions/setup-gradle@v6
 
       - name: 🔑 Restore the keystore
+        if: steps.next.outputs.version
         env:
           KEYSTORE: ${{ secrets.CALCHAS_KEYSTORE_BASE64 }}
         run: |
@@ -89,16 +68,18 @@ jobs:
           echo "CALCHAS_STORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: 🔨 Test, lint and build the signed apps
+        if: steps.next.outputs.version
         env:
           CALCHAS_STORE_PASSWORD: ${{ secrets.CALCHAS_STORE_PASSWORD }}
           CALCHAS_KEY_ALIAS: ${{ secrets.CALCHAS_KEY_ALIAS }}
           CALCHAS_KEY_PASSWORD: ${{ secrets.CALCHAS_KEY_PASSWORD }}
         run: >
           ./gradlew
-          :predictor:test lintPlayRelease
+          :predictor:test verifyRoborazziPlayDebug lintPlayRelease
           assemblePlayRelease assembleResearchRelease bundlePlayRelease
 
       - name: 📦 Collect the APKs and checksums
+        if: steps.next.outputs.version
         run: |
           mkdir dist
           cp app/build/outputs/apk/play/release/app-play-release.apk dist/calchas.apk
@@ -106,6 +87,7 @@ jobs:
           (cd dist && sha256sum *.apk > SHA256SUMS)
 
       - name: 📤 Keep the Play bundle and mapping
+        if: steps.next.outputs.version
         uses: actions/upload-artifact@v7
         with:
           name: play-bundle
@@ -113,10 +95,22 @@ jobs:
             app/build/outputs/bundle/playRelease/*.aab
             app/build/outputs/mapping/playRelease/mapping.txt
 
-      - name: 🚀 Publish the release
+      - name: 🚀 Save the version and publish the release
+        if: steps.next.outputs.version
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ steps.next.outputs.version }}
         run: |
-          gh release upload "$TAG" dist/* --clobber
-          gh release edit "$TAG" --draft=false --latest --title "Calchas ${TAG#v}"
+          built=$(git rev-parse HEAD)
+          git fetch origin master
+          if [ "$(git rev-parse origin/master)" != "$built" ]; then
+            echo "::notice::master has moved on. The run of the newer push makes the release."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(release): $VERSION" app/build.gradle.kts CITATION.cff CHANGELOG.md
+          git tag "v$VERSION"
+          git push --atomic origin HEAD:master "v$VERSION"
+          gh release create "v$VERSION" dist/* --verify-tag --latest \
+            --title "Calchas $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

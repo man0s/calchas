@@ -223,7 +223,7 @@ key_alias=calchas
 key_password=…
 ```
 
-Releases follow the commit messages: `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. The [release workflow](.github/workflows/release.yaml) keeps a release pull request open with the new version, `versionCode` and changelog. Merging it tests, builds and signs the app, then publishes both APKs on GitHub. It needs the signing key as repository secrets, listed at the top of the workflow.
+Releases follow the commit messages: `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. The [release workflow](.github/workflows/release.yaml) runs on every push to `master`: it tests, builds and signs the app, saves the new version, `versionCode` and changelog, and publishes both APKs on GitHub. Pushes with other commit types, such as `docs:`, release nothing. It needs the signing key as repository secrets, listed at the top of the workflow.
 
 The Play submission steps are in [docs/play/release-checklist.md](docs/play/release-checklist.md).
 

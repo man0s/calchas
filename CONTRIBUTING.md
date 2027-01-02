@@ -27,7 +27,7 @@ If you change the UI on purpose, run `./gradlew recordRoborazziPlayDebug` and co
 
 ## Commit messages
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. Turn on the check once per clone with `git config core.hooksPath .githooks`.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `fix:` raises the patch version, `feat:` the minor one and `feat!:` the major one. Every push to `master` with one of them is released by itself, so run `git pull` afterwards to get the new version number. Turn on the check once per clone with `git config core.hooksPath .githooks`.
 
 ## Code style
 
