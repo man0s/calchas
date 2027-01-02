@@ -32,17 +32,19 @@ android {
 
     flavorDimensions += "distribution"
     productFlavors {
-        // Google Play: default Phone app; call log as the Phone handler, no SMS access.
+        // Google Play: default Phone app; call log as the Phone handler, no SMS or physical activity access.
         create("play") {
             dimension = "distribution"
             buildConfigField("boolean", "SMS_SOURCE", "false")
+            buildConfigField("boolean", "ACTIVITY_SOURCE", "false")
         }
-        // Sideloaded research build for field studies: also reads SMS history.
+        // Sideloaded research build for field studies: also reads SMS history and, optionally, physical activity.
         create("research") {
             dimension = "distribution"
             applicationIdSuffix = ".research"
             versionNameSuffix = "-research"
             buildConfigField("boolean", "SMS_SOURCE", "true")
+            buildConfigField("boolean", "ACTIVITY_SOURCE", "true")
         }
     }
 
@@ -116,7 +118,7 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.play.services.location)
+    "researchImplementation"(libs.play.services.location)
     implementation(libs.libphonenumber)
 
     implementation(platform(libs.compose.bom))

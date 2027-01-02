@@ -196,7 +196,7 @@ tools/                rebuilds the images of the listing and the site
 | Flavor | Application id | Distribution | Sources |
 |---|---|---|---|
 | `play` | `ceid.katefidis.calchas` | Google Play | Call log (as the default Phone app), messages started in Calchas, optional messenger notifications |
-| `research` | `ceid.katefidis.calchas.research` | Sideloaded field studies | The same, plus the SMS history (`READ_SMS`, which Play does not allow for a Phone app) |
+| `research` | `ceid.katefidis.calchas.research` | Sideloaded field studies | The same, plus the SMS history (`READ_SMS`, which Play does not allow for a Phone app) and, optionally, physical activity (`ACTIVITY_RECOGNITION`, which Play allows only for health features) |
 
 ```sh
 ./gradlew assemblePlayDebug               # debug APK

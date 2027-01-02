@@ -106,7 +106,7 @@
     <string name="about">关于</string>
     <string name="disclosure_title">开启前请知悉</string>
     <string name="disclosure_messengers">Calchas 会读取 Viber、WhatsApp、Signal 和 Telegram 通知中的发送者姓名和时间，以了解你在与谁联系。它不会读取消息内容或群聊。数据保留在你的手机上，仅用于推荐。你可以随时关闭。</string>
-    <string name="disclosure_activity">Calchas 会在你开始通话或发送消息时记录你的身体活动（静止、步行、乘车），以改进推荐。这些信息只保存在你的手机上，绝不分享。你可以随时关闭。</string>
+    <string name="disclosure_activity">Calchas 会在你开始通话或发送消息时记录你的身体活动（静止、步行、乘车），用于研究数据导出。这些信息只保存在你的手机上，绝不分享。你可以随时关闭。</string>
     <string name="theme_mode">主题</string>
     <string name="theme_system">跟随系统</string>
     <string name="theme_light">浅色</string>
@@ -166,7 +166,7 @@
     <string name="onboarding_welcome_title">接下来你会打给谁？</string>
     <string name="onboarding_welcome_body">Calchas 会学习你的沟通习惯，把你最可能联系的人排在前面，让你少找一些。</string>
     <string name="onboarding_privacy_point">一切都留在你的手机上。Calchas 没有互联网访问权限，也没有账号。</string>
-    <string name="onboarding_data_point">Calchas 读取你的联系人和通话记录以提供推荐。即时通讯通知和活动是可选的，在你开启前一直处于关闭状态。</string>
+    <string name="onboarding_data_point">Calchas 读取你的联系人和通话记录以提供推荐。即时通讯通知是可选的，在你开启前一直处于关闭状态。</string>
     <string name="onboarding_dialer_title">将 Calchas 设为电话应用</string>
     <string name="onboarding_dialer_body">Android 只允许默认电话应用读取通话记录。届时 Calchas 也会处理来电和去电。你可以随时在系统设置中改回。</string>
     <string name="onboarding_dialer_button">设为默认电话应用</string>
@@ -175,7 +175,7 @@
     <string name="next">继续</string>
     <string name="not_now">以后再说</string>
     <string name="grant">允许</string>
-    <string name="privacy_text">Calchas 是一款电话应用，会推荐你接下来可能联系的人。\n\n读取的内容：你的联系人和通话记录（作为默认电话应用）；研究版还会读取短信；可选读取 Viber、WhatsApp、Signal 和 Telegram 通知中的发送者姓名和时间（绝不读取内容或群组）；可选记录你开始对话时的身体活动。作为默认电话应用，它还会读取手机的黑名单，以免推荐这些人，并将你屏蔽的号码加入其中。它还会从联系人中读取哪些号码拥有 Viber、WhatsApp、Signal 或 Telegram 账号，以便打开正确的聊天。\n\n保存的内容：你从 Calchas 发起的对话记录，包括显示的推荐和基本情境（铃声模式、网络类型、电量、活动），以及学到的权重。不收集位置信息。消息应用和短信事件（联系人、应用和时间）会在 60 天后删除。该记录会一直保留，直到你将其删除或卸载应用。\n\n数据去向：哪里都不去。Calchas 没有互联网权限。如果你选择“导出研究数据”，Calchas 会把包含假名化 ID（HMAC-SHA256，密钥保存在手机上）的文件写入你选择的位置；如何处理该文件由你决定。\n\n你的控制权：在设置中关闭来源、删除所有 Calchas 数据，或卸载应用。\n\n联系方式：e.katefidis@outlook.com</string>
+    <string name="privacy_text">Calchas 是一款电话应用，会推荐你接下来可能联系的人。\n\n读取的内容：你的联系人和通话记录（作为默认电话应用）；研究版还会读取短信；可选读取 Viber、WhatsApp、Signal 和 Telegram 通知中的发送者姓名和时间（绝不读取内容或群组）；研究版还可选记录你开始对话时的身体活动。作为默认电话应用，它还会读取手机的黑名单，以免推荐这些人，并将你屏蔽的号码加入其中。它还会从联系人中读取哪些号码拥有 Viber、WhatsApp、Signal 或 Telegram 账号，以便打开正确的聊天。\n\n保存的内容：你从 Calchas 发起的对话记录，包括显示的推荐和基本情境（铃声模式、网络类型、电量，研究版还包括活动），以及学到的权重。不收集位置信息。消息应用和短信事件（联系人、应用和时间）会在 60 天后删除。该记录会一直保留，直到你将其删除或卸载应用。\n\n数据去向：哪里都不去。Calchas 没有互联网权限。如果你选择“导出研究数据”，Calchas 会把包含假名化 ID（HMAC-SHA256，密钥保存在手机上）的文件写入你选择的位置；如何处理该文件由你决定。\n\n你的控制权：在设置中关闭来源、删除所有 Calchas 数据，或卸载应用。\n\n联系方式：e.katefidis@outlook.com</string>
     <string name="history">历史记录</string>
     <string name="select_person">选择一个人以查看联系方式</string>
     <string name="widget_name">Calchas 推荐</string>

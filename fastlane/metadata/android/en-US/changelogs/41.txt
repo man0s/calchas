@@ -1,0 +1,6 @@
+Calchas 3 is a complete rewrite.
+• Now a full phone app: it makes and answers your calls, with keypad, recents and contacts
+• Suggests who you are likely to contact next, and how: call, SMS, WhatsApp, Viber, Signal or Telegram
+• Learns only on your phone. No internet permission, no location, no ads
+• New design with themes, a widget and 26 languages
+To use it, choose Calchas as your default Phone app when it asks.

@@ -106,7 +106,7 @@
     <string name="about">アプリについて</string>
     <string name="disclosure_title">オンにする前に</string>
     <string name="disclosure_messengers">Calchas は、連絡を取り合っている相手を知るために Viber、WhatsApp、Signal、Telegram の通知から送信者名と時刻を読み取ります。メッセージの本文やグループ チャットは読みません。データはスマートフォンに保存され、候補の表示にのみ使われます。いつでもオフにできます。</string>
-    <string name="disclosure_activity">Calchas は、候補を改善するため、通話やメッセージを開始した時点の身体活動（静止、徒歩、乗り物）を記録します。スマートフォンにのみ保存され、共有されることはありません。いつでもオフにできます。</string>
+    <string name="disclosure_activity">Calchas は、研究データの書き出しのため、通話やメッセージを開始した時点の身体活動（静止、徒歩、乗り物）を記録します。スマートフォンにのみ保存され、共有されることはありません。いつでもオフにできます。</string>
     <string name="theme_mode">テーマ</string>
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
@@ -166,7 +166,7 @@
     <string name="onboarding_welcome_title">次は誰に電話しますか？</string>
     <string name="onboarding_welcome_body">Calchas はあなたの連絡の習慣を学び、連絡する可能性が高い人を先頭に表示するので、探す手間が減ります。</string>
     <string name="onboarding_privacy_point">すべてスマートフォン内に保存されます。Calchas にはインターネット接続もアカウントもありません。</string>
-    <string name="onboarding_data_point">Calchas は候補を作るために連絡先と通話履歴を読み取ります。メッセンジャーの通知とアクティビティは任意で、オンにするまでオフのままです。</string>
+    <string name="onboarding_data_point">Calchas は候補を作るために連絡先と通話履歴を読み取ります。メッセンジャーの通知は任意で、オンにするまでオフのままです。</string>
     <string name="onboarding_dialer_title">Calchas を電話アプリにする</string>
     <string name="onboarding_dialer_body">Android では、通話履歴を読み取れるのはデフォルトの電話アプリだけです。Calchas は着信と発信も処理します。システム設定からいつでも元に戻せます。</string>
     <string name="onboarding_dialer_button">デフォルトの電話アプリに設定</string>
@@ -175,7 +175,7 @@
     <string name="next">続行</string>
     <string name="not_now">後で</string>
     <string name="grant">許可</string>
-    <string name="privacy_text">Calchas は、次に連絡しそうな相手を提案する電話アプリです。\n\n読み取るもの：連絡先と通話履歴（デフォルトの電話アプリとして）。研究版では SMS も。任意で、Viber、WhatsApp、Signal、Telegram の通知の送信者名と時刻（本文やグループは読みません）。任意で、会話を始めた時点の身体活動。デフォルトの電話アプリとして、ブロックした相手を提案しないようスマートフォンのブロックリストも読み取り、あなたがブロックした番号を追加します。また、正しいチャットを開くため、連絡先からどの番号に Viber、WhatsApp、Signal、Telegram のアカウントがあるかを読み取ります。\n\n保存するもの：Calchas から始めた会話の記録（表示した候補と、着信音モード・ネットワークの種類・バッテリー・アクティビティなどの基本的な状況を含む）と学習した重み。位置情報は収集しません。メッセージアプリと SMS のイベント（相手、アプリ、時刻）は 60 日後に削除されます。記録は、削除するかアプリをアンインストールするまで保存されます。\n\nデータの送信先：ありません。Calchas にはインターネットの権限がありません。「研究データをエクスポート」を選ぶと、仮名化された ID（HMAC-SHA256、鍵はスマートフォン内に保存）を含むファイルを指定の場所に書き出します。そのファイルの扱いはあなたが決めます。\n\n管理方法：設定でソースをオフにする、Calchas のデータをすべて削除する、またはアプリをアンインストールする。\n\nお問い合わせ：e.katefidis@outlook.com</string>
+    <string name="privacy_text">Calchas は、次に連絡しそうな相手を提案する電話アプリです。\n\n読み取るもの：連絡先と通話履歴（デフォルトの電話アプリとして）。研究版では SMS も。任意で、Viber、WhatsApp、Signal、Telegram の通知の送信者名と時刻（本文やグループは読みません）。研究版では任意で、会話を始めた時点の身体活動。デフォルトの電話アプリとして、ブロックした相手を提案しないようスマートフォンのブロックリストも読み取り、あなたがブロックした番号を追加します。また、正しいチャットを開くため、連絡先からどの番号に Viber、WhatsApp、Signal、Telegram のアカウントがあるかを読み取ります。\n\n保存するもの：Calchas から始めた会話の記録（表示した候補と、着信音モード・ネットワークの種類・バッテリー、研究版ではアクティビティなどの基本的な状況を含む）と学習した重み。位置情報は収集しません。メッセージアプリと SMS のイベント（相手、アプリ、時刻）は 60 日後に削除されます。記録は、削除するかアプリをアンインストールするまで保存されます。\n\nデータの送信先：ありません。Calchas にはインターネットの権限がありません。「研究データをエクスポート」を選ぶと、仮名化された ID（HMAC-SHA256、鍵はスマートフォン内に保存）を含むファイルを指定の場所に書き出します。そのファイルの扱いはあなたが決めます。\n\n管理方法：設定でソースをオフにする、Calchas のデータをすべて削除する、またはアプリをアンインストールする。\n\nお問い合わせ：e.katefidis@outlook.com</string>
     <string name="history">履歴</string>
     <string name="select_person">連絡方法を見るには相手を選んでください</string>
     <string name="widget_name">Calchas の候補</string>

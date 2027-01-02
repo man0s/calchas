@@ -2,5 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Research build only. Not allowed on Google Play for a default Phone app. -->
     <uses-permission android:name="android.permission.READ_SMS" />
+    <!-- Research build only. Google Play allows it only for health and fitness features. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-feature android:name="android.hardware.telephony" android:required="true" />
+
+    <application>
+        <receiver android:name=".data.sources.ActivitySource$Receiver" android:exported="false" />
+    </application>
 </manifest>

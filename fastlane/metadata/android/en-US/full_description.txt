@@ -29,7 +29,6 @@ Android lets only the default Phone app read the call history. Calchas needs it 
 
 OPTIONAL, AND OFF UNTIL YOU TURN IT ON
 • Messenger notifications: Calchas reads only the sender's name and the time, never the message, and skips group chats.
-• Physical activity: whether you are still, walking or in a vehicle when you start a call or message.
 
 Calchas grew out of research at the University of Patras. It is open source under the MIT licence: github.com/man0s/calchas
 

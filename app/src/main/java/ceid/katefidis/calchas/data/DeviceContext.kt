@@ -1,16 +1,11 @@
 package ceid.katefidis.calchas.data
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
-import com.google.android.gms.location.ActivityRecognition
-import com.google.android.gms.location.ActivityRecognitionResult
-import android.app.PendingIntent
-import java.util.concurrent.atomic.AtomicReference
+import ceid.katefidis.calchas.data.sources.ActivitySource
 
 /** Context at the moment of a communication, using the thesis' codes. No location. */
 data class ContextSnapshot(
@@ -25,6 +20,8 @@ data class ContextSnapshot(
 )
 
 class DeviceContext(private val context: Context) {
+    private val activitySource = ActivitySource(context)
+
     /** The phone's state right now. Activity is included only when [includeActivity] and permitted. */
     fun snapshot(includeActivity: Boolean): ContextSnapshot {
         val audio = context.getSystemService(AudioManager::class.java)
@@ -44,33 +41,10 @@ class DeviceContext(private val context: Context) {
         }
         val battery = context.getSystemService(BatteryManager::class.java)
             ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.takeIf { it in 0..100 }
-        val activity = if (includeActivity) latestActivity.get() else null
+        val activity = if (includeActivity) activitySource.latest else null
         return ContextSnapshot(ringer, connectivity, battery, activity?.first, activity?.second)
     }
 
-    /** Starts or stops low-rate activity updates. Requires ACTIVITY_RECOGNITION when starting. */
-    @android.annotation.SuppressLint("MissingPermission")
-    fun setActivityUpdates(enabled: Boolean) {
-        val client = ActivityRecognition.getClient(context)
-        val intent = PendingIntent.getBroadcast(
-            context, 0, Intent(context, ActivityReceiver::class.java),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
-        )
-        if (enabled) client.requestActivityUpdates(ACTIVITY_INTERVAL_MS, intent)
-        else { client.removeActivityUpdates(intent); latestActivity.set(null) }
-    }
-
-    /** Receives activity recognition updates and keeps the most probable activity for the next [snapshot]. */
-    class ActivityReceiver : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            val result = ActivityRecognitionResult.extractResult(intent) ?: return
-            val best = result.mostProbableActivity
-            latestActivity.set(best.type to best.confidence)
-        }
-    }
-
-    companion object {
-        private const val ACTIVITY_INTERVAL_MS = 3 * 60_000L
-        private val latestActivity = AtomicReference<Pair<Int, Int>?>(null)
-    }
+    /** Starts or stops the activity updates; does nothing in the Google Play build. */
+    fun setActivityUpdates(enabled: Boolean) = activitySource.setUpdates(enabled)
 }

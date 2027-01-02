@@ -19,7 +19,7 @@ Ready texts for every form, and the script of the video, are in [declarations.md
 - [ ] **No SMS permission** in the Play build: confirm the merged manifest of `playRelease` has no `READ_SMS` (`app/build/intermediates/merged_manifests/playRelease/…`).
 - [ ] **Full-screen intent:** declare use for incoming calls (calling apps are an allowed use).
 - [ ] **Notification listener:** described in the store listing and the in-app prominent disclosure; optional and off by default.
-- [ ] **Activity recognition:** prominent disclosure shown before the runtime request; optional.
+- [ ] **No physical activity permission** in the Play build: the same manifest has no `ACTIVITY_RECOGNITION`. Health apps form: no health features.
 - [ ] **Target API:** targetSdk 36 meets the requirement for new apps and updates from 31 Aug 2026 ([target API requirements](https://developer.android.com/google/play/requirements/target-sdk)).
 
 ## Data safety form

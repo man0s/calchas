@@ -29,11 +29,9 @@ Asked for apps that target API 37 or later.
 
 > Optional and off by default. After an in-app disclosure, the user can allow Calchas to read the sender name and time of notifications from WhatsApp, Viber, Signal and Telegram, so that suggestions include people they talk to there. Message text is never read or stored, and group chats are skipped. Nothing leaves the device.
 
-## Physical activity (`ACTIVITY_RECOGNITION`)
+## Health apps
 
-> Optional and off by default. After an in-app disclosure, Calchas records whether the user is still, walking or in a vehicle when they start a call or message, to improve suggestions. It is not used for health or fitness, and it stays on the device.
-
-If the health apps form asks for features: the app has no health features.
+The app has no health features. The Play build does not ask for `ACTIVITY_RECOGNITION`; only the research build does.
 
 ## Other forms
 

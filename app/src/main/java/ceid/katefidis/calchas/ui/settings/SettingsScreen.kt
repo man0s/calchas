@@ -169,7 +169,7 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
             }
             item {
                 Section(stringResource(R.string.sources)) {
-                    val rows = if (BuildConfig.SMS_SOURCE) 4 else 3
+                    val rows = 2 + listOf(BuildConfig.SMS_SOURCE, BuildConfig.ACTIVITY_SOURCE).count { it }
                     var i = 0
                     SettingRow(
                         i++, rows, stringResource(R.string.source_calls),
@@ -187,8 +187,10 @@ fun SettingsScreen(onBack: () -> Unit, onAppearance: () -> Unit, onPrivacy: () -
                     SwitchRow(i++, rows, stringResource(R.string.source_messengers), stringResource(R.string.source_messengers_summary), s.useMessengers && caps.messengerAccess, Icons.AutoMirrored.Filled.Chat) { on ->
                         if (on) disclosure = R.string.disclosure_messengers else update { it.copy(useMessengers = false) }
                     }
-                    SwitchRow(i, rows, stringResource(R.string.source_activity), stringResource(R.string.source_activity_summary), s.useActivity && caps.activityRecognition, Icons.AutoMirrored.Filled.DirectionsWalk) { on ->
-                        if (on) disclosure = R.string.disclosure_activity else { update { it.copy(useActivity = false) }; graph.deviceContext.setActivityUpdates(false) }
+                    if (BuildConfig.ACTIVITY_SOURCE) {
+                        SwitchRow(i++, rows, stringResource(R.string.source_activity), stringResource(R.string.source_activity_summary), s.useActivity && caps.activityRecognition, Icons.AutoMirrored.Filled.DirectionsWalk) { on ->
+                            if (on) disclosure = R.string.disclosure_activity else { update { it.copy(useActivity = false) }; graph.deviceContext.setActivityUpdates(false) }
+                        }
                     }
                 }
             }

@@ -29,7 +29,7 @@ class Capabilities(private val context: Context) {
 
     val sms: Boolean get() = BuildConfig.SMS_SOURCE && granted("android.permission.READ_SMS")
 
-    val activityRecognition: Boolean get() = granted(Manifest.permission.ACTIVITY_RECOGNITION)
+    val activityRecognition: Boolean get() = BuildConfig.ACTIVITY_SOURCE && granted(Manifest.permission.ACTIVITY_RECOGNITION)
 
     val notifications: Boolean
         get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || granted(Manifest.permission.POST_NOTIFICATIONS)

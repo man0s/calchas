@@ -6,7 +6,6 @@
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- Google Play: allowed because Calchas is a default Phone handler; read only while it holds the role. -->
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Phone app -->
@@ -109,7 +108,6 @@
                 android:value="conversations|alerting" />
         </service>
 
-        <receiver android:name=".data.DeviceContext$ActivityReceiver" android:exported="false" />
         <!-- Home screen widget with the current suggestions. -->
         <receiver
             android:name=".surfaces.widget.SuggestionsWidgetReceiver"

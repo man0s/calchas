@@ -17,7 +17,7 @@ Under the MIT License (texts below):
 - Colormath: AJ Alt
 
 Under the Android Software Development Kit License, https://developer.android.com/studio/terms:
-- Google Play services (location): Google
+- Google Play services (location), research version only: Google
 
 WhatsApp, Viber, Signal and Telegram are trademarks of their owners. Their names and marks are used only to show which app a button opens. Calchas is not affiliated with them.
 
